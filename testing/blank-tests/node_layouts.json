@@ -1,16 +1,48 @@
 [
   {
-    "node_layout_id": "default:Kyle",
+    "node_layout_id": "default:BremenElementary",
     "layout": "default",
-    "node_key": "Kyle",
+    "node_key": "BremenElementary",
+    "x": 195,
+    "y": 345,
+    "name": null
+  },
+  {
+    "node_layout_id": "default:Clara",
+    "layout": "default",
+    "node_key": "Clara",
+    "x": 318,
+    "y": 55,
+    "name": null
+  },
+  {
+    "node_layout_id": "default:Dax",
+    "layout": "default",
+    "node_key": "Dax",
     "x": 55,
     "y": 365,
     "name": null
   },
   {
-    "node_layout_id": "default:Marvin",
+    "node_layout_id": "default:Donny",
     "layout": "default",
-    "node_key": "Marvin",
+    "node_key": "Donny",
+    "x": 150,
+    "y": 240,
+    "name": null
+  },
+  {
+    "node_layout_id": "default:Martin",
+    "layout": "default",
+    "node_key": "Martin",
+    "x": 195,
+    "y": 125,
+    "name": null
+  },
+  {
+    "node_layout_id": "default:Otto",
+    "layout": "default",
+    "node_key": "Otto",
     "x": 70,
     "y": 45,
     "name": null
@@ -24,14 +56,6 @@
     "name": null
   },
   {
-    "node_layout_id": "default:Randy",
-    "layout": "default",
-    "node_key": "Randy",
-    "x": 195,
-    "y": 125,
-    "name": null
-  },
-  {
     "node_layout_id": "default:School",
     "layout": "default",
     "node_key": "School",
@@ -40,35 +64,19 @@
     "name": null
   },
   {
-    "node_layout_id": "default:Sharon",
+    "node_layout_id": "default:Student",
     "layout": "default",
-    "node_key": "Sharon",
-    "x": 318,
-    "y": 55,
+    "node_key": "Student",
+    "x": 120,
+    "y": 430,
     "name": null
   },
   {
-    "node_layout_id": "default:Shelly",
+    "node_layout_id": "default:Tessa",
     "layout": "default",
-    "node_key": "Shelly",
+    "node_key": "Tessa",
     "x": 300,
     "y": 215,
-    "name": null
-  },
-  {
-    "node_layout_id": "default:SouthParkElementary",
-    "layout": "default",
-    "node_key": "SouthParkElementary",
-    "x": 195,
-    "y": 345,
-    "name": null
-  },
-  {
-    "node_layout_id": "default:Stan",
-    "layout": "default",
-    "node_key": "Stan",
-    "x": 150,
-    "y": 240,
     "name": null
   },
   {
@@ -104,104 +112,112 @@
     "name": null
   },
   {
-    "node_layout_id": "stan-details:Kyle",
-    "layout": "stan-details",
-    "node_key": "Kyle",
+    "node_layout_id": "subject-details:BremenElementary",
+    "layout": "subject-details",
+    "node_key": "BremenElementary",
+    "x": 195,
+    "y": 345,
+    "name": null
+  },
+  {
+    "node_layout_id": "subject-details:Clara",
+    "layout": "subject-details",
+    "node_key": "Clara",
+    "x": 318,
+    "y": 55,
+    "name": null
+  },
+  {
+    "node_layout_id": "subject-details:Dax",
+    "layout": "subject-details",
+    "node_key": "Dax",
     "x": 55,
     "y": 365,
     "name": null
   },
   {
-    "node_layout_id": "stan-details:Marvin",
-    "layout": "stan-details",
-    "node_key": "Marvin",
+    "node_layout_id": "subject-details:Donny",
+    "layout": "subject-details",
+    "node_key": "Donny",
+    "x": 100,
+    "y": 150,
+    "name": null
+  },
+  {
+    "node_layout_id": "subject-details:Martin",
+    "layout": "subject-details",
+    "node_key": "Martin",
+    "x": 195,
+    "y": 125,
+    "name": null
+  },
+  {
+    "node_layout_id": "subject-details:Otto",
+    "layout": "subject-details",
+    "node_key": "Otto",
     "x": 70,
     "y": 45,
     "name": null
   },
   {
-    "node_layout_id": "stan-details:Person",
-    "layout": "stan-details",
+    "node_layout_id": "subject-details:Person",
+    "layout": "subject-details",
     "node_key": "Person",
     "x": 100,
     "y": 355,
     "name": null
   },
   {
-    "node_layout_id": "stan-details:Randy",
-    "layout": "stan-details",
-    "node_key": "Randy",
-    "x": 195,
-    "y": 125,
-    "name": null
-  },
-  {
-    "node_layout_id": "stan-details:School",
-    "layout": "stan-details",
+    "node_layout_id": "subject-details:School",
+    "layout": "subject-details",
     "node_key": "School",
     "x": 315,
     "y": 405,
     "name": null
   },
   {
-    "node_layout_id": "stan-details:Sharon",
-    "layout": "stan-details",
-    "node_key": "Sharon",
-    "x": 318,
-    "y": 55,
+    "node_layout_id": "subject-details:Student",
+    "layout": "subject-details",
+    "node_key": "Student",
+    "x": 40,
+    "y": 260,
     "name": null
   },
   {
-    "node_layout_id": "stan-details:Shelly",
-    "layout": "stan-details",
-    "node_key": "Shelly",
+    "node_layout_id": "subject-details:Tessa",
+    "layout": "subject-details",
+    "node_key": "Tessa",
     "x": 300,
     "y": 215,
     "name": null
   },
   {
-    "node_layout_id": "stan-details:SouthParkElementary",
-    "layout": "stan-details",
-    "node_key": "SouthParkElementary",
-    "x": 195,
-    "y": 345,
-    "name": null
-  },
-  {
-    "node_layout_id": "stan-details:Stan",
-    "layout": "stan-details",
-    "node_key": "Stan",
-    "x": 100,
-    "y": 150,
-    "name": null
-  },
-  {
-    "node_layout_id": "stan-details:literal|10|xsd:integer",
-    "layout": "stan-details",
+    "node_layout_id": "subject-details:literal|10|xsd:integer",
+    "layout": "subject-details",
     "node_key": "literal|10|xsd:integer",
     "x": 345,
     "y": 290,
     "name": null
   },
   {
-    "node_layout_id": "stan-details:literal|4|xsd:integer",
-    "layout": "stan-details",
+    "node_layout_id": "subject-details:literal|4|xsd:integer",
+    "layout": "subject-details",
     "node_key": "literal|4|xsd:integer",
     "x": 290,
     "y": 85,
     "name": null
   },
   {
-    "node_layout_id": "stan-details:literal|5|xsd:integer",
-    "layout": "stan-details",
+    "node_layout_id": "subject-details:literal|5|xsd:integer",
+    "layout": "subject-details",
     "node_key": "literal|5|xsd:integer",
     "x": 290,
     "y": 85,
     "name": null
   },
   {
-    "node_layout_id": "stan-details:literal|Student|xsd:string",
-    "layout": "stan-details",
+    "node_layout_id": "subject-details:literal|Student|xsd:string",
+    "layout": "subject-details",
     "node_key": "literal|Student|xsd:string",
     "x": 290,
     "y": 245,

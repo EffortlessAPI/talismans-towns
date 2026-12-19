@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Effortless Towns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/town-tables/explainer/rulebook-explainer-dag/dag.css">
+<link rel="stylesheet" href="/sdlaf.css">
+</head>
+<!-- The town, as a page shows it inside a frame of another page: the graph beside a stop (?frame=graph), the Town panel
+     (?frame=town) and one individual's card (?frame=card). It reads what the town answers (GET /api/town) and says a
+     change as the fact it is (POST /api/town/edit); see graph.js. Every word on it is a row of the rulebook's TownTexts. -->
+<body class="town">
+<!-- One header on every page (RulebookAdmin.header): the four tabs, Save, the engine, and More for the model. -->
+<div id="app-header"></div>
+<header class="town-head">
+  <div class="town-title">
+    <h1 data-text="title"></h1>
+    <p class="lede" data-text="lede"></p>
+  </div>
+</header>
+
+<div class="town-grid">
+  <!-- The town itself: who is here, what links them, and her five rules. -->
+  <aside class="stage card" id="stage" data-label="aria-town">
+    <div class="stage-head">
+      <h2 data-text="world-title"></h2>
+      <dl id="headline" class="headline"></dl>
+    </div>
+    <svg id="graph" role="group"></svg>
+    <div class="key">
+      <span><span class="swatch"></span><span data-text="key-stated"></span></span>
+      <span><span class="swatch con"></span><span data-text="key-concluded"></span></span>
+      <span><span class="swatch bad"></span><span data-text="key-contradiction"></span></span>
+      <span data-text="key-help"></span>
+    </div>
+    <div id="alarms"></div>
+    <section class="rulebox">
+      <h3 data-text="rules-title"></h3>
+      <p class="hint" data-text="rules-hint"></p>
+      <ul id="rules" class="rules rows"></ul>
+    </section>
+  </aside>
+
+  <main class="town-main">
+    <section class="card follows">
+      <h2 id="stated-title" data-text="stated-title" hidden></h2>
+      <ul id="stated" class="rows inferred stated" hidden></ul>
+      <h2 id="follows-title" data-text="inferences-title"></h2>
+      <p class="hint" data-text="inferences-hint"></p>
+      <ul id="inferences" class="rows inferred"></ul>
+      <h3 id="defined-title" class="defined-title" data-text="defined-title" hidden></h3>
+      <ul id="defined" class="rows inferred defined" hidden></ul>
+    </section>
+  </main>
+</div>
+
+<footer class="town-foot">
+  <details class="image-credits">
+    <summary data-text="credits-summary"></summary>
+    <p data-text="credits-note"></p>
+    <ul id="credits"></ul>
+  </details>
+</footer>
+
+<!-- The explainer of the town's tables: hover a derived value for its rule and the values it came from, down to what was stated. -->
+<script src="/town-tables/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
+<script src="/town-tables/explainer/rulebook-explainer-dag/dag-resolver.js"></script>
+<script src="/town-tables/explainer/rulebook-explainer-dag/routing.js"></script>
+<script src="/town-tables/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
+<script src="/admin-shared.js"></script>
+<script src="/v2/town-tools.js"></script>
+<script src="/v2/graph.js"></script>
+</body>
+</html>

@@ -1,21 +1,11 @@
 [
   {
-    "vocabulary_id": "explainer",
-    "label": "Jessica Talisman's explainer model",
-    "namespace": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#",
-    "homepage": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/",
-    "sort_order": 1,
-    "name": "Jessica Talisman's explainer model",
-    "count_of_links": 7
-  },
-  {
     "vocabulary_id": "schema",
     "label": "Schema.org",
     "namespace": "https://schema.org/",
     "homepage": "https://schema.org/",
     "sort_order": 2,
-    "name": "Schema.org",
-    "count_of_links": 5
+    "name": "Schema.org"
   },
   {
     "vocabulary_id": "foaf",
@@ -23,8 +13,7 @@
     "namespace": "http://xmlns.com/foaf/0.1/",
     "homepage": "http://xmlns.com/foaf/spec/",
     "sort_order": 3,
-    "name": "FOAF (Friend of a Friend)",
-    "count_of_links": 3
+    "name": "FOAF (Friend of a Friend)"
   },
   {
     "vocabulary_id": "rel",
@@ -32,7 +21,6 @@
     "namespace": "http://purl.org/vocab/relationship/",
     "homepage": "http://purl.org/vocab/relationship/",
     "sort_order": 4,
-    "name": "RELATIONSHIP",
-    "count_of_links": 2
+    "name": "RELATIONSHIP"
   }
 ]

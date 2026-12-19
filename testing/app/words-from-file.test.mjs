@@ -7,31 +7,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, tempDir, townHub, townModel } from '../her-app/lib.mjs';
-
-const MODEL = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
+import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
 
 test('a word the rulebook file has and the running app lacks reaches the page without a restart; the words the app has stay', async () => {
-  const dir = tempDir('southpark-words-');
+  const dir = tempDir('towns-words-');
   const hub = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), hub);
-  const town = path.join(dir, 'town.json');
-  fs.copyFileSync(townModel(), town);
-  const app = await startApp({ engine: 'typescript', port: 43393, env: { RULEBOOK_PATH: hub, SDLAF_RULEBOOK_PATH: town } });
+  const app = await startApp({ engine: 'typescript', port: 43393, env: { RULEBOOK_PATH: hub } });
   try {
     // The reader has unsaved changes, so the app does not take a changed file in (it never takes one over unsaved changes): the case in which it stays as it started.
-    const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].ReasoningId;
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: 4 } }] });
-    const before = (await app.api('GET', '/api/sdlaf')).texts;
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 4 } }] });
+    const before = (await app.api('GET', '/api/town')).texts;
     assert.equal(before['zz-new-word'], undefined, 'the running app has no such word');
-    // The page is made later: its word is in the file, and the app is not started again.
-    const file = JSON.parse(fs.readFileSync(town, 'utf8'));
-    file.PageTexts.data.push({ PageTextId: 'zz-new-word', Text: 'a word made after the app started', Name: 'zz-new-word' });
-    const first = file.PageTexts.data[0];
-    file.PageTexts.data[0] = { ...first, Text: `${first.Text} (changed in the file)` };
-    fs.writeFileSync(town, JSON.stringify(file));
-    const after = (await app.api('GET', '/api/sdlaf')).texts;
+    // The page is made later: its word is in the file (the words of the pages that show the town are its TownTexts rows), and the app is not started again.
+    const file = JSON.parse(fs.readFileSync(hub, 'utf8'));
+    file.TownTexts.data.push({ TownTextId: 'zz-new-word', Text: 'a word made after the app started', Name: 'zz-new-word' });
+    const first = file.TownTexts.data[0];
+    file.TownTexts.data[0] = { ...first, Text: `${first.Text} (changed in the file)` };
+    fs.writeFileSync(hub, JSON.stringify(file));
+    const after = (await app.api('GET', '/api/town')).texts;
     assert.equal(after['zz-new-word'], 'a word made after the app started', 'its word is on the page');
-    assert.equal(after[first.PageTextId], before[first.PageTextId], 'and a word the app already had is as the app has it');
+    assert.equal(after[first.TownTextId], before[first.TownTextId], 'and a word the app already had is as the app has it');
   } finally { app.stop(); }
 });

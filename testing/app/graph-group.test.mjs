@@ -15,10 +15,10 @@ const escape = `document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Esca
 
 test('the graph is at the top of its room; it grows down; a group is dragged together', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1100);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.querySelector('#graph [data-node="Sharon"]')`, 'the graph');
+    await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.querySelector('#graph [data-node="Clara"]')`, 'the graph');
     // The picture is at the top of its room, never centred in it, and starts right under the totals. (How tall the room is, and where the rule switches
     // are, is the frame's own layout: framed.css.)
     const room = await page.run(`(() => { const s = document.getElementById('graph'); return [Math.round(s.getBoundingClientRect().top - document.querySelector('.headline').getBoundingClientRect().bottom), s.getAttribute('preserveAspectRatio')]; })()`);
@@ -26,20 +26,20 @@ test('the graph is at the top of its room; it grows down; a group is dragged tog
     assert.equal(room[1], 'xMidYMin meet', 'and at the top of what room it has');
 
     // A group: Shift-click two, drag one, and the other goes the same way.
-    const [rx, ry] = await page.run(centre('Randy')), [sx, sy] = await page.run(centre('Sharon'));
+    const [rx, ry] = await page.run(centre('Martin')), [sx, sy] = await page.run(centre('Clara'));
     await page.click(rx, ry, { modifiers: 8 });
     await page.click(sx, sy, { modifiers: 8 });
-    assert.equal(await page.run(`document.querySelectorAll('#graph .node.grouped').length`), 2, 'Randy and Sharon are a group');
+    assert.equal(await page.run(`document.querySelectorAll('#graph .node.grouped').length`), 2, 'Martin and Clara are a group');
     await page.drag(rx, ry, rx + 40, ry + 90);
-    const [rx2, ry2] = await page.run(centre('Randy')), [sx2, sy2] = await page.run(centre('Sharon'));
-    assert.ok(Math.abs(rx2 - rx - 40) <= 3 && Math.abs(ry2 - ry - 90) <= 3, `Randy went where he was dragged (${rx2 - rx}, ${ry2 - ry})`);
-    assert.ok(Math.abs(sx2 - sx - (rx2 - rx)) <= 3 && Math.abs(sy2 - sy - (ry2 - ry)) <= 3, `and Sharon went with him (${sx2 - sx}, ${sy2 - sy})`);
+    const [rx2, ry2] = await page.run(centre('Martin')), [sx2, sy2] = await page.run(centre('Clara'));
+    assert.ok(Math.abs(rx2 - rx - 40) <= 3 && Math.abs(ry2 - ry - 90) <= 3, `Martin went where he was dragged (${rx2 - rx}, ${ry2 - ry})`);
+    assert.ok(Math.abs(sx2 - sx - (rx2 - rx)) <= 3 && Math.abs(sy2 - sy - (ry2 - ry)) <= 3, `and Clara went with him (${sx2 - sx}, ${sy2 - sy})`);
     await page.run(escape);
     assert.equal(await page.run(`document.querySelectorAll('#graph .node.grouped').length`), 0, 'Escape lets the group go');
 
     // Dragged below the picture, somebody makes it grow.
     const before = await page.run(viewBox);
-    const [mx, my] = await page.run(centre('Marvin'));   // Randy was dragged onto Stan above: Marvin is clear of everybody
+    const [mx, my] = await page.run(centre('Otto'));   // Martin was dragged onto Donny above: Otto is clear of everybody
     const bottom = await page.run(`Math.min(document.getElementById('graph').getBoundingClientRect().bottom + 160, innerHeight - 4)`);
     await page.drag(mx, my, mx, bottom);
     const after = await page.run(viewBox);

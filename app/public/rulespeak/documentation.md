@@ -1,6 +1,6 @@
-# 📘 Talisman's South Park ontology explainer — Docs
+# 📘 Effortless Towns — Docs
 
-_Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten facts, five rule switches, property wiring, provenance wording and current-value policy are rows, and every conclusion is a formula. Every rule is applied to everything known, six times over, the way her page's own reasoner loops; the rulebook then counts what a seventh round would add (Graphs.IsComplete), so a conclusion it did not reach is reported and never passed over. This rebuild added two rules (Subproperty, Transitive), the ancestor property and the links to outside vocabularies. Every fact that could hold over the cast is a candidate row; app/lib/candidates.mjs writes the candidates when a thing, value or property is added._
+_Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, five rule switches, property wiring, provenance wording and current-value policy are rows, and every conclusion is a formula. Every rule is applied to everything known, six times over, the way her page's own reasoner loops; the rulebook then counts what a seventh round would add (Graphs.IsComplete), so a conclusion it did not reach is reported and never passed over. This rebuild added two rules (Subproperty, Transitive), the ancestor property and the links to outside vocabularies. Every fact that could hold over the cast is a candidate row; app/lib/candidates.mjs writes the candidates when a thing, value or property is added._
 
 > Declarative business rules rendered from the rulebook. Every statement
 > below expresses truth in the business domain — it is neither a procedure
@@ -61,7 +61,7 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 
 | Label | Town ID | Town Description | Town Source | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Go to School is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Musician Town | bremen-musician-town | Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square. | After "The Town Musicians of Bremen" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project. | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | true | true | true | true | true | true | true | true | true | true | true | true | true | 2 | true | Bremen Musician Town | 34 | 27 | 0 | true | 0 | true | — | 10 | true | 35 | 44 | 45 | 44 | 45 | 798 | 799 |
+| Bremen Musician Town | bremen-musician-town | Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square. | After "The Town Musicians of Bremen" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project. | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | true | true | true | true | true | true | true | true | true | true | true | true | true | 2 | true | Bremen Musician Town | 34 | 28 | 0 | true | 0 | true | — | 10 | true | 35 | 44 | 45 | 44 | 45 | 808 | 809 |
 
 _ƒ marks a computed column._
 
@@ -75,16 +75,20 @@ _ƒ marks a computed column._
 | Is Enabled | True when an empty string. | _The rule's checkbox._ |
 | Sort Order | A defined attribute. | _Position in the rule list._ |
 | Is Addition | True when an empty string. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
+| Glyph | A defined attribute. | _The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse)._ |
+| Pick Group | A defined attribute. | _The group of the town's panel the rule is ticked in (PickGroups)._ |
+| Axiom Column | A defined attribute. | _Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the town's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches._ |
+| Is Required | True when an empty string. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
 | Name | The same as its label. | _Order 1. The rule's name._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ |
-|---|---|---|---|---|---|
-| Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | Inverse |
-| Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | Symmetric |
-| Property chain | A parent of a parent is a grandparent. | true | 4 | false | Property chain |
+| Label | Explanation | Is Enabled | Sort Order | Is Addition | Glyph | Pick Group | Axiom Column | Is Required | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | ⇄ | family | InverseLabel | true | Inverse |
+| Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | ↔ | friends | IsSymmetric | true | Symmetric |
+| Property chain | A parent of a parent is a grandparent. | true | 4 | false | ∘ | family | ChainOf | false | Property chain |
 
 _ƒ marks a computed column._
 
@@ -121,9 +125,10 @@ _ƒ marks a computed column._
 | Portrait | A defined attribute. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | A defined attribute. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Is Carried | True when an empty string. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
-| Portrait Name | The display name of the thing's portrait. | _Order 1. The name on the portrait's Fandom page._ |
-| Portrait Page | Taken from the linked portrait. | _Order 1. The Fandom page credited for the portrait._ |
-| Portrait Image | Taken from the linked portrait. | _Order 1. The original Fandom image._ |
+| Badge | A defined attribute. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
+| Portrait Name | The display name of the thing's portrait. | _Order 1. The name the portrait goes by._ |
+| Portrait Page | Taken from the linked portrait. | _Order 1. Where the portrait comes from._ |
+| Portrait Image | Taken from the linked portrait. | _Order 1. The picture itself._ |
 | Name | The same as its label. | _Order 1. The thing's name._ |
 | Node Key | The same as its thing ID. | _Order 1. The key the graph draws this thing under._ |
 | Count of Children | The total parent unit across the statements related to the thing. | _Order 17. People this thing is a parent of, stated or concluded._ |
@@ -138,11 +143,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Label | Kind | Sort Order | Sub Class of | Is Carried | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Otto | individual | 1 | — | false | Otto Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | Otto | Otto | 1 | 1 | 2 | 0 | 6 | 1 | true | person |
-| Martin | individual | 2 | — | false | Martin Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Martin | Martin | 1 | 0 | 1 | 0 | 6 | 4 | true | person |
-| Clara | individual | 3 | — | false | Clara Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Clara | Clara | 0 | 0 | 0 | 0 | 3 | 1 | true | person |
+| Label | Kind | Sort Order | Sub Class of | Is Carried | Badge | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Otto | individual | 1 | — | false | — | Otto Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | Otto | Otto | 1 | 1 | 2 | 0 | 6 | 1 | true | person |
+| Martin | individual | 2 | — | false | — | Martin Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Martin | Martin | 1 | 0 | 1 | 0 | 6 | 4 | true | person |
+| Clara | individual | 3 | — | false | — | Clara Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Clara | Clara | 0 | 0 | 0 | 0 | 3 | 1 | true | person |
 
 _ƒ marks a computed column._
 
@@ -150,10 +155,10 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
-| Display Name | A defined attribute. | _The name on the portrait's Fandom page._ |
-| Page | A defined attribute. | _The Fandom page credited for the portrait._ |
-| Image | A defined attribute. | _The original Fandom image._ |
+| **Portrait** | The pictures of the town's people and places, including those of people a reader may add. | — |
+| Display Name | A defined attribute. | _The name the portrait goes by._ |
+| Page | A defined attribute. | _Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it._ |
+| Image | A defined attribute. | _The picture itself: the drawing the app made from the town's description of it, or an image's address._ |
 | Sort Order | A defined attribute. | _Position in the credits._ |
 | Name | The same as its display name. | _Order 1. The portrait's name._ |
 
@@ -202,11 +207,13 @@ _ƒ marks a computed column._
 | Is Out of Ontology | True when an empty string. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Is Carried | True when an empty string. | _A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has._ |
 | Pick Group | A defined attribute. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
+| Inverse Wording | A defined attribute. | _How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
+| Lineage | A defined attribute. | _For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
 | Domain Class | A defined attribute. | _The class the domain rule gives this property's subject._ |
 | Range Class | A defined attribute. | _The class the range rule gives this property's object._ |
 | Sort Order | A defined attribute. | _Position in the Add fact form's property list._ |
 | Value Node Label | A defined attribute. | _The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | A defined attribute. | _How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | A defined attribute. | _How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | A defined attribute. | _How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | A defined attribute. | _The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | A defined attribute. | _Position of this property in the current-record summary._ |
@@ -215,11 +222,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | false | family | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | false | family | — | above | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | false | family | — | below | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | false | family | — | — | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ marks a computed column._
 
@@ -232,16 +239,95 @@ _ƒ marks a computed column._
 | Property | A defined attribute. | _The property the axiom is about: the one inverted, the narrower one of a subproperty, the one a chain derives, or the first of a disjoint pair._ |
 | First | A defined attribute. | _The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair._ |
 | Second | A defined attribute. | _The chain's second link._ |
+| Is Carried | True when an empty string. | _TRUE for an axiom the town wrote itself (through the conversation, a page or its town file): it is written into the town's file. Blank for the platform's own axioms._ |
 | Name | The same as its property axiom ID. | _Order 1. The axiom's key._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ |
-|---|
-| inverse:isParentOf |
-| disjoint:isParentOf~isSpouseOf |
-| inverse:isChildOf |
+| Is Carried | Name ƒ |
+|---|---|
+| — | inverse:isParentOf |
+| — | disjoint:isParentOf~isSpouseOf |
+| — | inverse:isChildOf |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Class Definition** | Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else. | — |
+| Label | A defined attribute. | _The class in words._ |
+| Meaning | A defined attribute. | _What makes somebody or something one, in a sentence._ |
+| Intersection of | A defined attribute. | _The classes a member must be of, comma-separated; with the restriction below, if the row has one._ |
+| On Property | A defined attribute. | _The property the restriction is about._ |
+| On Inverse | True when an empty string. | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
+| Has Value | A defined attribute. | _The restriction is a value: the member has this individual, or this literal, as the property's value._ |
+| Some Values From | A defined attribute. | _The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class)._ |
+| Min Count | A defined attribute. | _The restriction is a least number: the member has the property to at least this many._ |
+| Min Count From | A defined attribute. | _The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town's tables get a setting of the same name, so the number is a row and changing it changes no formula._ |
+| On Class | A defined attribute. | _With a least or a most number: only the property's values that are of this class are counted._ |
+| Max Count | A defined attribute. | _A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL._ |
+| Is Closed World | True when an empty string. | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
+| Switch Field | A defined attribute. | _The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown._ |
+| Badge | A defined attribute. | _The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none._ |
+| Pick Group | A defined attribute. | _The group of the town's panel this class is listed under (PickGroups); blank is listed under Other._ |
+| Is Carried | True when an empty string. | _TRUE for a definition the town wrote or changed itself (through the conversation, a page or its town file): it is the town's own, kept in its versions and written into its town file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every town is laid with as the build has them._ |
+| Sort Order | A defined attribute. | _The order the definitions are listed in._ |
+| Name | The same as its class definition ID. | _Order 1. The definition's key._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Label | Meaning | Intersection of | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Switch Field | Badge | Pick Group | Is Carried | Sort Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | A school that at least so many students attend; how many is the town's setting. | School | true | — | — | — | Graphs.BigSchoolMinSize | Student | — | — | BigSchoolIsOn | big | school | — | 1 | BigSchool |
+| At a big school | Somebody who attends a big school. | — | — | — | BigSchool | — | — | — | — | — | BigSchoolStudentIsOn | bus | school | — | 2 | BigSchoolStudent |
+| Empty building | A building nobody attends, as far as the town's facts say. A school is a building. | Building | true | — | — | — | — | — | 0 | true | EmptyBuildingIsOn | empty | school | — | 3 | EmptyBuilding |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Pick Group** | The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup). | — |
+| Label | A defined attribute. | _How the panel words the group._ |
+| Description | A defined attribute. | _What the group is about, in plain words: the hover over its heading._ |
+| Sort Order | A defined attribute. | _Position of the group in the panel._ |
+| Name | The same as its label. | _Order 1. The group, as the panel words it._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Label | Description | Sort Order | Name ƒ |
+|---|---|---|---|
+| Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 | Family |
+| Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 | Friends and siblings |
+| School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 | School |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Pick Link** | How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs. | — |
+| From Pick | A defined attribute. | _A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name._ |
+| Relation | A defined attribute. | _produces (a rule makes a class), reads (a class reads another class or a setting), counts (a class counts the facts of a relationship), needs (it cannot work without the other)._ |
+| To Pick | A defined attribute. | _The other end, named the same way; a setting is setting:<the field of the Graphs row>._ |
+| Is Required | True when an empty string. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
+| Name | The same as its pick link ID. | _Order 1. The connection's key._ |
+
+<details open>
+<summary>Example data</summary>
+
+| From Pick | Relation | To Pick | Is Required | Name ƒ |
+|---|---|---|---|---|
+| rule:domain | produces | Student | false | rule:domain\|produces\|Student |
+| rule:domain | produces | School | false | rule:domain\|produces\|School |
+| class:EmptyBuilding | counts | attends | true | class:EmptyBuilding\|counts\|attends |
 
 _ƒ marks a computed column._
 
@@ -257,7 +343,7 @@ _ƒ marks a computed column._
 | Object Value | A defined attribute. | _The literal value, for a datatype property._ |
 | Is Listed | True when an empty string. | _Shown in the page's fact list._ |
 | Is Built in | True when an empty string. | _One of the page's teaching facts; the reader cannot remove it._ |
-| Is Detail | True when an empty string. | _One of Stan's detail facts that Show Stan's details switches on._ |
+| Is Detail | True when an empty string. | _One of Donny's detail facts that Show Donny's details switches on._ |
 | Is Stated | True when an empty string. | _The fact's checkbox._ |
 | Activation Seq | A defined attribute. | _When the fact was last switched on, as a running number; decides which value is current._ |
 | Sort Order | A defined attribute. | _Position in the fact list; candidates follow the listed facts._ |
@@ -435,9 +521,9 @@ _ƒ marks a computed column._
 
 | Label | Namespace | Homepage | Sort Order | Name ƒ |
 |---|---|---|---|---|
-| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | Jessica Talisman's explainer model |
 | Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org |
 | FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) |
+| RELATIONSHIP | http://purl.org/vocab/relationship/ | http://purl.org/vocab/relationship/ | 4 | RELATIONSHIP |
 
 _ƒ marks a computed column._
 
@@ -464,9 +550,9 @@ _ƒ marks a computed column._
 
 | Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
 |---|---|---|---|---|---|---|---|---|
-| is | Person | 1 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Person | — | explainer:Person | Person | Person is explainer:Person |
-| is | School | 2 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | School | — | explainer:School | School | School is explainer:School |
-| is | hasRole | 5 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | — | has role | explainer:hasRole | has role | has role is explainer:hasRole |
+| rdfs:subClassOf | Person | 8 | https://schema.org/ | Person | — | schema:Person | Person | Person rdfs:subClassOf schema:Person |
+| rdfs:subClassOf | Person | 9 | http://xmlns.com/foaf/0.1/ | Person | — | foaf:Person | Person | Person rdfs:subClassOf foaf:Person |
+| rdfs:subClassOf | School | 10 | https://schema.org/ | School | — | schema:School | School | School rdfs:subClassOf schema:School |
 
 _ƒ marks a computed column._
 
@@ -502,7 +588,7 @@ _ƒ marks a computed column._
 | Label | A defined attribute. | _The button's text._ |
 | Note | A defined attribute. | _The note shown under the buttons after this one is pressed; blank clears it._ |
 | Sort Order | A defined attribute. | _Position among the buttons._ |
-| Button Group | A defined attribute. | _'stan' for the two imagined changes, 'facts' for the buttons under the fact list._ |
+| Button Group | A defined attribute. | _'subject' for the two imagined changes, 'facts' for the buttons under the fact list._ |
 | Is Primary | True when an empty string. | _Drawn as the filled button._ |
 | Fact Baseline | A defined attribute. | _What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on)._ |
 | Layout | A defined attribute. | _The node layout the graph returns to; blank keeps the current positions._ |
@@ -519,8 +605,8 @@ _ƒ marks a computed column._
 
 | Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | true | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | true | true |
+| Move Donny to grade 5 | This imagined change updates Donny’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | subject | false | keep | — | true | true | false | — | Move Donny to grade 5 | true | true |
+| Donny leaves school | This imagined change clears Donny’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | subject | false | keep | — | true | true | false | — | Donny leaves school | true | true |
 | Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | true | true |
 
 _ƒ marks a computed column._
@@ -544,9 +630,9 @@ _ƒ marks a computed column._
 
 | Object Key | Action | Adds to List | Sort Order | Name ƒ |
 |---|---|---|---|---|
-| Person | on | true | 1 | stan-grade-five:Stan\|isA\|Person |
-| 5 | on | true | 2 | stan-grade-five:Stan\|hasGradeLevel\|5 |
-| Person | on | true | 3 | stan-leaves-school:Stan\|isA\|Person |
+| Person | on | true | 1 | subject-grade-five:Donny\|isA\|Person |
+| 5 | on | true | 2 | subject-grade-five:Donny\|hasGradeLevel\|5 |
+| Person | on | true | 3 | subject-leaves-school:Donny\|isA\|Person |
 
 _ƒ marks a computed column._
 
@@ -607,7 +693,7 @@ _ƒ marks a computed column._
 
 | Thing | Name ƒ |
 |---|---|
-| NorthParkHigh | basic-town:NorthParkHigh |
+| BremenHigh | basic-town:BremenHigh |
 
 _ƒ marks a computed column._
 
@@ -616,7 +702,7 @@ _ƒ marks a computed column._
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Node Layout** | Node positions in the graph's 380 by 480 drawing, one set per layout. | — |
-| Layout | A defined attribute. | _The layout: 'default' or 'stan-details'._ |
+| Layout | A defined attribute. | _The layout: 'default' or 'subject-details'._ |
 | Node Key | A defined attribute. | _The node: a thing's key, or literal\|value\|datatype._ |
 | X | A defined attribute. | _Horizontal position._ |
 | Y | A defined attribute. | _Vertical position._ |
@@ -627,9 +713,9 @@ _ƒ marks a computed column._
 
 | Layout | Node Key | X | Y | Name ƒ |
 |---|---|---|---|---|
-| default | Marvin | 70 | 45 | default:Marvin |
-| default | Randy | 195 | 125 | default:Randy |
-| default | Sharon | 318 | 55 | default:Sharon |
+| default | Otto | 70 | 45 | default:Otto |
+| default | Martin | 195 | 125 | default:Martin |
+| default | Clara | 318 | 55 | default:Clara |
 
 _ƒ marks a computed column._
 
@@ -667,9 +753,28 @@ _ƒ marks a computed column._
 
 | Text | Name ƒ |
 |---|---|
-| South Park Ontology Explainer, on one rulebook | page-title |
+| Effortless Towns: an ontology explainer, on one rulebook | page-title |
 | A rulebook rebuild of the explainer by | byline-prefix |
 | Jessica Talisman | byline-author |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Town Text** | The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys. | — |
+| Text | A defined attribute. | _The string._ |
+| Name | The same as its town text ID. | _Order 1. The string's key._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Text | Name ƒ |
+|---|---|
+| The town, from the other side of the coin | title |
+| The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it. | lede |
+| Computed by | engine-label |
 
 _ƒ marks a computed column._
 
@@ -741,9 +846,54 @@ _ƒ marks a computed column._
 
 | Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | South Park | South Park | A page made for this town, on the same model: South Park Street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /sdlaf-model/street/ | sdlaf | — | — | South Park |
+| 1 | Street | Street | A page made for a town, on the same model: the street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /v2/street/ | tables | — | — | Street |
 | 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | left | Graph |
 | 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Street Feature Group** | The groups the street's settings list its drawings under. | — |
+| Label | A defined attribute. | _The group's heading in the street's settings._ |
+| Description | A defined attribute. | _What the group's features have in common: the hover of its heading._ |
+| Sort Order | A defined attribute. | _Order of the groups in the street's settings._ |
+| Name | The same as its label. | _Order 1. The group's name._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Label | Description | Sort Order | Name ƒ |
+|---|---|---|---|
+| Out and about | What people do on the street: play, juggle, fight. | 1 | Out and about |
+| Who they are | What a person's picture and house say about them: a color, an address, a cap. | 2 | Who they are |
+| Schools | Whether children go to school, and how schools are drawn: big, with a bus, or empty. | 3 | Schools |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Street Feature** | What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws. | — |
+| Label | A defined attribute. | _How the page words the drawing._ |
+| Description | A defined attribute. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Street Feature Group | A defined attribute. | _The group of the street's settings it is listed under._ |
+| Switch Field | A defined attribute. | _The field of the Graphs row that switches the drawing on and off._ |
+| Requires Property | A defined attribute. | _The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the town's ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered._ |
+| Sort Order | A defined attribute. | _Position in the street's settings._ |
+| Name | The same as its label. | _Order 1. The drawing, as the page words it._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Label | Description | Switch Field | Requires Property | Sort Order | Name ƒ |
+|---|---|---|---|---|---|
+| Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads is friend of. | StreetFriendsPlayIsOn | isFriendOf | 1 | Friends play at the park |
+| A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | StreetJugglerIsOn | isJuggler | 2 | A juggler juggles |
+| Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | StreetSiblingFightsIsOn | isSiblingOf | 3 | Siblings fight at night |
 
 _ƒ marks a computed column._
 
@@ -993,7 +1143,7 @@ _ƒ marks a computed column._
 
 | Phase Number | Title | Description | Price Adjustment | Single Package | Image URL | Quoted Price | Duration Months | Phase Kind | Is Current Bid |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | The first release | The South Park ontology as one town you can look at and change from four sides. It starts on the original explainer page, then the same facts become editable statements, concept tables and one cohesive model, and the same town goes out to Excel and back and is edited in the rulebook editor. A change made anywhere shows up on every other tab, and the home tab always keeps the original layout. | — | — | — | — | — | fixed-price | true |
+| 1 | The first release | One town’s ontology you can look at and change from four sides. It starts on the original explainer page, then the same facts become editable statements, concept tables and one cohesive model, and the same town goes out to Excel and back and is edited in the rulebook editor. A change made anywhere shows up on every other tab, and the home tab always keeps the original layout. | — | — | — | — | — | fixed-price | true |
 
 </details>
 
@@ -1070,7 +1220,7 @@ _ƒ marks a computed column._
 
 | Section Key | Title | Body | Mode | Sort Order | Client Visible |
 |---|---|---|---|---|---|
-| masthead | The South Park Ontology Explainer | — | — | 1 | true |
+| masthead | Effortless Towns | — | — | 1 | true |
 | thesis | One town, four tabs, one set of facts | Start on the original explainer page, then edit the same ontology as statements, as concepts and as one cohesive model, through Excel or in the rulebook editor, and watch every change show up everywhere else. You pick from {{stories}} stories; your pick comes to {{total}}. | — | 2 | true |
 
 </details>
@@ -1147,8 +1297,8 @@ _ƒ marks a computed column._
 
 | Email Address | Display Name | Is Active | Name ƒ |
 |---|---|---|---|
-| admin@southpark.test | Town Admin | true | Town Admin |
-| stan@southpark.test | Stan | true | Stan |
+| admin@towns.test | Town Admin | true | Town Admin |
+| donny@towns.test | Donny | true | Donny |
 | ej@effortlessapi.com | EJ | true | EJ |
 
 _ƒ marks a computed column._
@@ -1209,6 +1359,7 @@ _ƒ marks a computed column._
 - a **property** may reference one **thing**
 - a **property axiom** references exactly one **firing kind**
 - a **property axiom** references exactly one **property**
+- a **class definition** may reference one **property**
 - a **statement** references exactly one **graph**
 - a **statement** references exactly one **thing**
 - a **statement** references exactly one **property**
@@ -1231,6 +1382,7 @@ _ƒ marks a computed column._
 - a **scenario rule setting** references exactly one **rule**
 - a **scenario pick** references exactly one **scenario**
 - a **scenario departure** references exactly one **scenario**
+- a **street feature** may reference one **street feature group**
 - a **rulebook version** may reference one **engine**
 - a **rulebook version** may reference one **town**
 - an **ERB table** may reference one **ERB table**
@@ -1276,6 +1428,9 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A property axiom **must** reference exactly one firing kind as its kind.
 - A property axiom **must** reference exactly one property.
 - A property axiom **must** reference exactly one property as its first.
+- A class definition **must** have a label.
+- A pick group **must** have a label; a description; and a sort order.
+- A pick link **must** have a from pick; a relation; and a to pick, and record whether it is required.
 - A statement **must** reference exactly one graph.
 - A statement **must** reference exactly one thing as its subject.
 - A statement **must** reference exactly one property.
@@ -1311,9 +1466,12 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A node layout **must** have a layout; a node key; a x; and a y.
 - A layout slot **must** have a sort order; a x; and a y.
 - A page text **must** have a text.
+- A town text **must** have a text.
 - An engine **must** have a label; a substrate; a description; and a sort order, and record whether it is a default.
 - A rulebook tool **must** have a label; an adds; a sort order; and a form.
 - A stop **must** have a number; a label; a chip label; a shows; an adds; an editor path; and a form.
+- A street feature group **must** have a label; a description; and a sort order.
+- A street feature **must** have a label; a description; a switch field; and a sort order.
 - A town template **must** have a label; a description; a file; and a sort order, and record whether it is a default and whether it is a random.
 - An app user **must** have an email address, and record whether it is active.
 - An ERB customization **must** have a name.
@@ -1367,135 +1525,141 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-35 Name** | A portrait aliase's name is the same as its portrait alias ID. |
 | **DR-36 Name** | A property's name is the same as its label. |
 | **DR-37 Name** | A property axiom's name is the same as its property axiom ID. |
-| **DR-38 Subject Label** | A statement's subject label — taken from the linked subject. |
-| **DR-39 Property Label** | A statement's property label — taken from the linked property. |
-| **DR-40 Object Label** | A statement's object label — taken from the linked object thing. |
-| **DR-41 Property Datatype** | A statement's property datatype — taken from the linked property. |
-| **DR-42 Property Has One Current Value** | A statement's property has one current value when the linked property has a one current value. |
-| **DR-43 Property is Out of Ontology** | A statement's property is out of ontology when the linked property is out of ontology. |
-| **DR-44 Property Domain Class** | A statement's property domain class — taken from the linked property. |
-| **DR-45 Property Range Class** | A statement's property range class — taken from the linked property. |
-| **DR-46 Literal Quote** | A statement's literal quote — taken from the linked graph. |
-| **DR-47 Literal Type Marker** | A statement's literal type marker — taken from the linked graph. |
-| **DR-48 Built in Source Text** | A statement's built in source text — taken from the linked graph. |
-| **DR-49 User Source Text** | A statement's user source text — taken from the linked graph. |
-| **DR-50 Next Fact Sort Order** | A statement's next fact sort order — taken from the linked graph. |
-| **DR-51 Is Literal** | A statement is considered literal if the object thing is blank. |
-| **DR-52 Object Text** | The statement's object text is determined by the following priority:<br>1. the object value, if the object thing is blank;<br>2. in all other cases, the object label. |
-| **DR-53 Name** | A statement's name is computed as the subject label, followed by a space, followed by the property label, followed by a space, followed by the object text. |
-| **DR-54 Words** | A statement's words is computed as the subject label, followed by a space, followed by the property label, followed by a space, followed by the literal quote, followed by the object value, followed by the literal quote, followed by the literal type marker, followed by the property datatype if the object thing is blank, in all other cases the object label. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-55 Source** | The statement's source is determined by the following priority:<br>1. the built in source text, if the built in flag is set;<br>2. in all other cases, the user source text. |
-| **DR-56 Subject Property Key** | A statement's subject property key is computed as the subject, followed by “|”, followed by the property. |
-| **DR-57 Latest Sibling Activation Seq** | A statement's latest sibling activation seq is the largest activation seq across the statements related to the statement. |
-| **DR-58 Is in Effect When Stated** | A statement is considered in-effect-when-stated if all of the following hold: the activation seq is greater than 0 and at least one of the following holds: the property has one current value flag is not set or the activation seq is the latest sibling activation seq. |
-| **DR-59 Is in Effect** | A statement is considered in-effect if all of the following hold: the stated flag is set; the property is out of ontology flag is not set; and at least one of the following holds: the property has one current value flag is not set or the activation seq is the latest sibling activation seq. |
-| **DR-60 Listed Unit** | The statement's listed unit is determined by the following priority:<br>1. 1, if the listed flag is set;<br>2. in all other cases, 0. |
-| **DR-61 In Effect Unit** | The statement's in effect unit is determined by the following priority:<br>1. 1, if the in effect flag is set;<br>2. in all other cases, 0. |
-| **DR-62 Listed Off Unit** | The statement's listed off unit is determined by the following priority:<br>1. 1, if all of the following hold: the listed flag is set and the in effect flag is not set;<br>2. in all other cases, 0. |
-| **DR-63 Is Next to Add** | A statement is considered a next to add if all of the following hold: the listed off unit is 1 and the sort order is the next fact sort order. |
-| **DR-64 Count of Firings in Round1** | A statement's count of firings in round1 is the total fired in round1 unit across the firings related to the statement. |
-| **DR-65 Holds After Round1** | A statement is considered to hold an after round1 if at least one of the following holds: the in effect flag is set or the count of firings in round1 is greater than 0. |
-| **DR-66 Count of Firings in Round2** | A statement's count of firings in round2 is the total fired in round2 unit across the firings related to the statement. |
-| **DR-67 Holds After Round2** | A statement is considered to hold an after round2 if at least one of the following holds: the in effect flag is set or the count of firings in round2 is greater than 0. |
-| **DR-68 Count of Firings in Round3** | A statement's count of firings in round3 is the total fired in round3 unit across the firings related to the statement. |
-| **DR-69 Holds** | A statement is considered to hold if at least one of the following holds: the in effect flag is set or the count of firings in round3 is greater than 0. |
-| **DR-70 Is Conclusion** | A statement is considered a conclusion if all of the following hold: the holds flag is set and the in effect flag is not set. |
-| **DR-71 Holds Unit** | The statement's holds unit is determined by the following priority:<br>1. 1, if the holds flag is set;<br>2. in all other cases, 0. |
-| **DR-72 Conclusion Unit** | The statement's conclusion unit is determined by the following priority:<br>1. 1, if the conclusion flag is set;<br>2. in all other cases, 0. |
-| **DR-73 Concluded Round** | The statement's concluded round is determined by the following priority:<br>1. 0, if the in effect flag is set;<br>2. 1, if the holds after round1 flag is set;<br>3. 2, if the holds after round2 flag is set;<br>4. 3, if the holds flag is set;<br>5. in all other cases, 0. |
-| **DR-74 Ancestor Unit** | The statement's ancestor unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isAncestorOf”;<br>2. in all other cases, 0. |
-| **DR-75 Parent Unit** | The statement's parent unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isParentOf”;<br>2. in all other cases, 0. |
-| **DR-76 Grandparent Unit** | The statement's grandparent unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isGrandparentOf”;<br>2. in all other cases, 0. |
-| **DR-77 Place Unit** | The statement's place unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “attends”;<br>2. in all other cases, 0. |
-| **DR-78 First Round One Order Key** | A statement's first round one order key is the smallest round one order key across the statement's firings that are round one single fired unit. |
-| **DR-79 Snap Position** | The statement's snap position is determined by the following priority:<br>1. the sort order, if the in effect flag is set;<br>2. 100000 plus the first round one order key, if the first round one order key is greater than 0;<br>3. the concluded round times 1000000 plus the sort order, if the holds flag is set;<br>4. in all other cases, 0. |
-| **DR-80 First Fired Order Key** | A statement's first fired order key is the smallest order key across the statement's firings that are fired unit. |
-| **DR-81 Subject Node Key** | A statement's subject node key is the same as its subject. |
-| **DR-82 Object Node Key** | The statement's object node key is determined by the following priority:<br>1. “literal|”, followed by the object value, followed by “|”, followed by the property datatype, if the object thing is blank;<br>2. in all other cases, the object thing. |
-| **DR-83 Object Thing Node Kind** | A statement's object thing node kind — taken from the linked object thing. |
-| **DR-84 Object Node Kind** | The statement's object node kind is determined by the following priority:<br>1. “value”, if the object thing is blank;<br>2. in all other cases, the object thing node kind. |
-| **DR-85 Object Value Node Label** | A statement's object value node label — taken from the linked property. |
-| **DR-86 Count of Violations As First** | A statement's count of violations as first is the total violation unit across the disjoint checks related to the statement. |
-| **DR-87 Count of Violations As Second** | A statement's count of violations as second is the total violation unit across the disjoint checks related to the statement. |
-| **DR-88 Is in Contradiction** | A statement is considered in-contradiction if at least one of the following holds: the count of violations as first is greater than 0 or the count of violations as second is greater than 0. |
-| **DR-89 Count of Pending Firings** | A statement's count of pending firings is the total pending unit across the firings related to the statement. |
-| **DR-90 Pending Unit** | The statement's pending unit is determined by the following priority:<br>1. 1, if the count of pending firings is greater than 0;<br>2. in all other cases, 0. |
-| **DR-91 Rule Enabled** | A firing's rule enabled when the linked rule is enabled. |
-| **DR-92 Kind Wording** | A firing's kind wording — taken from the linked kind. |
-| **DR-93 Kind Sort Order** | A firing's kind sort order — taken from the linked kind. |
-| **DR-94 Target Subject Label** | A firing's target subject label — taken from the linked target. |
-| **DR-95 Target Property Label** | A firing's target property label — taken from the linked target. |
-| **DR-96 Target Object Text** | A firing's target object text — taken from the linked target. |
-| **DR-97 Target is Conclusion** | A firing's target is conclusion when the linked target is a conclusion. |
-| **DR-98 Target Subject Node Key** | A firing's target subject node key — taken from the linked target. |
-| **DR-99 Target Object Node Key** | A firing's target object node key — taken from the linked target. |
-| **DR-100 Target First Fired Order Key** | A firing's target first fired order key — taken from the linked target. |
-| **DR-101 First Words** | A firing's first words — taken from the linked first. |
-| **DR-102 Second Words** | A firing's second words — taken from the linked second. |
-| **DR-103 First is in Effect** | A firing's first is in effect when the linked first is in effect. |
-| **DR-104 First Property** | A firing's first property — taken from the linked first. |
-| **DR-105 First Property Domain Class** | A firing's first property domain class — taken from the linked first. |
-| **DR-106 First Property Range Class** | A firing's first property range class — taken from the linked first. |
-| **DR-107 First Sort Order** | A firing's first sort order — taken from the linked first. |
-| **DR-108 Second is in Effect** | A firing's second is in effect when the linked second is in effect. |
-| **DR-109 First Holds After Round1** | A firing's first holds after round1 when the linked first is holds after round1. |
-| **DR-110 Second Holds After Round1** | A firing's second holds after round1 when the linked second is holds after round1. |
-| **DR-111 First Holds After Round2** | A firing's first holds after round2 when the linked first is holds after round2. |
-| **DR-112 Second Holds After Round2** | A firing's second holds after round2 when the linked second is holds after round2. |
-| **DR-113 First Holds** | A firing's first holds when the linked first is holds. |
-| **DR-114 Second Holds** | A firing's second holds when the linked second is holds. |
-| **DR-115 Target Holds** | A firing's target holds when the linked target is holds. |
-| **DR-116 Target Property** | A firing's target property — taken from the linked target. |
-| **DR-117 Target Property is Out of Ontology** | A firing's target property is out of ontology when the linked target is out of ontology. |
-| **DR-118 Applies** | A firing is considered to applie if all of the following hold: the rule enabled flag is set and the target property is out of ontology flag is not set. |
-| **DR-119 First Snap Position** | A firing's first snap position — taken from the linked first. |
-| **DR-120 Second Snap Position** | A firing's second snap position — taken from the linked second. |
-| **DR-121 Fired in Round1 Unit** | The firing's fired in round1 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first is in effect flag is set; and at least one of the following holds: the second is blank or the second is in effect flag is set;<br>2. in all other cases, 0. |
-| **DR-122 Fired in Round2 Unit** | The firing's fired in round2 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds after round1 flag is set; and at least one of the following holds: the second is blank or the second holds after round1 flag is set;<br>2. in all other cases, 0. |
-| **DR-123 Fired in Round3 Unit** | The firing's fired in round3 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds after round2 flag is set; and at least one of the following holds: the second is blank or the second holds after round2 flag is set;<br>2. in all other cases, 0. |
-| **DR-124 Round One Single Fired Unit** | The firing's round one single fired unit is determined by the following priority:<br>1. 1, if all of the following hold: the fired in round1 unit is 1 and the second is blank;<br>2. in all other cases, 0. |
-| **DR-125 Round One Order Key** | A firing's round one order key is computed as the first sort order times 10 plus the kind sort order. |
-| **DR-126 Pending Unit** | The firing's pending unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds flag is set; at least one of the following holds: the second is blank or the second holds flag is set; and the target holds flag is not set;<br>2. in all other cases, 0. |
-| **DR-127 Fired Unit** | A firing's fired unit is the same as its fired in round3 unit. |
-| **DR-128 Round** | The firing's round is determined by the following priority:<br>1. 1, if the fired in round1 unit is 1;<br>2. 2, if the fired in round2 unit is 1;<br>3. 3, if the fired in round3 unit is 1;<br>4. in all other cases, 0. |
-| **DR-129 Order Key** | A firing's order key is computed as the round times 1000000000000000 plus the first snap position times 100000000 plus the kind sort order times 10000000 plus 0 if the second is blank, in all other cases the second snap position. |
-| **DR-130 Is Chosen** | A firing is considered a chosen if all of the following hold: the fired unit is 1; the target is conclusion flag is set; and the order key is the target first fired order key. |
-| **DR-131 Card Text** | The firing's card text is determined by the following priority:<br>1. “Worked out by the ”, followed by the kind wording, followed by “ from “”, followed by the first words, followed by “””, followed by “ and “”, followed by the second words, followed by “”” if at least one of the following holds: the kind is “chain” or the kind is “transitive”, in all other cases “ and “”, followed by the first property, followed by “ has domain ”, followed by the first property domain class, followed by “”” if the kind is “domain”, in all other cases “ and “”, followed by the first property, followed by “ has range ”, followed by the first property range class, followed by “”” if the kind is “range”, in all other cases “ and “”, followed by the first property, followed by “ is a subproperty of ”, followed by the target property, followed by “””, followed by a period, if the chosen flag is set;<br>2. in all other cases, an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-132 Name** | A firing's name is the same as its firing ID. |
-| **DR-133 Rule Enabled** | A disjoint check's rule enabled when the linked rule is enabled. |
-| **DR-134 First Holds** | A disjoint check's first holds when the linked first is holds. |
-| **DR-135 Second Holds** | A disjoint check's second holds when the linked second is holds. |
-| **DR-136 Subject Label** | A disjoint check's subject label — taken from the linked first. |
-| **DR-137 Object Label** | A disjoint check's object label — taken from the linked first. |
-| **DR-138 Violation Unit** | The disjoint check's violation unit is determined by the following priority:<br>1. 1, if all of the following hold: the rule enabled flag is set; the first holds flag is set; and the second holds flag is set;<br>2. in all other cases, 0. |
-| **DR-139 Alarm Text** | The disjoint check's alarm text is determined by the following priority:<br>1. “Contradiction found. ”, followed by the subject label, followed by “ is recorded as both parent and spouse of ”, followed by the object label, followed by “. Check those facts and the selected disjoint rule.”, if the violation unit is 1;<br>2. in all other cases, an empty string. |
-| **DR-140 Name** | A disjoint check's name is the same as its disjoint check ID. |
-| **DR-141 Name** | A vocabulary's name is the same as its label. |
-| **DR-142 Namespace** | A vocabulary link's namespace — taken from the linked vocabulary. |
-| **DR-143 Thing Label** | A vocabulary link's thing label — taken from the linked thing. |
-| **DR-144 Property Label** | A vocabulary link's property label — taken from the linked property. |
-| **DR-145 Curie** | A vocabulary link's curie is computed as the vocabulary, followed by “:”, followed by the local name. |
-| **DR-146 Term Label** | The vocabulary link's term label is determined by the following priority:<br>1. the property label, if the thing is blank;<br>2. in all other cases, the thing label. |
-| **DR-147 Name** | A vocabulary link's name is computed as the term label, followed by a space, followed by the relation, followed by a space, followed by the curie. |
-| **DR-148 Name** | A scenario's name is the same as its label. |
-| **DR-149 Graph Has Facts to Add** | A scenario's graph has facts to add when the linked graph has a facts to add. |
-| **DR-150 Is Available** | A scenario is considered available if at least one of the following holds: the fact baseline is not “next” or the graph has facts to add flag is set. |
-| **DR-151 Name** | A scenario fact change's name is the same as its scenario fact change ID. |
-| **DR-152 Name** | A scenario rule setting's name is the same as its scenario rule setting ID. |
-| **DR-153 Name** | A scenario pick's name is the same as its scenario pick ID. |
-| **DR-154 Name** | A scenario departure's name is the same as its scenario departure ID. |
-| **DR-155 Name** | A node layout's name is the same as its node layout ID. |
-| **DR-156 Name** | A layout slot's name is the same as its layout slot ID. |
-| **DR-157 Name** | A page text's name is the same as its page text ID. |
-| **DR-158 Name** | An engine's name is the same as its label. |
-| **DR-159 Name** | A rulebook tool's name is the same as its label. |
-| **DR-160 Name** | A stop's name is the same as its label. |
-| **DR-161 Name** | A town template's name is the same as its label. |
-| **DR-162 Name** | A rulebook version's name is computed as “v”, followed by the number. |
-| **DR-163 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
-| **DR-164 Name** | An app user's name is the same as its display name. |
-| **DR-165 Name** | An app role's name is the same as its title. |
-| **DR-166 Name** | A town's name is the same as its label. |
+| **DR-38 Name** | A class definition's name is the same as its class definition ID. |
+| **DR-39 Name** | A pick group's name is the same as its label. |
+| **DR-40 Name** | A pick link's name is the same as its pick link ID. |
+| **DR-41 Subject Label** | A statement's subject label — taken from the linked subject. |
+| **DR-42 Property Label** | A statement's property label — taken from the linked property. |
+| **DR-43 Object Label** | A statement's object label — taken from the linked object thing. |
+| **DR-44 Property Datatype** | A statement's property datatype — taken from the linked property. |
+| **DR-45 Property Has One Current Value** | A statement's property has one current value when the linked property has a one current value. |
+| **DR-46 Property is Out of Ontology** | A statement's property is out of ontology when the linked property is out of ontology. |
+| **DR-47 Property Domain Class** | A statement's property domain class — taken from the linked property. |
+| **DR-48 Property Range Class** | A statement's property range class — taken from the linked property. |
+| **DR-49 Literal Quote** | A statement's literal quote — taken from the linked graph. |
+| **DR-50 Literal Type Marker** | A statement's literal type marker — taken from the linked graph. |
+| **DR-51 Built in Source Text** | A statement's built in source text — taken from the linked graph. |
+| **DR-52 User Source Text** | A statement's user source text — taken from the linked graph. |
+| **DR-53 Next Fact Sort Order** | A statement's next fact sort order — taken from the linked graph. |
+| **DR-54 Is Literal** | A statement is considered literal if the object thing is blank. |
+| **DR-55 Object Text** | The statement's object text is determined by the following priority:<br>1. the object value, if the object thing is blank;<br>2. in all other cases, the object label. |
+| **DR-56 Name** | A statement's name is computed as the subject label, followed by a space, followed by the property label, followed by a space, followed by the object text. |
+| **DR-57 Words** | A statement's words is computed as the subject label, followed by a space, followed by the property label, followed by a space, followed by the literal quote, followed by the object value, followed by the literal quote, followed by the literal type marker, followed by the property datatype if the object thing is blank, in all other cases the object label. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-58 Source** | The statement's source is determined by the following priority:<br>1. the built in source text, if the built in flag is set;<br>2. in all other cases, the user source text. |
+| **DR-59 Subject Property Key** | A statement's subject property key is computed as the subject, followed by “|”, followed by the property. |
+| **DR-60 Latest Sibling Activation Seq** | A statement's latest sibling activation seq is the largest activation seq across the statements related to the statement. |
+| **DR-61 Is in Effect When Stated** | A statement is considered in-effect-when-stated if all of the following hold: the activation seq is greater than 0 and at least one of the following holds: the property has one current value flag is not set or the activation seq is the latest sibling activation seq. |
+| **DR-62 Is in Effect** | A statement is considered in-effect if all of the following hold: the stated flag is set; the property is out of ontology flag is not set; and at least one of the following holds: the property has one current value flag is not set or the activation seq is the latest sibling activation seq. |
+| **DR-63 Listed Unit** | The statement's listed unit is determined by the following priority:<br>1. 1, if the listed flag is set;<br>2. in all other cases, 0. |
+| **DR-64 In Effect Unit** | The statement's in effect unit is determined by the following priority:<br>1. 1, if the in effect flag is set;<br>2. in all other cases, 0. |
+| **DR-65 Listed Off Unit** | The statement's listed off unit is determined by the following priority:<br>1. 1, if all of the following hold: the listed flag is set and the in effect flag is not set;<br>2. in all other cases, 0. |
+| **DR-66 Is Next to Add** | A statement is considered a next to add if all of the following hold: the listed off unit is 1 and the sort order is the next fact sort order. |
+| **DR-67 Count of Firings in Round1** | A statement's count of firings in round1 is the total fired in round1 unit across the firings related to the statement. |
+| **DR-68 Holds After Round1** | A statement is considered to hold an after round1 if at least one of the following holds: the in effect flag is set or the count of firings in round1 is greater than 0. |
+| **DR-69 Count of Firings in Round2** | A statement's count of firings in round2 is the total fired in round2 unit across the firings related to the statement. |
+| **DR-70 Holds After Round2** | A statement is considered to hold an after round2 if at least one of the following holds: the in effect flag is set or the count of firings in round2 is greater than 0. |
+| **DR-71 Count of Firings in Round3** | A statement's count of firings in round3 is the total fired in round3 unit across the firings related to the statement. |
+| **DR-72 Holds** | A statement is considered to hold if at least one of the following holds: the in effect flag is set or the count of firings in round3 is greater than 0. |
+| **DR-73 Is Conclusion** | A statement is considered a conclusion if all of the following hold: the holds flag is set and the in effect flag is not set. |
+| **DR-74 Holds Unit** | The statement's holds unit is determined by the following priority:<br>1. 1, if the holds flag is set;<br>2. in all other cases, 0. |
+| **DR-75 Conclusion Unit** | The statement's conclusion unit is determined by the following priority:<br>1. 1, if the conclusion flag is set;<br>2. in all other cases, 0. |
+| **DR-76 Concluded Round** | The statement's concluded round is determined by the following priority:<br>1. 0, if the in effect flag is set;<br>2. 1, if the holds after round1 flag is set;<br>3. 2, if the holds after round2 flag is set;<br>4. 3, if the holds flag is set;<br>5. in all other cases, 0. |
+| **DR-77 Ancestor Unit** | The statement's ancestor unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isAncestorOf”;<br>2. in all other cases, 0. |
+| **DR-78 Parent Unit** | The statement's parent unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isParentOf”;<br>2. in all other cases, 0. |
+| **DR-79 Grandparent Unit** | The statement's grandparent unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isGrandparentOf”;<br>2. in all other cases, 0. |
+| **DR-80 Place Unit** | The statement's place unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “attends”;<br>2. in all other cases, 0. |
+| **DR-81 First Round One Order Key** | A statement's first round one order key is the smallest round one order key across the statement's firings that are round one single fired unit. |
+| **DR-82 Snap Position** | The statement's snap position is determined by the following priority:<br>1. the sort order, if the in effect flag is set;<br>2. 100000 plus the first round one order key, if the first round one order key is greater than 0;<br>3. the concluded round times 1000000 plus the sort order, if the holds flag is set;<br>4. in all other cases, 0. |
+| **DR-83 First Fired Order Key** | A statement's first fired order key is the smallest order key across the statement's firings that are fired unit. |
+| **DR-84 Subject Node Key** | A statement's subject node key is the same as its subject. |
+| **DR-85 Object Node Key** | The statement's object node key is determined by the following priority:<br>1. “literal|”, followed by the object value, followed by “|”, followed by the property datatype, if the object thing is blank;<br>2. in all other cases, the object thing. |
+| **DR-86 Object Thing Node Kind** | A statement's object thing node kind — taken from the linked object thing. |
+| **DR-87 Object Node Kind** | The statement's object node kind is determined by the following priority:<br>1. “value”, if the object thing is blank;<br>2. in all other cases, the object thing node kind. |
+| **DR-88 Object Value Node Label** | A statement's object value node label — taken from the linked property. |
+| **DR-89 Count of Violations As First** | A statement's count of violations as first is the total violation unit across the disjoint checks related to the statement. |
+| **DR-90 Count of Violations As Second** | A statement's count of violations as second is the total violation unit across the disjoint checks related to the statement. |
+| **DR-91 Is in Contradiction** | A statement is considered in-contradiction if at least one of the following holds: the count of violations as first is greater than 0 or the count of violations as second is greater than 0. |
+| **DR-92 Count of Pending Firings** | A statement's count of pending firings is the total pending unit across the firings related to the statement. |
+| **DR-93 Pending Unit** | The statement's pending unit is determined by the following priority:<br>1. 1, if the count of pending firings is greater than 0;<br>2. in all other cases, 0. |
+| **DR-94 Rule Enabled** | A firing's rule enabled when the linked rule is enabled. |
+| **DR-95 Kind Wording** | A firing's kind wording — taken from the linked kind. |
+| **DR-96 Kind Sort Order** | A firing's kind sort order — taken from the linked kind. |
+| **DR-97 Target Subject Label** | A firing's target subject label — taken from the linked target. |
+| **DR-98 Target Property Label** | A firing's target property label — taken from the linked target. |
+| **DR-99 Target Object Text** | A firing's target object text — taken from the linked target. |
+| **DR-100 Target is Conclusion** | A firing's target is conclusion when the linked target is a conclusion. |
+| **DR-101 Target Subject Node Key** | A firing's target subject node key — taken from the linked target. |
+| **DR-102 Target Object Node Key** | A firing's target object node key — taken from the linked target. |
+| **DR-103 Target First Fired Order Key** | A firing's target first fired order key — taken from the linked target. |
+| **DR-104 First Words** | A firing's first words — taken from the linked first. |
+| **DR-105 Second Words** | A firing's second words — taken from the linked second. |
+| **DR-106 First is in Effect** | A firing's first is in effect when the linked first is in effect. |
+| **DR-107 First Property** | A firing's first property — taken from the linked first. |
+| **DR-108 First Property Domain Class** | A firing's first property domain class — taken from the linked first. |
+| **DR-109 First Property Range Class** | A firing's first property range class — taken from the linked first. |
+| **DR-110 First Sort Order** | A firing's first sort order — taken from the linked first. |
+| **DR-111 Second is in Effect** | A firing's second is in effect when the linked second is in effect. |
+| **DR-112 First Holds After Round1** | A firing's first holds after round1 when the linked first is holds after round1. |
+| **DR-113 Second Holds After Round1** | A firing's second holds after round1 when the linked second is holds after round1. |
+| **DR-114 First Holds After Round2** | A firing's first holds after round2 when the linked first is holds after round2. |
+| **DR-115 Second Holds After Round2** | A firing's second holds after round2 when the linked second is holds after round2. |
+| **DR-116 First Holds** | A firing's first holds when the linked first is holds. |
+| **DR-117 Second Holds** | A firing's second holds when the linked second is holds. |
+| **DR-118 Target Holds** | A firing's target holds when the linked target is holds. |
+| **DR-119 Target Property** | A firing's target property — taken from the linked target. |
+| **DR-120 Target Property is Out of Ontology** | A firing's target property is out of ontology when the linked target is out of ontology. |
+| **DR-121 Applies** | A firing is considered to applie if all of the following hold: the rule enabled flag is set and the target property is out of ontology flag is not set. |
+| **DR-122 First Snap Position** | A firing's first snap position — taken from the linked first. |
+| **DR-123 Second Snap Position** | A firing's second snap position — taken from the linked second. |
+| **DR-124 Fired in Round1 Unit** | The firing's fired in round1 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first is in effect flag is set; and at least one of the following holds: the second is blank or the second is in effect flag is set;<br>2. in all other cases, 0. |
+| **DR-125 Fired in Round2 Unit** | The firing's fired in round2 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds after round1 flag is set; and at least one of the following holds: the second is blank or the second holds after round1 flag is set;<br>2. in all other cases, 0. |
+| **DR-126 Fired in Round3 Unit** | The firing's fired in round3 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds after round2 flag is set; and at least one of the following holds: the second is blank or the second holds after round2 flag is set;<br>2. in all other cases, 0. |
+| **DR-127 Round One Single Fired Unit** | The firing's round one single fired unit is determined by the following priority:<br>1. 1, if all of the following hold: the fired in round1 unit is 1 and the second is blank;<br>2. in all other cases, 0. |
+| **DR-128 Round One Order Key** | A firing's round one order key is computed as the first sort order times 10 plus the kind sort order. |
+| **DR-129 Pending Unit** | The firing's pending unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds flag is set; at least one of the following holds: the second is blank or the second holds flag is set; and the target holds flag is not set;<br>2. in all other cases, 0. |
+| **DR-130 Fired Unit** | A firing's fired unit is the same as its fired in round3 unit. |
+| **DR-131 Round** | The firing's round is determined by the following priority:<br>1. 1, if the fired in round1 unit is 1;<br>2. 2, if the fired in round2 unit is 1;<br>3. 3, if the fired in round3 unit is 1;<br>4. in all other cases, 0. |
+| **DR-132 Order Key** | A firing's order key is computed as the round times 1000000000000000 plus the first snap position times 100000000 plus the kind sort order times 10000000 plus 0 if the second is blank, in all other cases the second snap position. |
+| **DR-133 Is Chosen** | A firing is considered a chosen if all of the following hold: the fired unit is 1; the target is conclusion flag is set; and the order key is the target first fired order key. |
+| **DR-134 Card Text** | The firing's card text is determined by the following priority:<br>1. “Worked out by the ”, followed by the kind wording, followed by “ from “”, followed by the first words, followed by “””, followed by “ and “”, followed by the second words, followed by “”” if at least one of the following holds: the kind is “chain” or the kind is “transitive”, in all other cases “ and “”, followed by the first property, followed by “ has domain ”, followed by the first property domain class, followed by “”” if the kind is “domain”, in all other cases “ and “”, followed by the first property, followed by “ has range ”, followed by the first property range class, followed by “”” if the kind is “range”, in all other cases “ and “”, followed by the first property, followed by “ is a subproperty of ”, followed by the target property, followed by “””, followed by a period, if the chosen flag is set;<br>2. in all other cases, an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-135 Name** | A firing's name is the same as its firing ID. |
+| **DR-136 Rule Enabled** | A disjoint check's rule enabled when the linked rule is enabled. |
+| **DR-137 First Holds** | A disjoint check's first holds when the linked first is holds. |
+| **DR-138 Second Holds** | A disjoint check's second holds when the linked second is holds. |
+| **DR-139 Subject Label** | A disjoint check's subject label — taken from the linked first. |
+| **DR-140 Object Label** | A disjoint check's object label — taken from the linked first. |
+| **DR-141 Violation Unit** | The disjoint check's violation unit is determined by the following priority:<br>1. 1, if all of the following hold: the rule enabled flag is set; the first holds flag is set; and the second holds flag is set;<br>2. in all other cases, 0. |
+| **DR-142 Alarm Text** | The disjoint check's alarm text is determined by the following priority:<br>1. “Contradiction found. ”, followed by the subject label, followed by “ is recorded as both parent and spouse of ”, followed by the object label, followed by “. Check those facts and the selected disjoint rule.”, if the violation unit is 1;<br>2. in all other cases, an empty string. |
+| **DR-143 Name** | A disjoint check's name is the same as its disjoint check ID. |
+| **DR-144 Name** | A vocabulary's name is the same as its label. |
+| **DR-145 Namespace** | A vocabulary link's namespace — taken from the linked vocabulary. |
+| **DR-146 Thing Label** | A vocabulary link's thing label — taken from the linked thing. |
+| **DR-147 Property Label** | A vocabulary link's property label — taken from the linked property. |
+| **DR-148 Curie** | A vocabulary link's curie is computed as the vocabulary, followed by “:”, followed by the local name. |
+| **DR-149 Term Label** | The vocabulary link's term label is determined by the following priority:<br>1. the property label, if the thing is blank;<br>2. in all other cases, the thing label. |
+| **DR-150 Name** | A vocabulary link's name is computed as the term label, followed by a space, followed by the relation, followed by a space, followed by the curie. |
+| **DR-151 Name** | A scenario's name is the same as its label. |
+| **DR-152 Graph Has Facts to Add** | A scenario's graph has facts to add when the linked graph has a facts to add. |
+| **DR-153 Is Available** | A scenario is considered available if at least one of the following holds: the fact baseline is not “next” or the graph has facts to add flag is set. |
+| **DR-154 Name** | A scenario fact change's name is the same as its scenario fact change ID. |
+| **DR-155 Name** | A scenario rule setting's name is the same as its scenario rule setting ID. |
+| **DR-156 Name** | A scenario pick's name is the same as its scenario pick ID. |
+| **DR-157 Name** | A scenario departure's name is the same as its scenario departure ID. |
+| **DR-158 Name** | A node layout's name is the same as its node layout ID. |
+| **DR-159 Name** | A layout slot's name is the same as its layout slot ID. |
+| **DR-160 Name** | A page text's name is the same as its page text ID. |
+| **DR-161 Name** | A town text's name is the same as its town text ID. |
+| **DR-162 Name** | An engine's name is the same as its label. |
+| **DR-163 Name** | A rulebook tool's name is the same as its label. |
+| **DR-164 Name** | A stop's name is the same as its label. |
+| **DR-165 Name** | A street feature group's name is the same as its label. |
+| **DR-166 Name** | A street feature's name is the same as its label. |
+| **DR-167 Name** | A town template's name is the same as its label. |
+| **DR-168 Name** | A rulebook version's name is computed as “v”, followed by the number. |
+| **DR-169 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
+| **DR-170 Name** | An app user's name is the same as its display name. |
+| **DR-171 Name** | An app role's name is the same as its title. |
+| **DR-172 Name** | A town's name is the same as its label. |
 
 ## 5 Traceability to Schema
 
@@ -1541,6 +1705,9 @@ the same logic the rulebook stores, written for a business reader._
 | **PortraitAliases.Name** | formula | `PortraitAliasId` |
 | **Properties.Name** | formula | `Label` |
 | **PropertyAxioms.Name** | formula | `PropertyAxiomId` |
+| **ClassDefinitions.Name** | formula | `ClassDefinitionId` |
+| **PickGroups.Name** | formula | `Label` |
+| **PickLinks.Name** | formula | `PickLinkId` |
 | **Statements.SubjectLabel** | lookup | `Lookup(Things.Label via Subject)` |
 | **Statements.PropertyLabel** | lookup | `Lookup(Properties.Label via Property)` |
 | **Statements.ObjectLabel** | lookup | `Lookup(Things.Label via ObjectThing)` |
@@ -1661,9 +1828,12 @@ the same logic the rulebook stores, written for a business reader._
 | **NodeLayouts.Name** | formula | `NodeLayoutId` |
 | **LayoutSlots.Name** | formula | `LayoutSlotId` |
 | **PageTexts.Name** | formula | `PageTextId` |
+| **TownTexts.Name** | formula | `TownTextId` |
 | **Engines.Name** | formula | `Label` |
 | **RulebookTools.Name** | formula | `Label` |
 | **Stops.Name** | formula | `Label` |
+| **StreetFeatureGroups.Name** | formula | `Label` |
+| **StreetFeatures.Name** | formula | `Label` |
 | **TownTemplates.Name** | formula | `Label` |
 | **RulebookVersions.Name** | formula | `Concat("v", Number)` |
 | **RulebookEdits.Name** | formula | `Concat(TableName, " ", RowKey)` |

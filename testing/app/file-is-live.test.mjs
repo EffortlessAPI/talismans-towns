@@ -13,9 +13,8 @@ const shows = (needle) => `[...document.querySelectorAll('#code .j-line code')].
 test('the rulebook page shows the rows here, unsaved changes included; the saved file is one link away', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
-    const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].ReasoningId;
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: 'ZzNewcomer', Label: 'ZzNewcomer', SortOrder: 99, Reasoning: world } }] });
-    for (const [form, needle] of [['sdlaf', '"IndividualId": "ZzNewcomer"'], ['ontology', '"ThingId": "ZzNewcomer"']]) {
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'join', label: 'ZzNewcomer' }] });
+    for (const [form, needle] of [['ontology', '"ThingId": "ZzNewcomer"']]) {
       const page = await openPage(`http://127.0.0.1:${PORT}/file.html?form=${form}`);
       try {
         await page.until(`document.querySelectorAll('#code .j-line').length > 50`, `${form}: the rulebook, shown`);

@@ -16,13 +16,13 @@ import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43291;
-const copy = () => { const dir = tempDir('southpark-big-setting-'), file = path.join(dir, path.basename(townHub())); fs.copyFileSync(townHub(), file); return file; };
+const copy = () => { const dir = tempDir('towns-big-setting-'), file = path.join(dir, path.basename(townHub())); fs.copyFileSync(townHub(), file); return file; };
 
 test('the gear shows the big school\'s size only while Big school is on, at the foot of the box, so ticking it moves nothing above it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: copy() } });
-  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
   const setting = `document.querySelector('#props-pop .town-setting')`;
-  const big = `document.querySelector('#props-pop input[data-prop-pick="defined:isA:BigSchool"]')`;
+  const big = `document.querySelector('#props-pop input[data-prop-pick="class:BigSchool"]')`;
   // how far down its box each tick box is (a tick box that is ticked is drawn a little wider, so only its line is held)
   const places = () => page.run(`(() => { const box = document.getElementById('props-pop').getBoundingClientRect(); return [...document.querySelectorAll('#props-pop .props-chip')].map((c) => [c.textContent.trim(), Math.round(c.getBoundingClientRect().top - box.top)]); })()`);
   const below = `(() => { const s = ${setting}.getBoundingClientRect().top; return [...document.querySelectorAll('#props-pop .props-chip, #props-pop h3')].every((c) => c.getBoundingClientRect().bottom <= s + 1); })()`;

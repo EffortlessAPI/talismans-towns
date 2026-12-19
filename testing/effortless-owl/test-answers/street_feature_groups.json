@@ -1,0 +1,23 @@
+[
+  {
+    "street_feature_group_id": "outAndAbout",
+    "label": "Out and about",
+    "description": "What people do on the street: play, juggle, fight.",
+    "sort_order": 1,
+    "name": "Out and about"
+  },
+  {
+    "street_feature_group_id": "whoTheyAre",
+    "label": "Who they are",
+    "description": "What a person's picture and house say about them: a color, an address, a cap.",
+    "sort_order": 2,
+    "name": "Who they are"
+  },
+  {
+    "street_feature_group_id": "schools",
+    "label": "Schools",
+    "description": "Whether children go to school, and how schools are drawn: big, with a bus, or empty.",
+    "sort_order": 3,
+    "name": "Schools"
+  }
+]

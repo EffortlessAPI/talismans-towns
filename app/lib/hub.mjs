@@ -108,7 +108,18 @@ export function parseHub(text, path) {
 
 // The file as it is on disk right now, as a hash of its text: what tells this app that someone
 // else has saved into it. Nothing is parsed, so a file caught half written is still answered for.
-export const hashOnDisk = (path) => hashOf(fs.readFileSync(path, 'utf8'));
+// It is asked several times by every look at how things stand, and every page looks every few seconds; the rulebook is 5 MB.
+// So the text is read and hashed again only when the file system says the file was written again: another file under the
+// name (its inode), another size, or another time of writing or of change, to the nanosecond. A hash is kept for nothing else.
+const hashed = new Map();            // path -> what the file system said of the file when it was hashed, and the hash
+export function hashOnDisk(path) {
+  const now = fs.statSync(path, { bigint: true });
+  const was = hashed.get(path);
+  if (was && was.ino === now.ino && was.size === now.size && was.mtimeNs === now.mtimeNs && was.ctimeNs === now.ctimeNs) return was.hash;
+  const hash = hashOf(fs.readFileSync(path, 'utf8'));
+  hashed.set(path, { ino: now.ino, size: now.size, mtimeNs: now.mtimeNs, ctimeNs: now.ctimeNs, hash });
+  return hash;
+}
 
 // What the file says, apart from how it is written: every table's fields and its stored rows.
 // Computed copies baked into the rows, the indent, and a blank spelled "" or null do not count,

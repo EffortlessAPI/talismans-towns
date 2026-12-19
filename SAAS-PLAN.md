@@ -1,11 +1,11 @@
-# Effortless Town Designer: South Park as a service, a town per person
+# Effortless Town Designer: towns as a service, a town per person
 
 The owner's design (2026-12-14), and what is built of it. **It is a town designer** (owner, 2026-12-15): people design towns; each person's engine is their town designer. It replaces `SLICE-PLAN.md` (the line of ten stops, built
 and retired the same day; the file is in git history).
 
 ## What it is
 
-**One published project, and nothing else.** There is one published South Park, the site at
+**One published project, and nothing else.** There is one published site, at
 `talismans-southpark-ontology.eapi.my`. This is a change to how that ONE project runs. It is not a change to Loops or
 to effortlessapi.com, and a person or a town is never a project of their own (owner, 2026-12-14).
 
@@ -85,13 +85,13 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
 
 ## Before this is published
 
-- **The emailed code has its tenant** (2026-12-14): `talismans-southpark` on magiclink.effortlessapi.com, a tenant of
+- **The emailed code has its tenant** (2026-12-14): `talismans-southpark` on magiclink.effortlessapi.com (a live name, renamed there with the owner's yes), a tenant of
   the project's own (its id is `tenantId` in `server/magic-links/magic-links.config.json`, a public value; the owner's
   email owns it). The email is named "Effortless Towns" (to be renamed Effortless Town Designer: a change to the sign-in tenant, which needs the owner's emailed code) and wears the header's colours. A site started with `STAGE`
   set to a published stage's name signs people in with it. Still to do there: the Sign in button's link (`login_url`,
   once the site has its address), and Cloudflare's check for open sign-up, which the seed does not have.
 - **The first real admin** is a row of `AppUsers` with the role `admin`. The rulebook's two sample people
-  (`admin@southpark.test`, `stan@southpark.test`) are for this machine: no mailbox answers at those addresses.
+  (`admin@towns.test`, `donny@towns.test`) are for this machine: no mailbox answers at those addresses.
 - **The sign-in rules reach a stage's database at its next publish**, front or not: every table is then behind
   "signed in, or the system". The app's own connections say they are the system (`app/lib/dbpool.mjs`;
   `testing/app/held-to-rls.test.mjs` proves it against a role held to the rules on this machine). What a real stage
@@ -123,8 +123,8 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
 
 1. **The street's settings are the town's.** *Done 2026-12-14.* What the street draws, the speed of its day and its
    note are fields of the one world row of both rulebooks (`Reasoning` in the town, `Graphs` in the ontology), carried
-   by `app/lib/sdlaf.mjs`. They are unsaved changes, in every version, undone by Undo. `southpark.street` and
-   `southpark.street.words` are gone from the browser. `testing/app/street-settings.test.mjs`.
+   by the town's own edit (`POST /api/town/edit`). They are unsaved changes, in every version, undone by Undo. `towns.street` and
+   `towns.street.words` are gone from the browser. `testing/app/street-settings.test.mjs`.
 2. **Home: the town's saved versions as houses.** *Done 2026-12-14, for the one town the site has today.* The bare
    address opens `/v2/towns.html`: every saved version is a house ("v2 · saved just now"), newest first, with who was
    in town at its windows and what changed since the version before; the last card adds a new town from a template.

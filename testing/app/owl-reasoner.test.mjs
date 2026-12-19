@@ -58,7 +58,7 @@ async function walk(app, engine, seed, tally, steps) {
   for (let step = 1; step <= steps; step++) {
     const properties = (await rows('Properties')).filter((p) => p.PropertyKind === 'object');
     const page = await api('GET', '/api/page');
-    const people = [...page.things.filter((t) => t.kind === 'individual').map((t) => t.label), 'Kenny', 'Butters'];
+    const people = [...page.things.filter((t) => t.kind === 'individual').map((t) => t.label), 'Milo', 'Liam'];
     const kind = pick(['rule', 'rule', 'rule', 'fact', 'fact', 'fact', 'fact', 'toggle', 'axiom', 'axiom']);
     let action;
     try {
@@ -165,8 +165,8 @@ test('a contradiction here is an inconsistency for HermiT, and only then', { ski
     await api('POST', '/api/rules/disjoint/switch', { on: true });
     let r = await check();
     assert.deepEqual([r.consistent, r.here.consistent, r.agree], [true, true, true], 'her starting facts: no one is parent and spouse of the same person');
-    // Sharon is parent of Randy, and Randy (not Sharon) is the one stated as spouse: no clash until the symmetric rule says Sharon is spouse of Randy.
-    await api('POST', '/api/facts', { subject: 'Sharon', property: 'isParentOf', object: 'Randy' });
+    // Clara is parent of Martin, and Martin (not Clara) is the one stated as spouse: no clash until the symmetric rule says Clara is spouse of Martin.
+    await api('POST', '/api/facts', { subject: 'Clara', property: 'isParentOf', object: 'Martin' });
     r = await check();
     assert.deepEqual([r.consistent, r.here.consistent, r.agree], [true, true, true], 'the spouse link runs the other way, and nothing turns it round');
     await api('POST', '/api/rules/symmetric/switch', { on: true });
@@ -191,9 +191,9 @@ test('a symmetric and transitive property: HermiT links each thing to itself, th
     await api('POST', '/api/rules/transitive/switch', { on: true });
     const r = await api('POST', '/api/owl/check');
     assert.deepEqual([r.agree, r.exact], [true, false]);
-    assert.deepEqual(r.selfLinks, [['Kyle', 'isFriendOf', 'Kyle'], ['Stan', 'isFriendOf', 'Stan']]);
+    assert.deepEqual(r.selfLinks, [['Dax', 'isFriendOf', 'Dax'], ['Donny', 'isFriendOf', 'Donny']]);
     assert.deepEqual([r.onlyHere, r.onlyReasoner, r.afterSelfLinks, r.pending], [[], [], [], []]);
-    assert.match(r.message, /HermiT also concludes 2 links from a thing to itself \(Kyle isFriendOf Kyle; Stan isFriendOf Stan\)/);
+    assert.match(r.message, /HermiT also concludes 2 links from a thing to itself \(Dax isFriendOf Dax; Donny isFriendOf Donny\)/);
   } finally { app.stop(); }
 });
 
@@ -233,9 +233,9 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       assert.equal(r.asked, 8);
       assert.ok(r.agree, JSON.stringify(r.questions.filter((q) => !(q.hermitAgrees && q.engineAgrees))));
       const by = Object.fromEntries(r.questions.map((q) => [q.id, [q.expected, q.hermit, q.engine]]));
-      assert.deepEqual(by['cq-04'], ['holds', 'holds', 'holds'], 'Marvin is grandparent of Stan');
-      assert.deepEqual(by['cq-06'], ['does-not-hold', 'does-not-hold', 'not-known'], 'Randy is Stan\'s parent, so not his spouse');
-      assert.deepEqual(by['cq-08'], ['not-known', 'not-known', 'not-known'], 'nothing says Sharon is or is not Stan\'s parent');
+      assert.deepEqual(by['cq-04'], ['holds', 'holds', 'holds'], 'Otto is grandparent of Donny');
+      assert.deepEqual(by['cq-06'], ['does-not-hold', 'does-not-hold', 'not-known'], 'Martin is Donny\'s parent, so not his spouse');
+      assert.deepEqual(by['cq-08'], ['not-known', 'not-known', 'not-known'], 'nothing says Clara is or is not Donny\'s parent');
     } finally { app.stop(); }
   });
 }

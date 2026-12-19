@@ -78,14 +78,17 @@ function building(spec) {
   return p.join('');
 }
 
-function ascii(lines) {
+// color: the ink (a #rgb / #rrggbb colour or a colour name; the default is the terminal green), background likewise: so that characters that are faces are told apart by colour.
+const cssColor = (c, what) => { if (c === undefined) return null; if (typeof c !== 'string' || !/^(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6}|[a-zA-Z]{3,20})$/.test(c)) throw new Error(`An ascii portrait's ${what} is a colour: #rgb, #rrggbb or a colour name`); return c; };
+function ascii(lines, spec = {}) {
+  const ink = cssColor(spec.color, 'color') ?? '#8ff0a4', paper = cssColor(spec.background, 'background') ?? '#12161c';
   if (!Array.isArray(lines) || !lines.length || lines.length > 5 || lines.some((l) => typeof l !== 'string' || l.length > 9 || /[^\x20-\x7e]/.test(l))) {
     throw new Error('An ascii portrait is 1 to 5 lines of at most 9 typewriter characters each');
   }
   const size = Math.min(13, 58 / Math.max(...lines.map((l) => l.length), 1) / 0.6, 56 / lines.length / 1.15);
   const startY = 32 - ((lines.length - 1) * size * 1.15) / 2 + size * 0.34;
-  return `<rect width="64" height="64" fill="#12161c"/>` + lines.map((l, i) =>
-    `<text x="32" y="${(startY + i * size * 1.15).toFixed(2)}" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="${size.toFixed(2)}" text-anchor="middle" fill="#8ff0a4" xml:space="preserve">${esc(l)}</text>`).join('');
+  return `<rect width="64" height="64" fill="${paper}"/>` + lines.map((l, i) =>
+    `<text x="32" y="${(startY + i * size * 1.15).toFixed(2)}" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="${size.toFixed(2)}" text-anchor="middle" fill="${ink}" xml:space="preserve">${esc(l)}</text>`).join('');
 }
 
 const emoji = (e) => {
@@ -108,7 +111,7 @@ export function portraitImage(spec, named = '') {
     const m = /^\s*<svg\b[^>]*>([\s\S]*)<\/svg>\s*$/.exec(String(spec.svg));
     if (!m || /<script|\bon[a-z]+\s*=|javascript:/i.test(spec.svg)) throw new Error('A portrait\'s svg is one <svg viewBox="0 0 64 64"> element with no script in it');
     inner = m[1];
-  } else inner = kinds[0] === 'emoji' ? emoji(spec.emoji) : kinds[0] === 'ascii' ? ascii(spec.ascii) : kinds[0] === 'face' ? face(spec.face ?? {}, named) : building(spec);
+  } else inner = kinds[0] === 'emoji' ? emoji(spec.emoji) : kinds[0] === 'ascii' ? ascii(spec.ascii, spec) : kinds[0] === 'face' ? face(spec.face ?? {}, named) : building(spec);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><metadata id="${MARK}">${esc(JSON.stringify(spec))}</metadata>${inner}</svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }

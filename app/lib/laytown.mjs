@@ -6,15 +6,13 @@
 // build's. So a town saved under one build opens under another: its rows are laid over this build's fields, and a
 // field the town's rows do not have (it was added since) keeps what this build's own row says.
 //
-// It is done to the FILES, the ontology's and the town model's beside it, because the files are what everything
-// reads: the app at its start, its three engines, its rulebook editors. The candidate rows the rules read are made by
-// the app's one generator (candidates.mjs), and the model's rows by the one mapping (sdlaf.mjs project).
+// It is done to the rulebook FILE, because the file is what everything reads: the app at its start, its three
+// engines, its rulebook editors. The candidate rows the rules read are made by the app's one generator (candidates.mjs).
 //
 // Two callers: a copy of the site that is handed the town it is to run (SAAS-PLAN.md), and the tests, which start
 // from a town of their own (testing/fixtures/) and never from whatever version 1 was last made.
 import { Workspace } from './workspace.mjs';
 import { syncCandidates } from './candidates.mjs';
-import { project } from './sdlaf.mjs';
 
 const LISTS = ['version-fact-tables', 'version-rule-tables'];
 
@@ -30,7 +28,7 @@ export function townTables(ws) {
 // Rows of a town that name a thing or a property the town does not have are no part of it: a competency question about somebody who is not in town, a
 // link of theirs to another vocabulary. They go, as they do when an individual leaves town (explainer.removeThings). A town can come to hold such rows by
 // a mix (the rules of one version over the facts of another); on 2026-12-14 a version saved from such a mix could not be opened again
-// ("CompetencyQuestions.Object: Things has no row Randy"). The stated facts are not dropped here: a fact with nothing to stand on is refused, by name
+// ("CompetencyQuestions.Object: Things has no row Martin"). The stated facts are not dropped here: a fact with nothing to stand on is refused, by name
 // (syncCandidates' lostStated). Returns what was dropped, as "<table> <key>".
 const CAST = ['Things', 'Properties'], CANDIDATES = ['Statements', 'Firings', 'DisjointChecks'];
 export function dropOrphans(ws, tables) {
@@ -54,12 +52,36 @@ export function layTownInto(ws, town) {
   const missing = tables.filter((name) => !Array.isArray(town[name]?.data));
   if (missing.length) throw new Error(`The town to lay has no rows for ${missing.join(', ')}: a town is the rows of ${tables.join(', ')}`);
   const rows = { ...ws.data };
+  // The platform's own classes (Person, Building, School, Student: rows of Things no town brought) are this BUILD's, whatever the town's rows say of
+  // them and whether or not the town has them: a town saved before the platform had Building, and School as a kind of it (2026-12-19), is laid with
+  // both, as a town file is (townfile.mjs takes them from the build too). Without it such a town had a class definition that names a class it lacks.
+  const platformClasses = ws.rows('Things').filter((thing) => thing.Kind === 'class' && thing.IsCarried !== true).map((thing) => ({ ...thing }));
   for (const name of tables) {
     const t = ws.table(name);
     rows[name] = town[name].data.map((theirs) => {
       const ours = ws.get(name, theirs[t.key]);
       return Object.fromEntries(t.stored.map((f) => [f, f in theirs ? theirs[f] : ours ? ours[f] : null]));
     });
+  }
+  {
+    const t = ws.table('Things'), mine = new Map(platformClasses.map((c) => [c[t.key], c]));
+    let last = Math.max(0, ...rows.Things.map((thing) => Number(thing.SortOrder) || 0));
+    rows.Things = rows.Things.map((thing) => (mine.has(thing[t.key]) ? Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? thing.SortOrder : mine.get(thing[t.key])[f] ?? null])) : thing));
+    const has = new Set(rows.Things.map((thing) => thing[t.key]));
+    for (const c of platformClasses) if (!has.has(c[t.key])) rows.Things.push(Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? ++last : c[f] ?? null])));
+  }
+  // The classes a town works out (ClassDefinitions) are the platform's, as this build's file has them, with the town's OWN laid over them: a
+  // definition the town wrote or changed is marked IsCarried and wins; one it did not touch is this build's, whatever the build the town was
+  // saved under said (a town saved when Empty building was "a school nobody attends" is laid with today's). A copy's file may hold the last
+  // town's own definition under a platform's name: then the town's unmarked row stands for the platform's.
+  if (ws.tables.ClassDefinitions) {
+    const t = ws.table('ClassDefinitions');
+    const stored = (row) => Object.fromEntries(t.stored.map((f) => [f, row[f] ?? null]));
+    const theirs = Array.isArray(town.ClassDefinitions?.data) ? town.ClassDefinitions.data : [], laid = new Map();
+    for (const row of theirs) if (row.IsCarried !== true) laid.set(row[t.key], stored(row));
+    for (const row of ws.hub.doc.ClassDefinitions?.data || []) if (row.IsCarried !== true) laid.set(row[t.key], stored(row));
+    for (const row of theirs) if (row.IsCarried === true) laid.set(row[t.key], stored(row));
+    rows.ClassDefinitions = [...laid.values()].sort((a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0));
   }
   ws.replaceAll(rows);
   const dropped = dropOrphans(ws, tables);
@@ -69,14 +91,11 @@ export function layTownInto(ws, town) {
   return { tables, individuals: ws.rows('Things').length, statements: ws.rows('Statements').length, candidates, dropped };
 }
 
-// town: a rulebook (each table { data: [rows] }), whole or only its town tables. hubPath and sdlafPath: this build's
-// two files, written in place. Returns what was laid.
-export function layTown({ hubPath, sdlafPath, town }) {
+// town: a rulebook (each table { data: [rows] }), whole or only its town tables. hubPath: this build's rulebook file,
+// written in place. Returns what was laid.
+export function layTown({ hubPath, town }) {
   const ws = new Workspace(hubPath);
   const laid = layTownInto(ws, town);
   ws.writeFile();
-  const model = new Workspace(sdlafPath);
-  model.replaceAll(project(ws, model));
-  model.writeFile();
   return laid;
 }

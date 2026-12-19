@@ -58,10 +58,12 @@ def is_ontology_form(rulebook: dict) -> bool:
 PROFILES = ("exact-source",)
 
 
-def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str | None = None) -> dict:
+def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str | None = None, definitions=None) -> dict:
     """{file name: text} for the forms of one rulebook. ``profile="exact-source"`` adds, for each vocabulary the
     rulebook's terms are linked to as the same terms, ``<stem>.<VocabularyId>.ttl``: that source's graph and nothing
-    else (``ontology_owl.exact_source``)."""
+    else (``ontology_owl.exact_source``). ``definitions``: as ``ontology_owl.to_owl``'s (False leaves out the classes
+    the rulebook defines as rows of ClassDefinitions; the default writes them). A rulebook of tables written from an
+    ontology-form rulebook holds those rows too (``reasoning.keep_definitions``), and says them the same way."""
     if profile is not None and profile not in PROFILES:
         raise OntologyFormError(f"-p profile={profile!r}: the profiles are {', '.join(PROFILES)}")
     marker = of._form_marker(rulebook)
@@ -69,12 +71,12 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
         raise OntologyFormError(
             f"This is a concept rulebook extracted from an ontology ({of.FORM_META_KEY} = {marker!r}): "
             f"it is laid over its base ontology, not read on its own. Give the ontology it came from.")
-    extra = []
+    extra, declared = [], False
     if is_ontology_form(rulebook):
         ontology, concepts, stated = rulebook, of.extract(rulebook), False
     elif domain_ontology.has_declarations(rulebook):
         # A domain model: its ERBTables and ERBFields say what its tables and fields are in the ontology.
-        (ontology, extra), concepts, stated = domain_ontology.build(rulebook), rulebook, True
+        (ontology, extra), concepts, stated, declared = domain_ontology.build(rulebook), rulebook, True, True
     else:
         ontology, concepts, stated = of.inject(rulebook), rulebook, True
         if of.extract(ontology) != rulebook:
@@ -88,6 +90,10 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
     extra = [e for e in extra if e[0] != "#formulas"]
     if handed:
         names, derived = handed[0][1]["names"], handed[0][1]["derived"]
+    elif declared:
+        # A domain model that hands no derived field has none in the ontology (each is left out by its row, as the
+        # fields reasoning.add writes are): it is never read as an ordinary rulebook, whose every table is a class.
+        names, derived = None, []
     elif not is_ontology_form(rulebook):
         names, derived = _names_of_an_ordinary_rulebook(rulebook)
     else:
@@ -97,7 +103,8 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
     out = {
         f"{stem}.concepts.json": rulebook_layout.format_document(concepts),
         f"{stem}.ontology.json": rulebook_layout.format_document(ontology),
-        f"{stem}.ttl": oo.to_owl(ontology, namespace=namespace, stated=stated, extra=extra, functional=stated),
+        f"{stem}.ttl": oo.to_owl(_with_definitions(ontology, rulebook), namespace=namespace, stated=stated, extra=extra,
+                                  functional=stated, definitions=definitions),
         f"{stem}.shapes.ttl": shapes.to_shacl(ontology, namespace=namespace, stated=stated, additions=reading.shapes),
     }
     if profile == "exact-source":
@@ -108,6 +115,22 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
                                     "as the same term (VocabularyLinks Relation " + ", ".join(oo.IDENTITY_RELATIONS) + ")")
         for vocabulary in sources:
             out[f"{stem}.{vocabulary}.ttl"] = oo.exact_source(ontology, vocabulary, namespace=namespace, stated=stated)
+    return out
+
+
+def _with_definitions(ontology: dict, rulebook: dict) -> dict:
+    """The ontology form of a rulebook of tables, with the definitions the tables hold as rows (ClassDefinitions) and
+    the one-row tables their numbers are read from: what ``ontology_owl.defined_by_rows`` reads. The ontology form
+    written as a file (``<stem>.ontology.json``) is not changed: it is the ontology's own tables."""
+    import reasoning
+    if ontology is rulebook or not of.is_table(rulebook.get(reasoning.DEFINITIONS)) or reasoning.DEFINITIONS in ontology:
+        return ontology
+    out = dict(ontology)
+    out[reasoning.DEFINITIONS] = rulebook[reasoning.DEFINITIONS]
+    for row in rulebook[reasoning.DEFINITIONS]["data"]:
+        where = str(row.get("MinCountFrom") or "").split(".", 1)[0]
+        if where and where not in out and of.is_table(rulebook.get(where)):
+            out[where] = rulebook[where]
     return out
 
 

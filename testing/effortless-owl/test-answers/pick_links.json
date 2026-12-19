@@ -1,0 +1,106 @@
+[
+  {
+    "pick_link_id": "rule:domain|produces|Student",
+    "from_pick": "rule:domain",
+    "relation": "produces",
+    "to_pick": "Student",
+    "is_required": false,
+    "name": "rule:domain|produces|Student"
+  },
+  {
+    "pick_link_id": "rule:domain|produces|School",
+    "from_pick": "rule:domain",
+    "relation": "produces",
+    "to_pick": "School",
+    "is_required": false,
+    "name": "rule:domain|produces|School"
+  },
+  {
+    "pick_link_id": "class:EmptyBuilding|counts|attends",
+    "from_pick": "class:EmptyBuilding",
+    "relation": "counts",
+    "to_pick": "attends",
+    "is_required": true,
+    "name": "class:EmptyBuilding|counts|attends"
+  },
+  {
+    "pick_link_id": "class:EmptyBuilding|needs|rule:domain",
+    "from_pick": "class:EmptyBuilding",
+    "relation": "needs",
+    "to_pick": "rule:domain",
+    "is_required": true,
+    "name": "class:EmptyBuilding|needs|rule:domain"
+  },
+  {
+    "pick_link_id": "class:BigSchool|counts|attends",
+    "from_pick": "class:BigSchool",
+    "relation": "counts",
+    "to_pick": "attends",
+    "is_required": true,
+    "name": "class:BigSchool|counts|attends"
+  },
+  {
+    "pick_link_id": "class:BigSchool|needs|rule:domain",
+    "from_pick": "class:BigSchool",
+    "relation": "needs",
+    "to_pick": "rule:domain",
+    "is_required": true,
+    "name": "class:BigSchool|needs|rule:domain"
+  },
+  {
+    "pick_link_id": "class:BigSchool|reads|setting:BigSchoolMinSize",
+    "from_pick": "class:BigSchool",
+    "relation": "reads",
+    "to_pick": "setting:BigSchoolMinSize",
+    "is_required": false,
+    "name": "class:BigSchool|reads|setting:BigSchoolMinSize"
+  },
+  {
+    "pick_link_id": "class:BigSchoolStudent|reads|class:BigSchool",
+    "from_pick": "class:BigSchoolStudent",
+    "relation": "reads",
+    "to_pick": "class:BigSchool",
+    "is_required": true,
+    "name": "class:BigSchoolStudent|reads|class:BigSchool"
+  },
+  {
+    "pick_link_id": "class:BigSchoolStudent|needs|class:BigSchool",
+    "from_pick": "class:BigSchoolStudent",
+    "relation": "needs",
+    "to_pick": "class:BigSchool",
+    "is_required": true,
+    "name": "class:BigSchoolStudent|needs|class:BigSchool"
+  },
+  {
+    "pick_link_id": "isGrandparentOf|needs|rule:chain",
+    "from_pick": "isGrandparentOf",
+    "relation": "needs",
+    "to_pick": "rule:chain",
+    "is_required": true,
+    "name": "isGrandparentOf|needs|rule:chain"
+  },
+  {
+    "pick_link_id": "isGrandparentOf|reads|isParentOf",
+    "from_pick": "isGrandparentOf",
+    "relation": "reads",
+    "to_pick": "isParentOf",
+    "is_required": true,
+    "name": "isGrandparentOf|reads|isParentOf"
+  },
+  {
+    "pick_link_id": "isAncestorOf|needs|rule:subproperty",
+    "from_pick": "isAncestorOf",
+    "relation": "needs",
+    "to_pick": "rule:subproperty",
+    "is_required": true,
+    "name": "isAncestorOf|needs|rule:subproperty"
+  },
+  {
+    "pick_link_id": "isAncestorOf|needs|rule:transitive",
+    "from_pick": "isAncestorOf",
+    "relation": "needs",
+    "to_pick": "rule:transitive",
+    "is_required": true,
+    "name": "isAncestorOf|needs|rule:transitive"
+  }
+]

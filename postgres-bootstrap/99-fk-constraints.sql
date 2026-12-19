@@ -49,6 +49,11 @@ ALTER TABLE property_axioms DROP CONSTRAINT IF EXISTS fk_property_axioms_second;
 ALTER TABLE property_axioms ADD CONSTRAINT fk_property_axioms_second
   FOREIGN KEY (second) REFERENCES properties (property_id);
 
+-- ClassDefinitions
+ALTER TABLE class_definitions DROP CONSTRAINT IF EXISTS fk_class_definitions_on_property;
+ALTER TABLE class_definitions ADD CONSTRAINT fk_class_definitions_on_property
+  FOREIGN KEY (on_property) REFERENCES properties (property_id);
+
 -- Statements
 ALTER TABLE statements DROP CONSTRAINT IF EXISTS fk_statements_graph;
 ALTER TABLE statements ADD CONSTRAINT fk_statements_graph
@@ -149,6 +154,11 @@ ALTER TABLE scenario_picks ADD CONSTRAINT fk_scenario_picks_scenario
 ALTER TABLE scenario_departures DROP CONSTRAINT IF EXISTS fk_scenario_departures_scenario;
 ALTER TABLE scenario_departures ADD CONSTRAINT fk_scenario_departures_scenario
   FOREIGN KEY (scenario) REFERENCES scenarios (scenario_id);
+
+-- StreetFeatures
+ALTER TABLE street_features DROP CONSTRAINT IF EXISTS fk_street_features_street_feature_group;
+ALTER TABLE street_features ADD CONSTRAINT fk_street_features_street_feature_group
+  FOREIGN KEY (street_feature_group) REFERENCES street_feature_groups (street_feature_group_id);
 
 -- RulebookVersions
 ALTER TABLE rulebook_versions DROP CONSTRAINT IF EXISTS fk_rulebook_versions_engine;
@@ -255,4 +265,4 @@ ALTER TABLE towns DROP CONSTRAINT IF EXISTS fk_towns_app_user;
 ALTER TABLE towns ADD CONSTRAINT fk_towns_app_user
   FOREIGN KEY (app_user) REFERENCES app_users (app_user_id);
 
--- 61 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 63 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

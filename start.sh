@@ -4,15 +4,15 @@
 #                       on this machine (town-copy/). Build the copy's image first: docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .
 # ./start.sh --editor   the generated rulebook editor, in its own container
 # ./start.sh --concept-editor   the same editor on the concept rulebook, in a second container
-# ./start.sh --sdlaf-editor     the same editor on the SDLAF model's rulebook (talismans-southpark-sdlaf/), in a third
+# ./start.sh --tables-editor    the same editor on the town's tables (the Rulebook stop), in a third: on a folder the app prepares
 # (The app runs these itself when a form's "Rulebook editor" link is opened: app/server.js.)
 # An editor runs in Docker where there is docker, and without it where there is not (a published
 # site): edit-rulebook.sh --host, the same editor as this user, on the ports below, under the path
 # the app serves it at (EDITOR_BASE_PATH, which the app sets).
 set -euo pipefail
 
-PROJECT_NAME="Talisman's South Park Ontology Explainer"
-EXPERIENCE_DESCRIPTION="Jessica Talisman's South Park explainer on one rulebook, with interchangeable Postgres, TypeScript and OWL engines and an admin"
+PROJECT_NAME="Effortless Towns"
+EXPERIENCE_DESCRIPTION="Jessica Talisman's ontology explainer on one rulebook, with interchangeable Postgres, TypeScript and OWL engines and an admin"
 START_COMMAND='./start.sh'
 PORT=43210
 PRIMARY_URL="http://localhost:${PORT}/"
@@ -28,6 +28,11 @@ CONCEPT_EDITOR_PG_PORT=43623
 # Without Docker each editor also runs its page's dev server, behind its UI port, on one of these.
 EDITOR_VITE_PORT=43614
 CONCEPT_EDITOR_VITE_PORT=43624
+# The editor of the town's tables: the app links to its UI port and hands its database the town's rows (app/server.js reads the same names).
+TABLES_EDITOR_API_PORT="${TABLES_EDITOR_API_PORT:-43661}"
+TABLES_EDITOR_UI_PORT="${TABLES_EDITOR_UI_PORT:-43662}"
+TABLES_EDITOR_PG_PORT="${TABLES_EDITOR_PG_PORT:-43663}"
+TABLES_EDITOR_VITE_PORT="${TABLES_EDITOR_VITE_PORT:-43664}"
 export DATABASE_URL="${DATABASE_URL:-postgresql://postgres@localhost:5432/erb_talismans_towns}"
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -63,9 +68,15 @@ if [[ "${1:-}" == "--editor" ]]; then
   run_editor "$PROJECT_ROOT/effortless-rulebook" "$EDITOR_API_PORT" "$EDITOR_UI_PORT" "$EDITOR_PG_PORT" "$EDITOR_VITE_PORT"
 fi
 
-if [[ "${1:-}" == "--sdlaf-editor" ]]; then
-  # The SDLAF model is a project of its own inside this one; its start.sh pins its editor's ports (43631-43633).
-  exec bash "$PROJECT_ROOT/talismans-southpark-sdlaf/start.sh"
+if [[ "${1:-}" == "--tables-editor" ]]; then
+  # The tables are written from the stored rulebook, so their editor runs on a copy of them in a folder of the running app's own, which the
+  # app prepares when the Rulebook stop is opened (the generated editor's files from town-tables/, and the tables as they are now).
+  TABLES_EDITOR_DIR="${TABLES_EDITOR_DIR:-$PROJECT_ROOT/.run/$PORT/tables-editor}"
+  [[ -f "$TABLES_EDITOR_DIR/edit-rulebook.sh" && -f "$TABLES_EDITOR_DIR/effortless-rulebook.rulebook.json" ]] \
+    || fail "The tables' rulebook editor has no folder yet ($TABLES_EDITOR_DIR): start the app (./start.sh) and open its Rulebook stop, which prepares it and starts this editor"
+  printf '%s\n' "Rulebook editor of the town's tables: http://localhost:${TABLES_EDITOR_UI_PORT}  (API http://localhost:${TABLES_EDITOR_API_PORT})" \
+    "Its Save rewrites $TABLES_EDITOR_DIR/effortless-rulebook.rulebook.json; the app takes what that says into the stored rulebook."
+  run_editor "$TABLES_EDITOR_DIR" "$TABLES_EDITOR_API_PORT" "$TABLES_EDITOR_UI_PORT" "$TABLES_EDITOR_PG_PORT" "$TABLES_EDITOR_VITE_PORT"
 fi
 
 if [[ "${1:-}" == "--concept-editor" ]]; then
@@ -92,7 +103,7 @@ if [[ "${1:-}" == "--front" ]]; then
     || fail "--front needs the copy's image: run 'docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .' in $PROJECT_ROOT"
   export TOWN_COPY_START="$PROJECT_ROOT/town-copy/start-copy.sh" TOWN_COPY_STOP="$PROJECT_ROOT/town-copy/stop-copy.sh"
 elif [[ -n "${1:-}" ]]; then
-  fail "Unknown argument $1. Usage: ./start.sh [--front | --editor | --concept-editor | --sdlaf-editor]"
+  fail "Unknown argument $1. Usage: ./start.sh [--front | --editor | --concept-editor | --tables-editor]"
 fi
 free_port "$PORT"
 [[ -d "$PROJECT_ROOT/app/node_modules" ]] || (cd "$PROJECT_ROOT/app" && npm install --no-audit --no-fund)
@@ -109,5 +120,11 @@ printf '%s\n' \
 # The server stays in the foreground: it reports each engine's state itself (a
 # missing database only switches the Postgres engine off), and a detached process
 # is refused by Postgres.app's client check on this kind of machine.
+# The conversation (Discuss) talks to a language model with a key the app reads from THIS shell's environment when a
+# message is sent. Started where there is none (a Claude session's shell has none: 2026-12-19, a session restarted the
+# owner's app and his chat answered "ANTHROPIC_API_KEY is not set"), everything else runs and Discuss does not: say so now.
+if [[ -z "${ANTHROPIC_API_KEY:-}" ]]; then
+  echo "NOTE: ANTHROPIC_API_KEY is not set in this shell. The app runs, but Discuss (the chat) will answer that there is no language model. Start it from a shell that has the key to use the chat." >&2
+fi
 cd "$PROJECT_ROOT/app"
 RULEBOOK_EDITOR_UI_PORT="$EDITOR_UI_PORT" CONCEPT_EDITOR_UI_PORT="$CONCEPT_EDITOR_UI_PORT" PORT="$PORT" exec node server.js

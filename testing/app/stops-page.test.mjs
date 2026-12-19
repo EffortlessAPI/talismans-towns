@@ -4,8 +4,8 @@
 // (the four tabs) is one click away in More, and it links back.
 //
 // Run: node --test testing/app/stops-page.test.mjs
-// The app runs on temporary copies of the committed rulebooks; SOUTHPARK_HUB names another copy of the ontology
-// rulebook and SOUTHPARK_SDLAF of the town's (the files being worked on, before they are committed).
+// The app runs on temporary copies of the committed rulebooks; TOWNS_HUB names another copy of the ontology
+// rulebook and TOWNS_SDLAF of the town's (the files being worked on, before they are committed).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,13 +13,13 @@ import path from 'node:path';
 import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const HUB = process.env.SOUTHPARK_HUB ? path.resolve(process.env.SOUTHPARK_HUB) : townHub();
+const HUB = process.env.TOWNS_HUB ? path.resolve(process.env.TOWNS_HUB) : townHub();
 function copyOfHub() {
-  const dir = tempDir('southpark-stops-');
+  const dir = tempDir('towns-stops-');
   const file = path.join(dir, path.basename(HUB));
   fs.copyFileSync(HUB, file);
-  // The app copies the committed town model beside the hub by itself; one named by SOUTHPARK_SDLAF is put there first.
-  if (process.env.SOUTHPARK_SDLAF) fs.copyFileSync(path.resolve(process.env.SOUTHPARK_SDLAF), path.join(dir, path.basename(process.env.SOUTHPARK_SDLAF)));
+  // The app copies the committed town model beside the hub by itself; one named by TOWNS_SDLAF is put there first.
+  if (process.env.TOWNS_SDLAF) fs.copyFileSync(path.resolve(process.env.TOWNS_SDLAF), path.join(dir, path.basename(process.env.TOWNS_SDLAF)));
   return file;
 }
 const PORT = 43262;
@@ -28,12 +28,12 @@ const BASE = `http://127.0.0.1:${PORT}`;
 // on a port of the test's own), never the project's container.
 const EDITOR_PORT = PORT + 3;
 function launcher() {
-  const file = path.join(tempDir('southpark-stops-launcher-'), 'start.sh');
+  const file = path.join(tempDir('towns-stops-launcher-'), 'start.sh');
   fs.writeFileSync(file, `#!/usr/bin/env bash\nexec node -e "require('http').createServer((q, s) => s.end('the rulebook editor, standing in')).listen(${EDITOR_PORT})"\n`);
   return file;
 }
-const env = () => ({ RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never',
-  START_SCRIPT: launcher(), SDLAF_EDITOR_UI_PORT: String(EDITOR_PORT), EDITOR_START_LIMIT_MS: '20000' });
+const env = () => ({ RULEBOOK_PATH: copyOfHub(),
+  START_SCRIPT: launcher(), TABLES_EDITOR_UI_PORT: String(EDITOR_PORT), EDITOR_START_LIMIT_MS: '20000' });
 const stopsOf = () => JSON.parse(fs.readFileSync(HUB, 'utf8')).Stops.data;
 // Something in one of the stop's two frames: an expression over `d`, the frame's document.
 const inFrame = (id, expression) => `(() => { const d = document.getElementById('${id}').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
@@ -51,7 +51,9 @@ test('the app opens on the line of stops, and the old four-tab addresses go to i
       const res = await fetch(BASE + old, { redirect: 'manual' });
       assert.deepEqual([res.status, res.headers.get('location')], [302, now], `${old} goes to the line of stops`);
     }
-    for (const inside of ['/index.html?frame=editor', '/admin.html?frame=editor', '/sdlaf.html?frame=graph', '/?embed=1', '/versions.html', '/file.html?form=sdlaf']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} still answers`);
+    const framed = await fetch(`${BASE}/v1/sdlaf.html?frame=graph&backend=typescript`, { redirect: 'manual' });
+    assert.deepEqual([framed.status, framed.headers.get('location')], [302, '/v2/graph.html?frame=graph&backend=typescript'], 'the town\'s graph was a mode of the fourth tab\'s page: its address goes to the page it is now');
+    for (const inside of ['/index.html?frame=editor', '/admin.html?frame=editor', '/v2/graph.html?frame=graph', '/?embed=1', '/versions.html', '/file.html?form=tables']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} still answers`);
     const { stops } = await app.api('GET', '/api/stops');
     assert.deepEqual(stops.map((s) => s.StopId), stopsOf().sort((a, b) => a.Number - b.Number).map((s) => s.StopId), 'the stops are the rulebook\'s rows, in their order');
     assert.deepEqual(stops.map((s) => s.Number), stops.map((_, i) => i + 1), 'numbered from 1 with no gap');
@@ -64,7 +66,7 @@ test('the app opens on the line of stops, and the old four-tab addresses go to i
 
 test('beside the graph\'s title: the engine it is computed by and how long it took (owner, 2026-12-15)', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=southpark`);
+  const page = await openPage(`${BASE}/v2/?stop=street`);
   try {
     await page.size(1400, 900);
     await page.until(`/^TypeScript · \\d+ ms$/.test(document.getElementById('graph-engine')?.textContent ?? '')`, 'TypeScript and its time, beside the title');
@@ -73,7 +75,7 @@ test('beside the graph\'s title: the engine it is computed by and how long it to
 
 test('the header scrolls off the top with the page, and the street fills the whole left side (owner, 2026-12-12)', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=southpark`);
+  const page = await openPage(`${BASE}/v2/?stop=street`);
   try {
     await page.size(1500, 900);
     await page.until(`document.getElementById('next').getAttribute('href')`, 'the page is drawn');
@@ -96,7 +98,7 @@ test('the header scrolls off the top with the page, and the street fills the who
     await page.until(inFrame('stop-editor', `!d.getElementById('words-open').hidden`), 'the note starts closed');
     await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
     await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`), 'the note, opened');
-    assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 South Park' && d.querySelector('.stop-words-text span').textContent.startsWith('A page made for this town')`)), 'the stop\'s words are in the street');
+    assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 Street' && d.querySelector('.stop-words-text span').textContent.startsWith('A page made for a town')`)), 'the stop\'s words are in the street');
     const covers = await page.run(inFrame('stop-editor', `(() => { const w = d.querySelector('.stop-words').getBoundingClientRect(); return [...d.querySelectorAll('.house')].filter((h) => { const r = h.getBoundingClientRect(); return r.left < w.right && r.right > w.left; }).length; })()`));
     assert.equal(covers, 0, 'and cover no house');
     assert.equal(await page.run(`getComputedStyle(document.getElementById('intro-left')).display`), 'none', 'and are not in a line above it');
@@ -109,7 +111,7 @@ test('the header scrolls off the top with the page, and the street fills the who
 
 test('the street\'s note about the stop is yellow with an x; closed, it is a question mark in the top right corner, beside the clock, that opens it again (owner, 2026-12-13)', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=southpark`);
+  const page = await openPage(`${BASE}/v2/?stop=street`);
   try {
     await page.size(1500, 900);
     // it starts closed (owner, 2026-12-16: "the help should be hidden right out of the gate (until someone presses the ? button)")
@@ -127,7 +129,7 @@ test('the street\'s note about the stop is yellow with an x; closed, it is a que
     assert.ok(await page.run(inFrame('stop-editor', `(() => { const q = d.getElementById('words-open').getBoundingClientRect(), c = d.getElementById('wall-clock').getBoundingClientRect(), w = d.documentElement.clientWidth; return q.right <= c.left + 2 && c.left - q.right < 20 && Math.abs(q.top - c.top) < 16 && q.right > w - 160; })()`)), 'beside the clock, in the top right corner');
     assert.ok(width > 0);
     await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
-    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')?.textContent === '1 South Park'`), 'the note comes back');
+    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')?.textContent === '1 Street'`), 'the note comes back');
   } finally { await page.close(); app.stop(); }
 });
 
@@ -154,7 +156,7 @@ test('every stop is the same page: its editor on the left, the town\'s graph on 
       // The graph alone: the town's cards are not drawn beside it. What follows is (a narrow panel, there while something follows: the tests' town
       // has every rule on, so something does; until 2026-12-13 version 1 had every rule off and this looked for no panel at all).
       const beside = await page.run(inFrame('stop-town', `[...d.querySelectorAll('.town-main > *')].filter((e) => !e.matches('.follows, .follows-bar')).map((e) => [e.id, getComputedStyle(e).display])`));
-      assert.ok(beside.some(([id]) => id === 'tab-people') && beside.every(([, display]) => display === 'none'), `the graph alone: the town's cards are not drawn beside it (${JSON.stringify(beside)})`);
+      assert.ok(beside.every(([, display]) => display === 'none'), `the graph alone: nothing but what follows is drawn beside it (${JSON.stringify(beside)})`);
       assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.app-header .band')).display`)), 'none', 'a page in a frame draws no header band of its own');
       // The stop's file: a button for each of the header's own controls, wearing its words.
       const wanted = { owl: ['owl-download', 'owl-import'], linkml: ['linkml-schema', 'linkml-data', 'linkml-import'], excel: ['export', 'import'] }[stop.FileKind] || [];
@@ -172,17 +174,17 @@ test('a change on one side of a stop is on the other: a rule ticked on the town\
   await app.api('POST', '/api/town-admin/save', { name: 'Every rule off' });
   const page = await openPage(`${BASE}/v2/?stop=graph`);
   try {
-    await page.until(inFrame('stop-town', `d.querySelector('#rules input[data-rule="InverseIsOn"]')`), 'the rule switches under the town\'s graph');
+    await page.until(inFrame('stop-town', `d.querySelector('#rules input[data-rule="inverse"]')`), 'the rule switches under the town\'s graph');
     await page.until(inFrame('stop-editor', `d.querySelectorAll('#rules input[type="checkbox"]').length > 0`), 'her page, on the left');
     assert.equal(await page.run(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].filter((x) => x.checked).length`)), 0, 'her page starts with every rule off');
     assert.ok(await page.run(`document.getElementById('save').disabled`), 'nothing to save yet');
-    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="InverseIsOn"]').click()`));
+    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="inverse"]').click()`));
     await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].filter((x) => x.checked).length === 1`), 'her page shows the rule ticked');
     await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
     assert.ok((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled);
     // And the other way: the rule unticked on her page is unticked under the town's graph.
     await page.run(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].find((x) => x.checked).click()`));
-    await page.until(inFrame('stop-town', `!d.querySelector('#rules input[data-rule="InverseIsOn"]').checked`), 'the town\'s graph shows the rule off again');
+    await page.until(inFrame('stop-town', `!d.querySelector('#rules input[data-rule="inverse"]').checked`), 'the town\'s graph shows the rule off again');
     await noError(page);
   } finally { await page.close(); app.stop(); }
 });
@@ -196,8 +198,8 @@ test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes i
     await page.until(inFrame('stop-editor', `d.getElementById('owl-text').value.includes('owl:Ontology') && !!d.querySelector('.code-sheet .j-key')`), 'the Turtle, coloured by what each piece is');
     assert.ok(await page.run(inFrame('stop-editor', `(() => { const sheet = d.querySelector('.code-sheet'); return sheet.textContent === d.getElementById('owl-text').value + '\\n' && !!sheet.querySelector('.j-str') && !!sheet.querySelector('.c-iri') && getComputedStyle(d.getElementById('owl-text')).color === 'rgba(0, 0, 0, 0)'; })()`)), 'the sheet under the box says what the box says');
     // Whoever the town's graph picks: the line of the text that is about them.
-    await page.run(`document.getElementById('stop-editor').contentWindow.postMessage({ type: 'erb-select', id: 'Stan', label: 'Stan' }, location.origin) || true`);
-    await page.until(inFrame('stop-editor', `/^\\S*:Stan a /.test(d.querySelector('.code-sheet .ln.found')?.textContent || '')`), 'the line that is about Stan is marked');
+    await page.run(`document.getElementById('stop-editor').contentWindow.postMessage({ type: 'erb-select', id: 'Donny', label: 'Donny' }, location.origin) || true`);
+    await page.until(inFrame('stop-editor', `/^\\S*:Donny a /.test(d.querySelector('.code-sheet .ln.found')?.textContent || '')`), 'the line that is about Donny is marked');
     await page.until(inFrame('stop-editor', `d.getElementById('owl-text').value.includes('owl:Ontology')`), 'the ontology as Turtle, in the text box');
     assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), 'nothing to apply before an edit');
     const before = (await app.api('GET', '/api/town-admin/changes')).unsavedTotal;
@@ -211,18 +213,22 @@ test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes i
     await page.run(inFrame('stop-editor', `d.getElementById('undo').click()`));
     assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled && !d.getElementById('owl-text').value.includes('not turtle')`)), 'Undo my edits gives the text back');
 
-    // One more fact, typed in: Kyle is friend of Shelly.
-    await page.run(type(`t.value + '\\nsouthpark:Kyle southpark:isFriendOf southpark:Shelly .\\n'`));
+    // One more fact, typed in: Dax is friend of Tessa.
+    await page.run(type(`t.value + '\\ntowns:Dax towns:isFriendOf towns:Tessa .\\n'`));
     await page.run(inFrame('stop-editor', `d.getElementById('apply').click()`));
     await page.until(inFrame('stop-editor', `!d.getElementById('message').classList.contains('bad') && d.getElementById('apply').disabled && d.getElementById('message').textContent`), `the text is taken (its message: ${await page.run(message)})`);
     const facts = (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`);
-    assert.ok(facts.includes('Kyle isFriendOf Shelly'), `the fact is stated in the town: ${facts.join('; ')}`);
+    assert.ok(facts.includes('Dax isFriendOf Tessa'), `the fact is stated in the town: ${facts.join('; ')}`);
     await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
-    await page.until(inFrame('stop-editor', `/isFriendOf[^.]*southpark:Shelly/.test(d.getElementById('owl-text').value)`), 'the text is the server\'s again, with the fact in it');
+    await page.until(inFrame('stop-editor', `/isFriendOf[^.]*towns:Tessa/.test(d.getElementById('owl-text').value)`), 'the text is the server\'s again, with the fact in it');
 
     // The SHACL: shown, and no way to change it.
     await page.run(inFrame('stop-editor', `d.querySelector('[data-tab="shacl"]').click()`));
     await page.until(inFrame('stop-editor', `d.getElementById('shacl-text').textContent.includes('sh:NodeShape')`), 'the SHACL checks');
+    // (they are the town's tables' own, written by the platform from the rows as they are: a link of the town is in them)
+    const shapes = await (await fetch(`${BASE}/api/tables/shapes.ttl`)).text();
+    assert.match(shapes, /sh:NodeShape/);
+    assert.match(shapes, /attends/, 'the shapes are about this town: who attends is in them');
     assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('tab-shacl').querySelectorAll('textarea, button, input').length`)), 0, 'nothing on the SHACL tab can be edited');
   } finally { await page.close(); app.stop(); }
 });
@@ -234,11 +240,11 @@ test('LinkML: the schema and the data are on the page, and a fact typed into the
   try {
     await page.until(inFrame('stop-editor', `d.getElementById('schema-text').textContent.includes('classes:') && d.getElementById('data-text').value.includes('"isFriendOf"')`), 'the LinkML schema and data, written by the tool from the live rows');
     assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), 'nothing to apply before an edit');
-    assert.ok(!(await stated()).includes('Kyle isFriendOf Shelly'));
-    // One more row in the data: Kyle is friend of Shelly.
+    assert.ok(!(await stated()).includes('Dax isFriendOf Tessa'));
+    // One more row in the data: Dax is friend of Tessa.
     await page.run(inFrame('stop-editor', `(() => {
       const t = d.getElementById('data-text'), data = JSON.parse(t.value);
-      data.isFriendOf.push({ isFriendOfId: 'Kyle|isFriendOf|Shelly', Subject: 'Kyle', Object: 'Shelly' });
+      data.isFriendOf.push({ isFriendOfId: 'Dax|isFriendOf|Tessa', Subject: 'Dax', Object: 'Tessa' });
       t.value = JSON.stringify(data, null, 2);
       t.dispatchEvent(new Event('input', { bubbles: true }));
       return true;
@@ -247,9 +253,9 @@ test('LinkML: the schema and the data are on the page, and a fact typed into the
     await page.run(inFrame('stop-editor', `d.getElementById('apply').click()`));
     await page.until(inFrame('stop-editor', `!d.getElementById('data-text').classList.contains('edited') && (d.getElementById('message').classList.contains('bad') || d.getElementById('message').textContent)`), 'the data is taken, or refused in words');
     assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no refusal');
-    assert.ok((await stated()).includes('Kyle isFriendOf Shelly'), `the fact is stated in the town: ${(await stated()).join('; ')}`);
+    assert.ok((await stated()).includes('Dax isFriendOf Tessa'), `the fact is stated in the town: ${(await stated()).join('; ')}`);
     await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
-    await page.until(inFrame('stop-editor', `d.getElementById('data-text').value.includes('Kyle|isFriendOf|Shelly') && !d.getElementById('refresh').disabled`), 'the data is written again from the rows, with the fact in it');
+    await page.until(inFrame('stop-editor', `d.getElementById('data-text').value.includes('Dax|isFriendOf|Tessa') && !d.getElementById('refresh').disabled`), 'the data is written again from the rows, with the fact in it');
     assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('schema-text').tagName`)), 'PRE', 'the schema is read, not edited');
   } finally { await page.close(); app.stop(); }
 });
@@ -262,7 +268,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
   const page = await openPage(`${BASE}/v2/?stop=graph`);
   // The Graph stop opens on her page alone; this test is about the town's graph beside it, so both sides are asked for.
   await page.until(`document.body.dataset.stop === 'graph'`, 'the Graph stop');
-  await page.run(`localStorage.setItem('southpark.stops.split.graph', JSON.stringify({ left: null, max: '' })); location.reload(); true`);
+  await page.run(`localStorage.setItem('towns.stops.split.graph', JSON.stringify({ left: null, max: '' })); location.reload(); true`);
   const town = (expression) => inFrame('stop-town', expression);
   const centre = (id) => town(`(() => { const b = d.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
   const fire = (type, at, target) => town(`(() => { const [x, y] = ${JSON.stringify(at)}; d.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); return true; })()`);
@@ -273,38 +279,38 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.deepEqual(await stated(), []);
     assert.equal(await page.run(town(`getComputedStyle(d.querySelector('#rules .rule-desc')).display`)), 'none', 'the rule switches are drawn without their descriptions');
 
-    // From the ring round Marvin to Randy: an arrow follows the pointer, nobody moves, and the menu asks which link.
-    const marvin = await page.run(centre('Marvin')), randy = await page.run(centre('Randy'));
-    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] .ring'));
-    await page.run(fire('pointermove', [(marvin[0] + randy[0]) / 2, marvin[1] + 12], '#graph'));
-    await page.run(fire('pointermove', randy, '#graph'));
-    assert.ok(await page.run(town(`!!d.querySelector('#graph #rubber') && d.querySelector('#graph [data-node="Randy"]').classList.contains('target')`)), 'the link to be is drawn, ending on Randy');
-    // The arrow runs from the edge of Marvin to the edge of Randy, not centre to centre.
+    // From the ring round Otto to Martin: an arrow follows the pointer, nobody moves, and the menu asks which link.
+    const otto = await page.run(centre('Otto')), martin = await page.run(centre('Martin'));
+    await page.run(fire('pointerdown', otto, '#graph [data-node="Otto"] .ring'));
+    await page.run(fire('pointermove', [(otto[0] + martin[0]) / 2, otto[1] + 12], '#graph'));
+    await page.run(fire('pointermove', martin, '#graph'));
+    assert.ok(await page.run(town(`!!d.querySelector('#graph #rubber') && d.querySelector('#graph [data-node="Martin"]').classList.contains('target')`)), 'the link to be is drawn, ending on Martin');
+    // The arrow runs from the edge of Otto to the edge of Martin, not centre to centre.
     assert.ok(await page.run(town(`(() => { const l = d.querySelector('#graph #rubber'), g = (id) => { const c = d.querySelector('#graph [data-node="' + id + '"] circle.shape'); return [+c.getAttribute('cx'), +c.getAttribute('cy'), +c.getAttribute('r')]; };
       const far = (x, y, [cx, cy, r]) => Math.hypot(x - cx, y - cy) >= r - 0.5 && Math.hypot(x - cx, y - cy) <= r + 6;
-      return l.getAttribute('marker-end').includes('arrow') && far(+l.getAttribute('x1'), +l.getAttribute('y1'), g('Marvin')) && far(+l.getAttribute('x2'), +l.getAttribute('y2'), g('Randy')); })()`)), 'an arrow, from edge to edge');
-    assert.deepEqual(await page.run(centre('Marvin')), marvin, 'Marvin has not moved');
-    await page.run(fire('pointerup', randy, '#graph'));
-    await page.until(menu(`m.classList.contains('compact') && [...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'Marvin is parent of Randy')`), 'the menu offers Marvin is parent of Randy');
+      return l.getAttribute('marker-end').includes('arrow') && far(+l.getAttribute('x1'), +l.getAttribute('y1'), g('Otto')) && far(+l.getAttribute('x2'), +l.getAttribute('y2'), g('Martin')); })()`)), 'an arrow, from edge to edge');
+    assert.deepEqual(await page.run(centre('Otto')), otto, 'Otto has not moved');
+    await page.run(fire('pointerup', martin, '#graph'));
+    await page.until(menu(`m.classList.contains('compact') && [...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'Otto is parent of Martin')`), 'the menu offers Otto is parent of Martin');
     assert.equal(await page.run(town(`d.querySelector('#graph #rubber')`)), null, 'the drawn line is gone once dropped');
     // A click anywhere else closes it, and so does Escape; nothing is stated.
     await page.run(fire('pointerdown', [5, 5], 'body'));
     assert.equal(await page.run(menu('true')), null, 'a click elsewhere closes the menu');
     assert.deepEqual(await stated(), []);
-    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] .ring'));
-    await page.run(fire('pointermove', randy, '#graph'));
-    await page.run(fire('pointerup', randy, '#graph'));
+    await page.run(fire('pointerdown', otto, '#graph [data-node="Otto"] .ring'));
+    await page.run(fire('pointermove', martin, '#graph'));
+    await page.run(fire('pointerup', martin, '#graph'));
     await page.until(menu('true'), 'the menu again');
     await page.run(town(`d.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`));
     assert.equal(await page.run(menu('true')), null, 'Escape closes the menu');
     // Third time, the link is picked.
-    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] .ring'));
-    await page.run(fire('pointermove', randy, '#graph'));
-    await page.run(fire('pointerup', randy, '#graph'));
+    await page.run(fire('pointerdown', otto, '#graph [data-node="Otto"] .ring'));
+    await page.run(fire('pointermove', martin, '#graph'));
+    await page.run(fire('pointerup', martin, '#graph'));
     await page.until(menu('true'), 'the menu a third time');
-    await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'Marvin is parent of Randy').click() || true`));
+    await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'Otto is parent of Martin').click() || true`));
     await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 6 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; six still wait');
-    assert.deepEqual(await stated(), ['Marvin isParentOf Randy']);
+    assert.deepEqual(await stated(), ['Otto isParentOf Martin']);
     // The left side follows: her page lists the fact as stated.
     await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#facts input[type="checkbox"]')].filter((x) => x.checked).length === 1`), 'her page, on the left, shows the one fact ticked');
 
@@ -314,21 +320,21 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.until(menu(`!!m.querySelector('[data-link-remove]') && !!m.querySelector('[data-link-cancel]') && !!m.querySelector('[data-link-to]')`), 'the link\'s menu: a bin, an x and someone else to point at');
     assert.ok(await page.run(menu(`m.querySelector('[data-link-remove]').getAttribute('aria-label') && m.querySelector('[data-link-cancel]').getAttribute('aria-label')`)), 'the bin and the x say what they do');
     // A name typed there that nobody has is a new thing, made and linked to: not a string, a thing like any other (it has a card and a node).
-    await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'North Park High'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
-    await page.until(town(`!!d.querySelector('#graph .edge[data-s="Marvin"][data-o="NorthParkHigh"]')`), 'the link points at the new thing');
-    const made = (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === 'NorthParkHigh');
-    assert.equal(made?.Label, 'North Park High', 'North Park High is an individual of the town');
+    await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'Bremen High'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await page.until(town(`!!d.querySelector('#graph .edge[data-s="Otto"][data-o="BremenHigh"]')`), 'the link points at the new thing');
+    const made = (await app.api('GET', '/api/town')).individuals.find((r) => r.id === 'BremenHigh');
+    assert.equal(made?.label, 'Bremen High', 'Bremen High is an individual of the town');
     await clickEdge();
     await page.until(menu(`!!m.querySelector('[data-link-to]')`), 'the menu again');
-    await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'Stan'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
-    await page.until(town(`!!d.querySelector('#graph .edge[data-s="Marvin"][data-o="Stan"]')`), 'the link now points at Stan');
-    assert.deepEqual(await stated(), ['Marvin isParentOf Stan']);
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'NorthParkHigh' }] });   // the new thing was only to see it made
+    await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'Donny'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await page.until(town(`!!d.querySelector('#graph .edge[data-s="Otto"][data-o="Donny"]')`), 'the link now points at Donny');
+    assert.deepEqual(await stated(), ['Otto isParentOf Donny']);
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'leave', id: 'BremenHigh' }] });   // the new thing was only to see it made
     await clickEdge();
     await page.until(menu(`[...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'is friend of')`), 'the other kinds of link it can become');
     await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'is friend of').click() || true`));
-    await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Marvin|isFriendOf|Stan"]')`), 'it is a friendship now');
-    assert.deepEqual(await stated(), ['Marvin isFriendOf Stan']);
+    await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Otto|isFriendOf|Donny"]')`), 'it is a friendship now');
+    assert.deepEqual(await stated(), ['Otto isFriendOf Donny']);
 
     // The rule switches are always under the graph, a name and a tick each (what a rule says is its hover); what
     // follows is a list of small labels beside the graph, there only while something follows.
@@ -339,84 +345,84 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.equal(await page.run(town(`d.querySelectorAll('#inferences li[data-light]').length`)), 0, 'nothing follows yet');
     const room = await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(); return [Math.round(g.top), Math.round(g.height)]; })()`));
     assert.ok(room[0] < 140 && room[1] >= 280, `the graph is at the top with its room, however short the frame (top, height: ${room})`);
-    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
-    await page.until(town(`!!d.querySelector('#graph .edge.con[data-edge="Stan|isFriendOf|Marvin"]')`), 'the graph draws what the rule concludes');
+    await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]').click() || true`));
+    await page.until(town(`!!d.querySelector('#graph .edge.con[data-edge="Donny|isFriendOf|Otto"]')`), 'the graph draws what the rule concludes');
     await page.until(town(`getComputedStyle(d.querySelector('.town-main')).display !== 'none' && d.querySelectorAll('#inferences li[data-light]').length === 1`), 'What follows lists the conclusion beside the graph');
     assert.ok(await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(), f = d.querySelector('.town-main').getBoundingClientRect(); return f.left >= g.right - 1 && f.width < g.width; })()`)), 'down the right side of the graph, narrower than it');
     const panel = await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(), f = d.querySelector('.town-main').getBoundingClientRect(), li = d.querySelector('#inferences li[data-light]'), c = getComputedStyle(li);
       return [Math.round(f.top - g.top), Math.round(f.bottom - g.bottom), getComputedStyle(d.querySelector('.town-main')).overflowY, c.backgroundColor, parseFloat(c.fontSize) < 14, Number(getComputedStyle(li.querySelector('b')).fontWeight) >= 700]; })()`));
     assert.deepEqual(panel, [0, 0, 'auto', 'rgba(0, 0, 0, 0)', true, true], 'a panel as tall as the graph that scrolls; each conclusion small plain text with its two ends in bold');
-    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
+    await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]').click() || true`));
     await page.until(town(`!d.querySelector('#graph .edge.con') && !d.querySelector('#inferences li[data-light]')`), 'the rule is off again and nothing follows');
     // A click in the middle of a person picks them, as on the town's own page; a click on the canvas lets go.
-    const stan = await page.run(centre('Stan'));
-    await page.run(fire('pointerdown', stan, '#graph [data-node="Stan"] circle.shape'));
-    await page.run(fire('pointerup', stan, '#graph'));
-    await page.until(town(`d.querySelector('#graph [data-node="Stan"]').classList.contains('sel')`), 'a click on Stan picks him');
-    await page.until(inFrame('stop-editor', `!!d.querySelector('.erb-found') && d.querySelector('.erb-found').textContent.includes('Stan')`), 'and the page on the left finds Stan and marks him');
+    const donny = await page.run(centre('Donny'));
+    await page.run(fire('pointerdown', donny, '#graph [data-node="Donny"] circle.shape'));
+    await page.run(fire('pointerup', donny, '#graph'));
+    await page.until(town(`d.querySelector('#graph [data-node="Donny"]').classList.contains('sel')`), 'a click on Donny picks him');
+    await page.until(inFrame('stop-editor', `!!d.querySelector('.erb-found') && d.querySelector('.erb-found').textContent.includes('Donny')`), 'and the page on the left finds Donny and marks him');
     assert.ok(await page.run(town(`!d.getElementById('person-pop')?.open`)), 'and opens no card');
     await page.run(fire('pointerdown', [3, 3], '#graph'));
     await page.run(fire('pointerup', [3, 3], '#graph'));          // (a press on the canvas may start a box round several: the click is down and up)
     await page.until(town(`!d.querySelector('#graph .node.sel')`), 'a click on the canvas lets go of him');
     await page.until(inFrame('stop-editor', `!d.querySelector('.erb-found')`), 'and the left side lets go too');
     // Dragged by the middle, a person moves and stays there; nothing is stated.
-    await page.run(fire('pointerdown', stan, '#graph [data-node="Stan"] circle.shape'));
-    await page.run(fire('pointermove', [stan[0] + 30, stan[1] + 40], '#graph'));
-    await page.run(fire('pointerup', [stan[0] + 30, stan[1] + 40], '#graph'));
-    const put = await page.run(centre('Stan'));
-    assert.ok(Math.abs(put[0] - stan[0] - 30) < 3 && Math.abs(put[1] - stan[1] - 40) < 3, `Stan is where he was put (${stan} to ${put})`);
+    await page.run(fire('pointerdown', donny, '#graph [data-node="Donny"] circle.shape'));
+    await page.run(fire('pointermove', [donny[0] + 30, donny[1] + 40], '#graph'));
+    await page.run(fire('pointerup', [donny[0] + 30, donny[1] + 40], '#graph'));
+    const put = await page.run(centre('Donny'));
+    assert.ok(Math.abs(put[0] - donny[0] - 30) < 3 && Math.abs(put[1] - donny[1] - 40) < 3, `Donny is where he was put (${donny} to ${put})`);
     assert.equal(await page.run(menu('true')), null, 'moving somebody opens no menu');
-    assert.deepEqual(await stated(), ['Marvin isFriendOf Stan']);
+    assert.deepEqual(await stated(), ['Otto isFriendOf Donny']);
 
     // The pencil on a person, pointed at: their card opens beside them; a click outside it closes it, and so does Close.
-    await page.run(fire('pointerover', marvin, '#graph [data-edit-person="Kyle"]'));
-    await page.until(town(`d.getElementById('person-pop')?.open && !!d.querySelector('#person-pop .person[data-id="Kyle"]')`), 'pointing at the pencil opens Kyle\'s card');
+    await page.run(fire('pointerover', otto, '#graph [data-edit-person="Dax"]'));
+    await page.until(town(`d.getElementById('person-pop')?.open && !!d.querySelector('#person-pop .person[data-id="Dax"]')`), 'pointing at the pencil opens Dax\'s card');
     assert.equal(await page.run(town(`getComputedStyle(d.getElementById('person-pop')).position`)), 'fixed', 'beside the graph, not a page-wide dialog');
     await page.run(fire('pointerdown', [3, 3], 'body'));
     assert.ok(await page.run(town(`!d.getElementById('person-pop').open`)), 'a click outside closes it');
-    await page.run(fire('pointerover', marvin, '#graph [data-edit-person="Kyle"]'));
+    await page.run(fire('pointerover', otto, '#graph [data-edit-person="Dax"]'));
     await page.until(town(`d.getElementById('person-pop')?.open`), 'the card again');
     await page.run(town(`d.querySelector('#person-pop .pop-close button').click() || true`));
     assert.ok(await page.run(town(`!d.getElementById('person-pop').open`)), 'Close closes it');
-    await page.run(fire('pointerdown', marvin, '#graph [data-edit-person="Kyle"]'));
-    await page.until(town(`d.getElementById('person-pop')?.open && !!d.querySelector('#person-pop .person[data-id="Kyle"] form[data-add]')`), 'Kyle\'s card, with its State a fact form');
+    await page.run(fire('pointerdown', otto, '#graph [data-edit-person="Dax"]'));
+    await page.until(town(`d.getElementById('person-pop')?.open && !!d.querySelector('#person-pop .person[data-id="Dax"] form[data-add]')`), 'Dax\'s card, with its State a fact form');
     await page.run(town(`(() => {
-      const form = d.querySelector('#person-pop .person[data-id="Kyle"] form[data-add]');
+      const form = d.querySelector('#person-pop .person[data-id="Dax"] form[data-add]');
       const select = form.querySelector('select');
       select.value = [...select.options].find((o) => o.textContent.trim() === 'is friend of').value;
       select.dispatchEvent(new Event('change', { bubbles: true }));
-      form.querySelector('input[type="text"]').value = 'Shelly';
+      form.querySelector('input[type="text"]').value = 'Tessa';
       form.querySelector('button[type="submit"]').click();
       return true;
     })()`));
-    await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]') || d.getElementById('message').classList.contains('bad')`), 'the fact is in the picture, or the graph says why not');
+    await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"]') || d.getElementById('message').classList.contains('bad')`), 'the fact is in the picture, or the graph says why not');
     assert.equal(await page.run(town(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown in the graph');
-    assert.ok(await page.run(town(`d.getElementById('person-pop').open && !!d.querySelector('#person-pop .person[data-id="Kyle"]')`)), 'and the card is still open, drawn again');
-    assert.deepEqual(await stated(), ['Kyle isFriendOf Shelly', 'Marvin isFriendOf Stan']);
+    assert.ok(await page.run(town(`d.getElementById('person-pop').open && !!d.querySelector('#person-pop .person[data-id="Dax"]')`)), 'and the card is still open, drawn again');
+    assert.deepEqual(await stated(), ['Dax isFriendOf Tessa', 'Otto isFriendOf Donny']);
     await page.run(town(`d.getElementById('person-pop').close() || true`));
 
     // The bin takes a link away, and whoever it leaves unlinked waits under the picture again.
-    await page.run(town(`(() => { const hit = d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"] path.hit'); const b = hit.getBoundingClientRect(); hit.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 })); return true; })()`));
-    await page.until(menu(`!!m.querySelector('[data-link-remove]')`), 'the menu of Kyle\'s friendship');
+    await page.run(town(`(() => { const hit = d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"] path.hit'); const b = hit.getBoundingClientRect(); hit.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 })); return true; })()`));
+    await page.until(menu(`!!m.querySelector('[data-link-remove]')`), 'the menu of Dax\'s friendship');
     await page.run(menu(`m.querySelector('[data-link-remove]').click() || true`));
-    await page.until(town(`!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]') && d.querySelector('#graph [data-node="Kyle"]').classList.contains('waiting')`), 'the link is gone and Kyle waits again');
-    assert.deepEqual(await stated(), ['Marvin isFriendOf Stan']);
+    await page.until(town(`!d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"]') && d.querySelector('#graph [data-node="Dax"]').classList.contains('waiting')`), 'the link is gone and Dax waits again');
+    assert.deepEqual(await stated(), ['Otto isFriendOf Donny']);
     assert.equal(await page.run(town(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown in the graph');
     // What somebody is, is a node of its own, as on her page: stated, or concluded by Domain and range (a dashed line).
     assert.equal(await page.run(town(`d.querySelectorAll('#graph .node.class-node').length`)), 0, 'nobody is anything yet');
-    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Stan', Property: 'attends', ObjectThing: 'SouthParkElementary', IsStated: true });
-    await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Stan|attends|SouthParkElementary"]')`), 'Stan attends the school');
-    await page.run(town(`d.querySelector('#rules input[data-rule="DomainRangeIsOn"]').click() || true`));
-    await page.until(town(`!!d.querySelector('#graph .node.class-node[data-node="class:Student"]') && !!d.querySelector('#graph .edge.con[data-s="Stan"][data-o="class:Student"]')`), 'Student is a node, and Stan is one by a dashed line');
+    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'town', Subject: 'Donny', Property: 'attends', ObjectThing: 'BremenElementary', IsStated: true });
+    await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Donny|attends|BremenElementary"]')`), 'Donny attends the school');
+    await page.run(town(`d.querySelector('#rules input[data-rule="domain"]').click() || true`));
+    await page.until(town(`!!d.querySelector('#graph .node.class-node[data-node="class:Student"]') && !!d.querySelector('#graph .edge.con[data-s="Donny"][data-o="class:Student"]')`), 'Student is a node, and Donny is one by a dashed line');
     assert.ok(await page.run(town(`!d.querySelector('#graph .node.class-node .ring') && !d.querySelector('#graph .node.class-node [data-edit-person]')`)), 'a class has no ring and no pencil');
-    // A rule pointed at overrides, for as long as it is pointed at, whoever is picked (Marvin is picked; the rule's
+    // A rule pointed at overrides, for as long as it is pointed at, whoever is picked (Otto is picked; the rule's
     // conclusions are full strength though they are not his); and What follows can be given more room.
-    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
+    await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]').click() || true`));
     await page.until(town(`!!d.querySelector('#graph .edge.con[data-rules="symmetric"]')`), 'a rule on, concluding');
-    const marvinPick = await page.run(centre('SouthParkElementary'));
-    await page.run(fire('pointerdown', marvinPick, '#graph [data-node="SouthParkElementary"] circle.shape'));
+    const marvinPick = await page.run(centre('BremenElementary'));
+    await page.run(fire('pointerdown', marvinPick, '#graph [data-node="BremenElementary"] circle.shape'));
     await page.run(fire('pointerup', marvinPick, '#graph'));
-    await page.until(town(`d.querySelector('#graph [data-node="SouthParkElementary"]').classList.contains('sel') && !!d.querySelector('#graph .node.near')`), 'the school picked: its neighbours are marked');
+    await page.until(town(`d.querySelector('#graph [data-node="BremenElementary"]').classList.contains('sel') && !!d.querySelector('#graph .node.near')`), 'the school picked: its neighbours are marked');
     const opacities = town(`(() => { const o = (q) => getComputedStyle(d.querySelector(q)).opacity; return [o('#graph .node.sel'), o('#graph .node.dim')]; })()`);
     const [pickedOpacity, dimOpacity] = await page.run(opacities);
     assert.ok(pickedOpacity === '1' && Number(dimOpacity) < 0.3, `the picked is full, the rest stepped back (${pickedOpacity}, ${dimOpacity})`);
@@ -433,26 +439,26 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await barFire('pointerup', bar[0] - 100);
     assert.ok(Math.abs((await width()) - (before + 100)) < 12, `What follows was dragged wider (${before} to ${await width()})`);
     // A click on the canvas lets go: the press and the release, as a mouse makes them. (Since 2026-12-13 a press on the canvas begins a box that
-    // gathers whoever it holds, and the release is what ends it; this test pressed and never released, so the box was still open when Stan was
+    // gathers whoever it holds, and the release is what ends it; this test pressed and never released, so the box was still open when Donny was
     // picked below, and his release closed the box instead of picking him.)
     await page.run(fire('pointerdown', [3, 3], '#graph'));
     await page.run(fire('pointerup', [3, 3], '#graph'));
     await page.until(town(`!d.querySelector('#graph .node.sel')`), 'the click on the canvas let the school go');
-    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
+    await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]').click() || true`));
     await page.until(town(`!d.querySelector('#graph .edge.con[data-rules="symmetric"]')`), 'the rule off again');
     // Every line of What follows says why on hover: the rule that concluded it and what the rulebook says that rule is
     // (the school is a School by the range of attends); What is defined says how, by the field that decides it.
-    await page.until(town(`!!d.querySelector('#inferences li[data-light="fact:SouthParkElementary|isA|School"]')`), 'the school is a School');
-    assert.match(await page.run(town(`d.querySelector('#inferences li[data-light="fact:SouthParkElementary|isA|School"]').title`)), /Domain and range.*the place attended is a School/);
-    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]') && true`));
+    await page.until(town(`!!d.querySelector('#inferences li[data-light="fact:BremenElementary|isA|School"]')`), 'the school is a School');
+    assert.match(await page.run(town(`d.querySelector('#inferences li[data-light="fact:BremenElementary|isA|School"]').title`)), /Domain and range.*the place attended is a School/i);
+    await page.run(town(`d.querySelector('#rules input[data-rule="symmetric"]') && true`));
     // Whoever is picked shows their values beside them (an age is a value, not a link to somebody).
-    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Stan', Property: 'hasAge', ObjectValue: '10', IsStated: true });
-    await page.until(town(`d.querySelector('#graph [data-node="Stan"] title').textContent.includes('10')`), 'Stan has an age');
+    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'town', Subject: 'Donny', Property: 'hasGradeLevel', ObjectValue: '10', IsStated: true });
+    await page.until(town(`d.querySelector('#graph [data-node="Donny"] title').textContent.includes('10')`), 'Donny has an age');
     assert.equal(await page.run(town(`d.querySelector('#graph .node-values')`)), null, 'nobody is picked: no values are drawn');
-    const stanNow = await page.run(centre('Stan'));
-    await page.run(fire('pointerdown', stanNow, '#graph [data-node="Stan"] circle.shape'));
+    const stanNow = await page.run(centre('Donny'));
+    await page.run(fire('pointerdown', stanNow, '#graph [data-node="Donny"] circle.shape'));
     await page.run(fire('pointerup', stanNow, '#graph'));
-    await page.until(town(`d.querySelector('#graph .node-values[data-values-of="Stan"]')?.textContent.includes('10')`), 'picked, Stan shows his age beside him');
+    await page.until(town(`d.querySelector('#graph .node-values[data-values-of="Donny"]')?.textContent.includes('10')`), 'picked, Donny shows his age beside him');
     await noError(page);
   } finally { await page.close(); app.stop(); }
 });
@@ -470,7 +476,7 @@ test('the line of stops looks the same on a page that is no stop (the versions, 
     await page.until(`document.body.dataset.stop === 'owl' && ${looks}`, 'the OWL stop');
     const onAStop = await page.run(looks);
     assert.equal(onAStop.iconWidth, '16px', 'on a stop the chat button is a small picture');
-    for (const other of ['/versions.html', '/file.html?form=sdlaf']) {
+    for (const other of ['/versions.html', '/file.html?form=tables']) {
       await page.run(`location.href = '${other}'`);
       await page.until(`location.pathname === '${other.split('?')[0]}' && document.getElementById('back')?.textContent && ${looks} && getComputedStyle(document.querySelector('#steps.line .chat-open svg')).width === '16px'`, `${other} wearing the line of stops as a stop does`);
       assert.deepEqual(await page.run(looks), onAStop, `${other}: the line of stops is drawn as on a stop`);
@@ -503,10 +509,10 @@ test('a table editor inside a stop gives the rows the room: one line of tools, a
     await page.run(left(`d.querySelector('#new-row')?.remove() || true`));
     const rowsNow = left(`d.querySelectorAll('#grid tbody tr').length`);
     const all = await page.run(rowsNow);
-    await page.run(`document.getElementById('stop-editor').contentWindow.postMessage({ type: 'erb-select', id: 'Randy', label: 'Randy' }, location.origin) || true`);
-    await page.until(left(`d.querySelector('select[data-facet="Subject"]').value === 'Randy'`), 'the Subject filter is Randy');
+    await page.run(`document.getElementById('stop-editor').contentWindow.postMessage({ type: 'erb-select', id: 'Martin', label: 'Martin' }, location.origin) || true`);
+    await page.until(left(`d.querySelector('select[data-facet="Subject"]').value === 'Martin'`), 'the Subject filter is Martin');
     const randys = await page.run(rowsNow);
-    assert.ok(randys > 0 && randys < all && await page.run(left(`[...d.querySelectorAll('#grid tbody tr select[data-field="Subject"]')].every((s) => s.value === 'Randy')`)), `only Randy's facts (${randys} of ${all})`);
+    assert.ok(randys > 0 && randys < all && await page.run(left(`[...d.querySelectorAll('#grid tbody tr select[data-field="Subject"]')].every((s) => s.value === 'Martin')`)), `only Martin's facts (${randys} of ${all})`);
     await page.run(`document.getElementById('stop-editor').contentWindow.postMessage({ type: 'erb-select', id: null, label: null }, location.origin) || true`);
     await page.until(left(`d.querySelector('select[data-facet="Subject"]').value === '' && d.querySelectorAll('#grid tbody tr').length === ${all}`), 'the canvas clicked: every fact again');
     // The list of tables is put away, and stays away on the next table editor.
@@ -580,7 +586,7 @@ test('a text typed on a stop goes where the caret is, the colours stay under it,
   const under = (x, y) => `(() => { const lines = [...document.querySelectorAll('.code-sheet .ln')]; const i = lines.findIndex((l) => { const r = l.getBoundingClientRect(); return r.top <= ${y} && r.bottom > ${y}; });
     const w = document.createTreeWalker(lines[i], NodeFilter.SHOW_TEXT); let n, col = 0, hit = -1;
     while ((n = w.nextNode())) for (let k = 0; k < n.length; k++, col++) { const r = document.createRange(); r.setStart(n, k); r.setEnd(n, k + 1); const b = r.getBoundingClientRect(); if (hit < 0 && b.left <= ${x} && b.right > ${x}) hit = col; }
-    return [i, hit]; })()`;
+    return [i, hit, col]; })()`;   // the line, the character under the point (-1: the point is past the line's end), and the line's length
   const typedAt = `(() => { const v = document.getElementById('owl-text').value; const k = v.indexOf('ZZ'); const before = v.slice(0, k).split('\\n'); return [before.length - 1, before.at(-1).length]; })()`;
   try {
     await page.size(900, 700);
@@ -589,7 +595,8 @@ test('a text typed on a stop goes where the caret is, the colours stay under it,
     for (const [top, left] of [[0, 0], [1500, 120]]) {
       await page.run(`(() => { const a = document.getElementById('owl-text'); a.value = a.value.replace(/ZZ/g, ''); a.scrollTop = ${top}; a.scrollLeft = ${left}; a.dispatchEvent(new Event('scroll')); a.dispatchEvent(new Event('input')); })()`);
       await new Promise((r) => setTimeout(r, 300));
-      const [line, col] = await page.run(under(400, 300));
+      const [line, at, length] = await page.run(under(400, 300));
+      const col = at < 0 ? length : at;   // a click past the end of a line puts the caret at its end
       await page.click(400, 300);
       // The engine is picked in the header of the stop's page, and this one reads its text again before the first key is pressed.
       await page.run(`window.dispatchEvent(new MessageEvent('message', { data: { type: 'erb-engine', engine: '${top ? 'typescript' : 'postgres'}' }, origin: location.origin }))`);
@@ -637,12 +644,12 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
   const pinned = (cell) => `(() => { const w = d.querySelector('.gridwrap'), c = w.querySelector('${cell}'); return [Math.round(c.getBoundingClientRect().left - w.getBoundingClientRect().left), Math.round(w.scrollLeft), w.scrollWidth > w.clientWidth + 100]; })()`;
   try {
     await page.size(1400, 800);
-    await page.until(left(`d.querySelector('#model-index [data-show-table="Individuals"]')`), 'the list of the model\'s tables');
+    await page.until(left(`d.querySelector('#model-index [data-show-table="Individuals"]')`), 'the list of the town\'s tables');
     await page.run(left(`d.querySelector('#model-index [data-show-table="Individuals"]').click()`));
-    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Individuals"] tbody tr')`), 'the Individuals table');
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="tables:Individuals"] tbody tr')`), 'the Individuals table');
     const [at0, , wide] = await page.run(left(pinned('tbody tr:first-child td:first-child')));
     assert.equal(wide, true, 'the table is wider than the window: it scrolls sideways');
-    // Scrolled across, the first cell (Stan, Marvin...) is still where it was.
+    // Scrolled across, the first cell (Donny, Otto...) is still where it was.
     await page.run(left(`(() => { const w = d.querySelector('.gridwrap'); w.scrollLeft = 600; w.scrollTop = 20; return true; })()`));
     await new Promise((r) => setTimeout(r, 400));
     const [at, scrolled] = await page.run(left(pinned('tbody tr:first-child td:first-child')));
@@ -653,16 +660,17 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
     const where = await page.run(left(`[Math.round(d.querySelector('.gridwrap').scrollLeft), Math.round(d.querySelector('.gridwrap').scrollTop)]`));   // (a table of seven rows has no room to scroll down)
     await new Promise((r) => setTimeout(r, 300));
     await page.run(`location.reload(); true`);
-    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Individuals"] tbody tr')`), 'the same table again');
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="tables:Individuals"] tbody tr')`), 'the same table again');
     await page.until(left(`d.querySelector('.gridwrap').scrollLeft > 500`), 'the scroll put back');
     assert.deepEqual(await page.run(left(`[Math.round(d.querySelector('.gridwrap').scrollLeft), Math.round(d.querySelector('.gridwrap').scrollTop)]`)), where);
     // Another table has a place of its own.
-    await page.run(left(`d.querySelector('#model-index [data-show-table="Parenthoods"]').click()`));
-    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Parenthoods"]')`), 'another table');
+    const other = (await app.api('GET', '/api/tables/view')).tables.find((t) => t.name === 'ERBFactSources').rows.find((r) => r.Term === 'isParentOf').TableName;   // (the table the parent links are in: the tables' own contract says which)
+    await page.run(left(`d.querySelector('#model-index [data-show-table="${other}"]').click()`));
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="tables:${other}"]')`), 'another table');
     assert.equal(await page.run(left(`Math.round(d.querySelector('.gridwrap').scrollLeft)`)), 0, 'which was not scrolled');
     // The ontology form's grid (its key column is hidden inside a stop: the next one is pinned) and the concept form's.
     await page.run(`location.href = '/v2/?stop=ontology'`);
-    await page.until(left(`d.querySelector('#grid tbody tr td')`), 'the ontology form\'s grid');
+    await page.until(left(`d.querySelector('#grid tbody td.pin') && d.querySelector('#grid tbody td.pin-next')`), 'the ontology form\'s grid, drawn with its pinned columns');
     await page.run(left(`(d.documentElement.classList.add('show-id'), true)`));
     assert.equal(await page.run(left(`getComputedStyle(d.querySelector('#grid tbody td.pin')).position`)), 'sticky', 'with its key column shown, the key is pinned');
     await page.run(left(`(d.documentElement.classList.remove('show-id'), true)`));
@@ -673,36 +681,53 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
   } finally { await page.close(); app.stop(); }
 });
 
-test('the Postgres stop: the whole model as a database tool shows it, one table at a time, without the candidate rows nothing uses', async () => {
+test('the Postgres stop: the town\'s tables as a database tool shows them, one table at a time, without the candidate rows nothing uses; a fact is a box of its row', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   await app.api('POST', '/api/rules/chain/switch', { on: false });      // (every rule is on in version 1)
   const page = await openPage(`${BASE}/v2/?stop=postgres`);
   const left = (expression) => inFrame('stop-editor', expression);
   const show = (name) => page.run(left(`d.querySelector('#model-index [data-show-table="${name}"]').click() || true`));
+  const listed = (name, count) => left(`d.querySelector('#model table.rows').dataset.table === '${name}' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length === ${count}`);
+  // The tables are the platform's, written from the stored rulebook: which table holds which kind of fact is their own contract's to say.
+  const view = () => app.api('GET', '/api/tables/view');
+  const source = async (term) => (await view()).tables.find((t) => t.name === 'ERBFactSources').rows.find((r) => r.Term === term && r.StatedField === 'IsStated');
+  const rowsOf = async (name) => (await view()).tables.find((t) => t.name === name).rows;
   try {
     await page.until(left(`d.querySelectorAll('#model-index [data-show-table]').length > 5 && !!d.querySelector('#model table.rows')`), 'the list of tables, and one table in view');
-    assert.equal(await page.run(left(`getComputedStyle(d.getElementById('tabs')).display`)), 'none', 'the whole model is the content: no tabs');
     assert.equal(await page.run(left(`d.querySelectorAll('#model table.rows').length`)), 1, 'one table at a time');
     assert.ok(await page.run(left(`d.querySelector('[data-only-used]').checked`)), 'only the rows in use, to begin with');
+    assert.match(await page.run(left(`d.querySelector('#model .table-count').textContent`)), /computed by TypeScript/, 'and the page says which engine computed what it lists');
+    assert.ok(await page.run(left(`d.querySelectorAll('#model th.computed').length > 0 && d.querySelectorAll('#model td.computed [data-er-dag]').length > 0`)), 'a rule is a column: computed, and marked as the field it is');
     // A table of candidate rows: only the ones a fact uses are listed, and the page says how many are left out.
-    await show('Grandparenthoods');
-    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Grandparenthoods'`), 'the grandparenthoods');
-    const all = (await app.api('GET', '/api/sdlaf')).tables.Grandparenthoods.rows.length;
-    assert.ok(all > 0);
-    assert.equal(await page.run(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length`)), 0, 'no rule is on, so no candidate grandparenthood is in use');
+    const grand = await source('isGrandparentOf');
+    await show(grand.TableName);
+    const all = (await rowsOf(grand.TableName)).length;
+    assert.ok(all > 0, 'the town has pairs a chain could make grandparent and grandchild');
+    await page.until(listed(grand.TableName, 0), 'the Property chain rule is off, so no candidate grandparent link is in use');
     assert.match(await page.run(left(`d.querySelector('#model .table-count').textContent`)), new RegExp(`${all} candidate rows`));
     await page.run(left(`d.querySelector('[data-only-used]').click() || true`));
-    await page.until(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length === ${all}`), 'with the filter off, every candidate row');
+    await page.until(listed(grand.TableName, all), 'with the filter off, every candidate row');
     await page.run(left(`d.querySelector('[data-only-used]').click() || true`));
-    // A row edited on the left is on the graph at once: the chain rule, switched on in the Reasoning table.
-    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="ChainIsOn"]').click() || true`));
-    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Grandparenthoods' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length === 2`), 'the two grandparenthoods the chain rule concludes are now in use, and listed');
-    // A stored table: a row typed in on the left is a link on the graph.
-    await show('Friendships');
-    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Friendships' && !!d.querySelector('#model tr.new [data-new-cell="FriendA"]')`), 'the friendships, with a row to fill in');
-    await page.run(left(`(() => { const tr = d.querySelector('#model tr.new'); tr.querySelector('[data-new-cell="FriendshipId"]').value = 'Kyle|isFriendOf|Shelly'; tr.querySelector('[data-new-cell="FriendA"]').value = 'Kyle'; tr.querySelector('[data-new-cell="FriendB"]').value = 'Shelly'; tr.querySelector('[data-insert]').click(); return true; })()`));
-    await page.until(inFrame('stop-town', `!!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]')`), 'the graph beside it draws the new friendship');
+    // A rule switched on the graph beside it is the tables' at once: the chain rule concludes the grandparent links.
+    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="chain"]').click() || true`));
+    const held = async () => (await rowsOf(grand.TableName)).filter((r) => r[grand.HoldsField] === true).length;
+    await page.until(left(`d.querySelector('#model table.rows').dataset.table === '${grand.TableName}' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length > 0`), 'the grandparent links the chain rule concludes are now in use, and listed');
+    assert.equal(await page.run(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length`)), await held());
+    // A fact is a row: two of the town's people picked in the friend table's new row are friends on the graph.
+    const friend = await source('isFriendOf'), town = await app.api('GET', '/api/town');
+    const people = town.individuals.filter((i) => town.isA.some((m) => m.individual === i.id && m.class === 'Person')).map((i) => i.id);
+    const [a, b] = people.flatMap((x) => people.map((y) => [x, y])).find(([x, y]) => x !== y && !town.links.some((l) => l.property === 'isFriendOf' && ((l.subject === x && l.object === y) || (l.subject === y && l.object === x))));
+    await show(friend.TableName);
+    const before = (await rowsOf(friend.TableName)).filter((r) => r[friend.HoldsField] === true).length;
+    await page.until(left(`d.querySelector('#model table.rows').dataset.table === '${friend.TableName}' && !!d.querySelector('#model tr.new [data-new="subject"]')`), 'the friend links, with a row to fill in');
+    await page.run(left(`(() => { const tr = d.querySelector('#model tr.new'); tr.querySelector('[data-new="subject"]').value = '${a}'; tr.querySelector('[data-new="object"]').value = '${b}'; tr.querySelector('[data-add-row]').click(); return true; })()`));
+    await page.until(inFrame('stop-town', `!!d.querySelector('#graph .edge[data-edge="${a}|isFriendOf|${b}"]')`), 'the graph beside it draws the new friendship');
     assert.equal(await page.run(left(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown');
-    await page.until(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length === 2`), 'and the table lists it');
+    await page.until(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length > ${before}`), 'and the table lists it, with what the Symmetric rule concludes from it');
+    // ... and its box, unticked, takes the fact back.
+    const friends = (await view()).tables.find((t) => t.name === friend.TableName);
+    const key = friends.rows.find((r) => r[friend.SubjectField] === a && r[friend.ObjectField] === b)[friends.key];
+    await page.run(left(`d.querySelector('#model table.rows tbody tr[data-key="${key}"] [data-says="${friend.StatedField}"]').click() || true`));
+    await page.until(inFrame('stop-town', `!d.querySelector('#graph .edge[data-edge="${a}|isFriendOf|${b}"]')`), 'unticked, the friendship is gone from the graph');
   } finally { await page.close(); app.stop(); }
 });

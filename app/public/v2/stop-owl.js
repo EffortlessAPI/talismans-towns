@@ -1,7 +1,7 @@
 // The left side of the stop OWL and SHACL (stop-owl.html). The Turtle is the server's (GET /api/owl/ontology.ttl:
 // the live rows through the platform's one writer); Apply the text hands it back the way an uploaded file is
 // handed back (POST /api/owl/import: the platform's one reader), so nothing about OWL is decided here. The SHACL
-// is what the build writes from the town's model (GET /api/sdlaf/shapes.ttl) and is only read.
+// is what the platform writes from the town's tables as they are now (GET /api/tables/shapes.ttl) and is only read.
 (function () {
   const $ = (id) => document.getElementById(id);
   let fromServer = '';                 // the Turtle as last read
@@ -32,7 +32,7 @@
   }
   async function load() {
     if (!edited()) { fromServer = await read('/api/owl/ontology.ttl?view=1'); owl.set(fromServer); }
-    if (tab === 'shacl') shacl.set(await read('/api/sdlaf/shapes.ttl'));
+    if (tab === 'shacl') shacl.set(await read('/api/tables/shapes.ttl'));
     mark();
   }
   const act = async (fn) => { try { await fn(); } catch (e) { console.error(e); H.say(e.message, true); } };

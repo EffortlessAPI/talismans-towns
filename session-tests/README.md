@@ -1,7 +1,6 @@
 # Session tests: the first session's claims, rebuilt so they can be run
 
-The chat session this project started from ([`../conversation.txt`](../conversation.txt),
-digest in [`../FINDINGS.md`](../FINDINGS.md)) reported that a rulebook answers the questions
+The chat session this project started from (digest in [`../FINDINGS.md`](../FINDINGS.md)) reported that a rulebook answers the questions
 an OWL reasoner answers: open-world answers over incomplete data, schema-level reasoning with
 no data, and the Pizza tutorial ontology. Its scripts were never added to the repo. These are
 new tests of the same claims, written on 2026-12-01 from the transcript's description.

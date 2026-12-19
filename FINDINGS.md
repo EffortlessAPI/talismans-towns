@@ -1,11 +1,11 @@
 # Findings from the session this project started from
 
-[`conversation.txt`](conversation.txt) is the transcript of the chat session that led to this
-project. It is a raw record: positions are stated, challenged and reversed in order, so a
-passage read alone can say the opposite of where the session ended. This file is the digest.
-Read it first, and go to the transcript for the detail.
+This is the digest of the chat session that led to this project. The transcript itself was a raw
+record: positions are stated, challenged and reversed in order, so a passage read alone can say
+the opposite of where the session ended. It was taken out of the repository on 2026-12-17, with
+the post that pointed at the article; this file is what is kept.
 
-- Line numbers refer to `conversation.txt`, which is unchanged.
+- Line numbers refer to that transcript.
 - The transcript starts partway through the session. The earliest tests (the approvals test,
   the "unknown agent" test, the list of eight gaps) are referred to but not shown.
 - The session's own scripts were never added to the repo, so its results are as the session
@@ -48,7 +48,7 @@ project later settled.
 | Schema-level questions (can this class have a member, does A imply B) are "not a tool fix"; a rulebook gets them by emitting OWL and running a reasoner. | 26, 38, 147 | Tested and matched. Class axioms held as rows, no instance data, compiled rulebook: same answers as HermiT on 194 of 194 questions. Matched again in the rerun. | 164–172 |
 | An axiom that implies an endless chain of unnamed individuals needs more than a finite set of rows. | 147 | It was not a problem in the test ("every Manager reports to some Manager"). | 167, 171 |
 | The two communities "solved different halves": rulebooks the computational half, ontologies open-world meaning. | 225 | No boundary found. For finite, design-time questions the rulebook reproduced everything asked of the ontology stack. | 225–233 |
-| The Excel round trip does not complete: `xlsx-to-rulebook` never returned for the South Park workbook. | 472–478 | Fixed after the session, on 2026-11-26 (root finding `cr-29-01`). See "How the Excel import came to work" in the README. | README |
+| The Excel round trip does not complete: `xlsx-to-rulebook` never returned for the town workbook. | 472–478 | Fixed after the session, on 2026-11-26 (root finding `cr-29-01`). See "How the Excel import came to work" in the README. | README |
 | The docs do not show witnesses. | 500 | The project's explainer now shows each computed value's rule and its witness, down to the stated facts. | README |
 | "Eight new facts" was never checked against her page, and only 8 of the 32 rule combinations were run. | 445–447 | The project's tests compare with her live page: 224 of 224 states, in every combination of the five rule switches. | README |
 | HermiT ran only on OWL that a script built from the rows, not on the toolchain's output. | 391, 446 | The conformance harness now asks HermiT whether the generated ontology is consistent. The five rules' conclusions on the OWL engine still come from the generated rules, run by a SPARQL engine. | README |
@@ -62,7 +62,7 @@ project later settled.
 | Schema-level reasoning, full connectives | Disjunction, negation, "some" and "only" restrictions, against HermiT | 25 of 25. Same unsatisfiable class (Rogue). | 168–169 |
 | Case reasoning with no data | "Every Agent is always Audited", with no agent in the data | True, because Human and AI are each Audited. | 170 |
 | A published ontology classifies the same | The Manchester Pizza ontology (v1.5) as a rulebook, against HermiT on the published file, in the compiled rulebook and in Excel | 253 of 253 pizza classifications, 188 of 188 topping classifications, the same two unsatisfiable classes. UnclosedPizza comes out unknown on both sides. | 288–307 |
-| The South Park model agrees across engines | A first rulebook read off a screenshot: compile-rulebook, TypeScript, Excel, the generated OWL rules and HermiT, in eight scenarios | All agree. With all five rules on: 8 conclusions. TypeScript and the OWL rules: 11,798 of 11,798 derived cells each. | 368–380 |
+| The town model agrees across engines | A first rulebook read off a screenshot: compile-rulebook, TypeScript, Excel, the generated OWL rules and HermiT, in eight scenarios | All agree. With all five rules on: 8 conclusions. TypeScript and the OWL rules: 11,798 of 11,798 derived cells each. | 368–380 |
 | An edit carries downstream | One fact stated and one formula's wording changed, applied to the rulebook directly | 11 stated facts, 9 conclusions; OWL rules agree on 11,798 of 11,798 cells; new wording in 16 of 16 language files. | 480–492 |
 
 The session's closing position (255): after six attempts, no finite, design-time question was
@@ -127,7 +127,7 @@ eight conclusions matches hers instead of asserting it, and credit her material.
 
 | Result | In this repo? |
 |---|---|
-| The South Park model, its engines and its agreement with her page | Yes. The tests are listed under "Does it behave like her page?" in the README. The session's own first rulebook is in [`bootstrap/`](bootstrap/). |
+| The town model, its engines and its agreement with her page | Yes. The tests are listed in [docs/checks.md](docs/checks.md). The session's own first rulebook is no longer in the repository. |
 | The schema-level tests against HermiT (194 questions) | The session's four scripts (200–211) are not in the repo. New tests of the same claims are: [`session-tests/schema-el/`](session-tests/schema-el/) and [`session-tests/schema-alc/`](session-tests/schema-alc/). |
 | The Pizza comparison | The session's rulebook, workbook and scripts (319–335) are not in the repo. A new model of the same published file is: [`session-tests/pizza/`](session-tests/pizza/). |
 | The open-world tests before the transcript starts | The session's are not recorded. A new test of the same claims is: [`session-tests/open-world/`](session-tests/open-world/). |

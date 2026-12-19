@@ -191,9 +191,6 @@
     "transitive": true,
     "subclass": true
   },
-  "uses": {
-    "hasAge": false
-  },
   "settings": {
     "BigSchoolMinSize": 3
   }

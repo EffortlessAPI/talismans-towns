@@ -23,7 +23,7 @@ import path from 'node:path';
 import { startApp, committed, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const SLUG = 'talismans-towns', MODEL = 'talismans-southpark-sdlaf';
+const SLUG = 'talismans-towns';
 function copyOfHub(name) {
   const file = path.join(tempDir(name), 'effortless-rulebook.json');
   fs.copyFileSync(townHub(), file);
@@ -57,12 +57,12 @@ const bytes = (text) => new TextEncoder().encode(text).buffer;
 
 test('the ontology form as LinkML: its tables are classes, its formulas are carried, and one value changed in the data is that one change', async () => {
   const port = 43274, base = `http://127.0.0.1:${port}`;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('southpark-linkml-') } });
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-') } });
   try {
     assert.equal((await fetch(`${base}/api/town-admin/jobs/linkml-export/download?file=schema`)).status, 400, 'nothing to download before an export');
     const { schema, data } = await exported(base, 'linkml-export', SLUG);
     // The schema: the ontology's own IRI, a class per table, a link as a range, a formula as it is written.
-    assert.match(schema, /^id: https:\/\/effortlessapi\.github\.io\/effortless-rulebooks\/ns\/southpark$/m);
+    assert.match(schema, /^id: https:\/\/effortlessapi\.github\.io\/effortless-rulebooks\/ns\/towns$/m);
     assert.match(schema, /^  Statements:$/m);
     assert.match(schema, /^  Things:$/m);
     assert.match(schema, /^        range: Things$/m, 'a link is a range: the other table\'s class');
@@ -73,7 +73,7 @@ test('the ontology form as LinkML: its tables are classes, its formulas are carr
     // The data: one list per table, the rows as they are stored.
     const rows = JSON.parse(data);
     assert.deepEqual(Object.keys(rows).slice(0, 5), Object.keys(rulebook).filter((k) => rulebook[k]?.schema).slice(0, 5));
-    assert.equal(rows.Things.find((t) => t.ThingId === 'Stan').Label, 'Stan');
+    assert.equal(rows.Things.find((t) => t.ThingId === 'Donny').Label, 'Donny');
 
     // Read back as it was written, it changes nothing.
     const same = await job(base, 'linkml-import?name=town.data.json', bytes(data));
@@ -82,10 +82,10 @@ test('the ontology form as LinkML: its tables are classes, its formulas are carr
     assert.deepEqual(same.result.schemaDiffers, []);
 
     // One value changed in the data is that one change, unsaved.
-    rows.Things.find((t) => t.ThingId === 'Stan').Label = 'Stanley';
+    rows.Things.find((t) => t.ThingId === 'Donny').Label = 'Stanley';
     const imported = await job(base, 'linkml-import?name=town.data.json', bytes(JSON.stringify(rows)));
     assert.equal(imported.ok, true, imported.error);
-    assert.deepEqual(imported.result.changes.tables, { Things: { added: [], removed: [], changed: [{ key: 'Stan', fields: { Label: ['Stan', 'Stanley'] } }] } });
+    assert.deepEqual(imported.result.changes.tables, { Things: { added: [], removed: [], changed: [{ key: 'Donny', fields: { Label: ['Donny', 'Stanley'] } }] } });
     assert.equal(imported.result.message, 'Imported 1 changed rows from the LinkML data. Review them, then save.');
     assert.equal((await app.api('GET', '/api/town-admin/changes')).changes.total, 1, 'it waits to be saved or discarded');
 
@@ -108,20 +108,20 @@ test('the ontology form as LinkML: its tables are classes, its formulas are carr
 
 test('the concept form as LinkML: a class per class of the ontology, and a role changed in the data is the matching change of the ontology', async () => {
   const port = 43275, base = `http://127.0.0.1:${port}`;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('southpark-linkml-concepts-') } });
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-concepts-') } });
   try {
     const { schema, data } = await exported(base, 'concept-linkml-export', `${SLUG}-concepts`);
     for (const table of ['Things', 'Person', 'Student', 'isParentOf', 'ERBTables', 'ERBFields']) assert.match(schema, new RegExp(`^  ${table}:$`, 'm'), `the schema has a ${table} class`);
     assert.doesNotMatch(schema, /^  Statements:$/m, 'and none of the ontology form\'s');
     const rows = JSON.parse(data);
-    const stan = rows.Student.find((r) => Object.values(r)[0] === 'Stan');
-    assert.equal(stan.hasRole, 'Student');
-    stan.hasRole = 'Fourth grader';
+    const donny = rows.Student.find((r) => Object.values(r)[0] === 'Donny');
+    assert.equal(donny.hasRole, 'Student');
+    donny.hasRole = 'Fourth grader';
     const imported = await job(base, 'concept-linkml-import?name=concepts.data.json', bytes(JSON.stringify(rows)));
     assert.equal(imported.ok, true, imported.error);
     const changed = imported.result.changes.tables;
-    assert.deepEqual(changed.Statements.added, ['Stan|hasRole|Fourth grader']);
-    assert.deepEqual(changed.Statements.changed, [{ key: 'Stan|hasRole|Student', fields: { IsStated: [true, false] } }]);
+    assert.deepEqual(changed.Statements.added, ['Donny|hasRole|Fourth grader']);
+    assert.deepEqual(changed.Statements.changed, [{ key: 'Donny|hasRole|Student', fields: { IsStated: [true, false] } }]);
     assert.deepEqual(Object.keys(changed).sort(), ['Firings', 'Statements'], 'nothing else of the ontology changed');
     // The data as it was written changes nothing.
     await app.api('POST', '/api/town-admin/discard');
@@ -133,48 +133,9 @@ test('the concept form as LinkML: a class per class of the ontology, and a role 
   }
 });
 
-test('the town\'s model as LinkML: its lookups and aggregations are carried, and a role changed in the data is a fact changed on her page', async () => {
-  const port = 43276, base = `http://127.0.0.1:${port}`;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('southpark-linkml-model-'), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
-  try {
-    // A fact whose words are nowhere else in the data, so that changing it is one value.
-    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'hasRole', object: 'Goalkeeper' });
-    const { schema, data } = await exported(base, 'model-linkml-export', MODEL);
-    const model = JSON.parse(fs.readFileSync(committed(`${MODEL}/effortless-rulebook/${MODEL}-rulebook.json`), 'utf8'));
-    for (const kind of ['lookup', 'aggregation', 'calculated']) {
-      const field = Object.values(model).flatMap((t) => t?.schema || []).find((f) => f.type === kind && f.formula);
-      assert.match(schema, new RegExp(`erb:fieldType: ${kind}$`, 'm'), `a ${kind} field says what it is`);
-      assert.ok(schema.includes(field.formula.replaceAll("'", "''")), `and ${field.name} carries its formula as the model writes it`);
-    }
-    assert.match(schema, /^  Parenthoods:$/m);
-    assert.equal(data.split('Goalkeeper').length - 1, 1, 'the role is stated once in the data');
-    const rolesOnHerPage = async () => (await app.api('GET', '/api/page')).facts.filter((f) => f.property === 'hasRole' && f.is_in_effect).map((f) => f.statement_id).sort();
-
-    const imported = await job(base, 'model-linkml-import?name=model.data.json', bytes(data.replace('Goalkeeper', 'Striker')));
-    assert.equal(imported.ok, true, imported.error);
-    assert.deepEqual(imported.result.schemaDiffers, []);
-    assert.ok(imported.result.wrote > 0);
-    assert.match(imported.result.message, /^The LinkML data was read\. Rows of Talisman's ontology changed to match it: \d+\.$/);
-    const town = await app.api('GET', '/api/sdlaf');
-    assert.equal(town.tables.Individuals.rows.find((r) => r.IndividualId === 'Kyle').Role, 'Striker');
-    assert.deepEqual(await rolesOnHerPage(), ['Kyle|hasRole|Striker', 'Stan|hasRole|Student'], 'her page states the role the data gave');
-
-    // The data as it was exported puts the first role back; read a second time it changes nothing.
-    const back = await job(base, 'model-linkml-import?name=model.data.json', bytes(data));
-    assert.equal(back.ok, true, back.error);
-    assert.deepEqual(await rolesOnHerPage(), ['Kyle|hasRole|Goalkeeper', 'Stan|hasRole|Student']);
-    const same = await job(base, 'model-linkml-import?name=model.data.json', bytes(data));
-    assert.equal(same.ok, true, same.error);
-    assert.equal(same.result.wrote, 0);
-  } finally {
-    app.stop();
-  }
-});
-
-// The header every page wears (admin-shared.js): More has LinkML beside Excel and OWL, on every form.
 test('the header\'s More menu: LinkML schema and data to download, LinkML data to read back, each control saying what kind it is', async () => {
   const port = 43277;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('southpark-linkml-page-') } });
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-page-') } });
   const controls = `(() => ({
     title: document.getElementById('linkml-menu').title,
     schema: [document.getElementById('linkml-schema').textContent, document.getElementById('linkml-schema').dataset.kind, document.getElementById('linkml-schema').disabled],
@@ -191,13 +152,6 @@ test('the header\'s More menu: LinkML schema and data to download, LinkML data t
     await page.run(`document.getElementById('more-menu').open = true; document.getElementById('linkml-data').click()`);
     await page.until(`document.getElementById('message').textContent.startsWith('The LinkML is ready: downloading ${SLUG}.data.json.')`, 'the data was written');
     assert.equal((await page.run(controls)).data[2], false, 'and the button is free again');
-    // The model's page has the same three, acting on the model.
-    await page.close();
-    page = await openPage(`http://127.0.0.1:${port}/sdlaf.html`);
-    await page.until(`document.getElementById('linkml-schema').textContent`, 'the model\'s page, loaded');
-    assert.equal((await page.run(controls)).title, 'The town as a model: its schema and its rows as LinkML, and LinkML data read back');
-    await page.run(`document.getElementById('more-menu').open = true; document.getElementById('linkml-schema').click()`);
-    await page.until(`document.getElementById('message').textContent.startsWith('The LinkML is ready: downloading ${MODEL}.linkml.yaml.')`, 'the model\'s schema was written');
   } finally {
     app.stop();
     await page.close();
@@ -210,7 +164,7 @@ test('the header\'s More menu: LinkML schema and data to download, LinkML data t
 // job and never loaded what it took in. Found by the LinkML stop of the line, which starts the same job.
 test('the header\'s Import LinkML data: a data file picked there is taken, and the page says what the tool answered', async () => {
   const port = 43278, base = `http://127.0.0.1:${port}`;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('southpark-linkml-upload-') } });
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-upload-') } });
   const page = await openPage(`${base}/admin.html`, { timeoutMs: 60000 });
   try {
     await page.until(`document.getElementById('linkml-import-text').textContent && !document.body.classList.contains('busy')`, 'the ontology form, loaded');
@@ -218,7 +172,7 @@ test('the header\'s Import LinkML data: a data file picked there is taken, and t
     const out = await job(base, 'linkml-export');
     assert.ok(out.ok, out.error);
     const data = JSON.parse(await (await fetch(`${base}/api/town-admin/jobs/linkml-export/download?file=data`)).text());
-    const fact = data.Statements.find((s) => s.StatementId === 'Kyle|isFriendOf|Shelly');
+    const fact = data.Statements.find((s) => s.StatementId === 'Dax|isFriendOf|Tessa');
     assert.ok(fact && !fact.IsStated, 'the candidate fact is there, not stated');
     fact.IsStated = true;
     await page.run(`(() => {

@@ -1,0 +1,14 @@
+[
+  {
+    "app_role_id": "admin",
+    "title": "Admin",
+    "description": "Sees and changes everything, manages who may sign in.",
+    "name": "Admin"
+  },
+  {
+    "app_role_id": "member",
+    "title": "Member",
+    "description": "Uses the app.",
+    "name": "Member"
+  }
+]

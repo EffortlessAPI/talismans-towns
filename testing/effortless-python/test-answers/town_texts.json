@@ -1,0 +1,1827 @@
+[
+  {
+    "town_text_id": "add-fact-button",
+    "text": "State it",
+    "name": "add-fact-button"
+  },
+  {
+    "town_text_id": "add-fact-placeholder",
+    "text": "who, or what value",
+    "name": "add-fact-placeholder"
+  },
+  {
+    "town_text_id": "add-fact-title",
+    "text": "State a fact",
+    "name": "add-fact-title"
+  },
+  {
+    "town_text_id": "add-fact-value",
+    "text": "What value",
+    "name": "add-fact-value"
+  },
+  {
+    "town_text_id": "add-fact-what",
+    "text": "What to state",
+    "name": "add-fact-what"
+  },
+  {
+    "town_text_id": "add-fact-who",
+    "text": "Who",
+    "name": "add-fact-who"
+  },
+  {
+    "town_text_id": "add-fact-whom",
+    "text": "Whom",
+    "name": "add-fact-whom"
+  },
+  {
+    "town_text_id": "add-property-button",
+    "text": "Add property",
+    "name": "add-property-button"
+  },
+  {
+    "town_text_id": "add-property-done",
+    "text": "{name} is a property of the town now: every card can state it",
+    "name": "add-property-done"
+  },
+  {
+    "town_text_id": "add-property-name",
+    "text": "name it, like favorite color",
+    "name": "add-property-name"
+  },
+  {
+    "town_text_id": "add-property-number",
+    "text": "number",
+    "name": "add-property-number"
+  },
+  {
+    "town_text_id": "add-property-person",
+    "text": "another person or place",
+    "name": "add-property-person"
+  },
+  {
+    "town_text_id": "add-property-text",
+    "text": "text",
+    "name": "add-property-text"
+  },
+  {
+    "town_text_id": "add-property-title",
+    "text": "Add a property",
+    "name": "add-property-title"
+  },
+  {
+    "town_text_id": "add-row",
+    "text": "Add",
+    "name": "add-row"
+  },
+  {
+    "town_text_id": "already-here",
+    "text": "{name} is already in town.",
+    "name": "already-here"
+  },
+  {
+    "town_text_id": "aria-graph",
+    "text": "The town as a graph. {summary}.",
+    "name": "aria-graph"
+  },
+  {
+    "town_text_id": "aria-tabs",
+    "text": "What to show",
+    "name": "aria-tabs"
+  },
+  {
+    "town_text_id": "aria-town",
+    "text": "The town, its graph and its rules",
+    "name": "aria-town"
+  },
+  {
+    "town_text_id": "aria-views",
+    "text": "Views of the town",
+    "name": "aria-views"
+  },
+  {
+    "town_text_id": "axiom-ChainOf",
+    "text": "the chain {value}",
+    "name": "axiom-ChainOf"
+  },
+  {
+    "town_text_id": "axiom-DisjointWith",
+    "text": "disjoint with {value}",
+    "name": "axiom-DisjointWith"
+  },
+  {
+    "town_text_id": "axiom-DomainClass",
+    "text": "domain {value}",
+    "name": "axiom-DomainClass"
+  },
+  {
+    "town_text_id": "axiom-InverseLabel",
+    "text": "inverse: {value}",
+    "name": "axiom-InverseLabel"
+  },
+  {
+    "town_text_id": "axiom-IsAsymmetric",
+    "text": "asymmetric: never both ways",
+    "name": "axiom-IsAsymmetric"
+  },
+  {
+    "town_text_id": "axiom-IsIrreflexive",
+    "text": "irreflexive: never to oneself",
+    "name": "axiom-IsIrreflexive"
+  },
+  {
+    "town_text_id": "axiom-IsSymmetric",
+    "text": "symmetric: true for both",
+    "name": "axiom-IsSymmetric"
+  },
+  {
+    "town_text_id": "axiom-IsTransitive",
+    "text": "transitive: carries along itself",
+    "name": "axiom-IsTransitive"
+  },
+  {
+    "town_text_id": "axiom-RangeClass",
+    "text": "range {value}",
+    "name": "axiom-RangeClass"
+  },
+  {
+    "town_text_id": "axiom-SubPropertyOf",
+    "text": "a subproperty of {value}",
+    "name": "axiom-SubPropertyOf"
+  },
+  {
+    "town_text_id": "bench-title",
+    "text": "Not linked to anyone yet: drag from the ring around one of them to somebody",
+    "name": "bench-title"
+  },
+  {
+    "town_text_id": "case-added",
+    "text": "Concluded now that was not before",
+    "name": "case-added"
+  },
+  {
+    "town_text_id": "case-as-is",
+    "text": "The town as it is.",
+    "name": "case-as-is"
+  },
+  {
+    "town_text_id": "case-ask",
+    "text": "Ask both worlds",
+    "name": "case-ask"
+  },
+  {
+    "town_text_id": "case-asking",
+    "text": "Asking both worlds...",
+    "name": "case-asking"
+  },
+  {
+    "town_text_id": "case-edits",
+    "text": "On a copy of the town, with {count} change(s):",
+    "name": "case-edits"
+  },
+  {
+    "town_text_id": "case-gone",
+    "text": "No longer concluded",
+    "name": "case-gone"
+  },
+  {
+    "town_text_id": "case-nothing",
+    "text": "Nothing.",
+    "name": "case-nothing"
+  },
+  {
+    "town_text_id": "case-violations-now",
+    "text": "Violations",
+    "name": "case-violations-now"
+  },
+  {
+    "town_text_id": "cases-hint",
+    "text": "Each case makes its change on a copy of the town (the town itself is not changed) and asks both readings.",
+    "name": "cases-hint"
+  },
+  {
+    "town_text_id": "cases-title",
+    "text": "Open world and closed world, case by case",
+    "name": "cases-title"
+  },
+  {
+    "town_text_id": "class-concluded",
+    "text": "Concluded by the Domain and range rule, not stated. Click to state it.",
+    "name": "class-concluded"
+  },
+  {
+    "town_text_id": "class-defined",
+    "text": "Defined by the town: concluded from what it is, never stated. Talisman's explainer has no word for it.",
+    "name": "class-defined"
+  },
+  {
+    "town_text_id": "class-name-BigSchool",
+    "text": "Big school",
+    "name": "class-name-BigSchool"
+  },
+  {
+    "town_text_id": "class-name-BigSchoolStudent",
+    "text": "At a big school",
+    "name": "class-name-BigSchoolStudent"
+  },
+  {
+    "town_text_id": "class-name-EmptyBuilding",
+    "text": "Empty building",
+    "name": "class-name-EmptyBuilding"
+  },
+  {
+    "town_text_id": "class-off",
+    "text": "Not known. Click to state it.",
+    "name": "class-off"
+  },
+  {
+    "town_text_id": "class-stated",
+    "text": "Stated. Click to take the statement back.",
+    "name": "class-stated"
+  },
+  {
+    "town_text_id": "close",
+    "text": "Close",
+    "name": "close"
+  },
+  {
+    "town_text_id": "compare",
+    "text": "Compare the engines",
+    "name": "compare"
+  },
+  {
+    "town_text_id": "compare-agree",
+    "text": "{engines} engines agree on all {cells} computed values.",
+    "name": "compare-agree"
+  },
+  {
+    "town_text_id": "compare-differ",
+    "text": "{count} of {cells} computed values differ between the engines.",
+    "name": "compare-differ"
+  },
+  {
+    "town_text_id": "compare-running",
+    "text": "Comparing every engine's answers on these rows\u2026",
+    "name": "compare-running"
+  },
+  {
+    "town_text_id": "concluded-by",
+    "text": "Concluded by the {rule} rule.",
+    "name": "concluded-by"
+  },
+  {
+    "town_text_id": "concluded-tag",
+    "text": "concluded",
+    "name": "concluded-tag"
+  },
+  {
+    "town_text_id": "contradiction",
+    "text": "Contradiction: {sentence}.",
+    "name": "contradiction"
+  },
+  {
+    "town_text_id": "count-CountOfPeople",
+    "text": "in the class Person",
+    "name": "count-CountOfPeople"
+  },
+  {
+    "town_text_id": "count-CountOfSchools",
+    "text": "in the class School",
+    "name": "count-CountOfSchools"
+  },
+  {
+    "town_text_id": "credits-note",
+    "text": "The portraits are drawn by the app from the town's own description of each face and place.",
+    "name": "credits-note"
+  },
+  {
+    "town_text_id": "credits-summary",
+    "text": "Picture credits",
+    "name": "credits-summary"
+  },
+  {
+    "town_text_id": "defined-tag",
+    "text": "defined",
+    "name": "defined-tag"
+  },
+  {
+    "town_text_id": "defined-title",
+    "text": "What is defined",
+    "name": "defined-title"
+  },
+  {
+    "town_text_id": "detail-aggregation",
+    "text": "Rolled up",
+    "name": "detail-aggregation"
+  },
+  {
+    "town_text_id": "detail-calculated",
+    "text": "Worked out",
+    "name": "detail-calculated"
+  },
+  {
+    "town_text_id": "detail-lookup",
+    "text": "Looked up",
+    "name": "detail-lookup"
+  },
+  {
+    "town_text_id": "detail-other",
+    "text": "Stated, with no column of its own",
+    "name": "detail-other"
+  },
+  {
+    "town_text_id": "detail-other-rule",
+    "text": "Her property {property}: an other fact here until it gets a column or a table of its own.",
+    "name": "detail-other-rule"
+  },
+  {
+    "town_text_id": "detail-raw",
+    "text": "Stated",
+    "name": "detail-raw"
+  },
+  {
+    "town_text_id": "detail-relationship",
+    "text": "Linked",
+    "name": "detail-relationship"
+  },
+  {
+    "town_text_id": "details-button",
+    "text": "Everything known",
+    "name": "details-button"
+  },
+  {
+    "town_text_id": "details-hint",
+    "text": "Grouped by how it is known. Only what has a value is listed.",
+    "name": "details-hint"
+  },
+  {
+    "town_text_id": "details-title",
+    "text": "Everything the model knows about {name}",
+    "name": "details-title"
+  },
+  {
+    "town_text_id": "engine-label",
+    "text": "Computed by",
+    "name": "engine-label"
+  },
+  {
+    "town_text_id": "engine-ms",
+    "text": "{ms} ms",
+    "name": "engine-ms"
+  },
+  {
+    "town_text_id": "explain-icon",
+    "text": "Why this holds",
+    "name": "explain-icon"
+  },
+  {
+    "town_text_id": "export-button",
+    "text": "Export to Excel",
+    "name": "export-button"
+  },
+  {
+    "town_text_id": "export-done",
+    "text": "The workbook is in your downloads: every table of the model, formulas included.",
+    "name": "export-done"
+  },
+  {
+    "town_text_id": "export-running",
+    "text": "Exporting ({seconds} s)\u2026",
+    "name": "export-running"
+  },
+  {
+    "town_text_id": "follows-resize",
+    "text": "Drag to give What follows more or less room; double-click to put it back",
+    "name": "follows-resize"
+  },
+  {
+    "town_text_id": "graph-clear",
+    "text": "Clear graph",
+    "name": "graph-clear"
+  },
+  {
+    "town_text_id": "graph-clear-title",
+    "text": "Switch every stated fact off. Everybody stays in town.",
+    "name": "graph-clear-title"
+  },
+  {
+    "town_text_id": "graph-cleared",
+    "text": "Every fact is off",
+    "name": "graph-cleared"
+  },
+  {
+    "town_text_id": "grid-candidates",
+    "text": "{count} candidate rows",
+    "name": "grid-candidates"
+  },
+  {
+    "town_text_id": "group-Ancestries",
+    "text": "Family",
+    "name": "group-Ancestries"
+  },
+  {
+    "town_text_id": "group-Enrollments",
+    "text": "School",
+    "name": "group-Enrollments"
+  },
+  {
+    "town_text_id": "group-Friendships",
+    "text": "Friends",
+    "name": "group-Friendships"
+  },
+  {
+    "town_text_id": "group-GradeLevelRecords",
+    "text": "School",
+    "name": "group-GradeLevelRecords"
+  },
+  {
+    "town_text_id": "group-Grandparenthoods",
+    "text": "Family",
+    "name": "group-Grandparenthoods"
+  },
+  {
+    "town_text_id": "group-Individuals",
+    "text": "About",
+    "name": "group-Individuals"
+  },
+  {
+    "town_text_id": "group-Marriages",
+    "text": "Family",
+    "name": "group-Marriages"
+  },
+  {
+    "town_text_id": "group-Parenthoods",
+    "text": "Family",
+    "name": "group-Parenthoods"
+  },
+  {
+    "town_text_id": "group-RoleRecords",
+    "text": "School",
+    "name": "group-RoleRecords"
+  },
+  {
+    "town_text_id": "import-button",
+    "text": "Import from Excel",
+    "name": "import-button"
+  },
+  {
+    "town_text_id": "import-running",
+    "text": "Importing ({seconds} s)\u2026",
+    "name": "import-running"
+  },
+  {
+    "town_text_id": "import-schema",
+    "text": "The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook.",
+    "name": "import-schema"
+  },
+  {
+    "town_text_id": "import-stale",
+    "text": "The facts changed while the workbook was being read, so it was not loaded. Import it again.",
+    "name": "import-stale"
+  },
+  {
+    "town_text_id": "import-stale-linkml",
+    "text": "The facts changed while the LinkML data was being read, so it was not loaded. Import it again.",
+    "name": "import-stale-linkml"
+  },
+  {
+    "town_text_id": "imported-linkml",
+    "text": "The LinkML data was read. Rows of Talisman's ontology changed to match it: {rows}.",
+    "name": "imported-linkml"
+  },
+  {
+    "town_text_id": "imported-model",
+    "text": "The workbook was read. Rows of Talisman's ontology changed to match it: {rows}.",
+    "name": "imported-model"
+  },
+  {
+    "town_text_id": "incomplete-note",
+    "text": "Not finished: {count} {what}. The rules are applied six times over and these need more. What is shown is right; the list is not complete.",
+    "name": "incomplete-note"
+  },
+  {
+    "town_text_id": "inferences-hint",
+    "text": "Facts nobody stated, concluded by the rules that are on.",
+    "name": "inferences-hint"
+  },
+  {
+    "town_text_id": "inferences-title",
+    "text": "What follows",
+    "name": "inferences-title"
+  },
+  {
+    "town_text_id": "join-add",
+    "text": "Add {name} to the town",
+    "name": "join-add"
+  },
+  {
+    "town_text_id": "join-done",
+    "text": "{name} has joined the town",
+    "name": "join-done"
+  },
+  {
+    "town_text_id": "join-link-title",
+    "text": "Who joins the town, linked from {name}?",
+    "name": "join-link-title"
+  },
+  {
+    "town_text_id": "join-none",
+    "text": "Everybody who could join is in town already",
+    "name": "join-none"
+  },
+  {
+    "town_text_id": "join-open",
+    "text": "Move to town",
+    "name": "join-open"
+  },
+  {
+    "town_text_id": "join-title",
+    "text": "Could join the town: click a portrait to add them",
+    "name": "join-title"
+  },
+  {
+    "town_text_id": "key-concluded",
+    "text": "concluded by a rule",
+    "name": "key-concluded"
+  },
+  {
+    "town_text_id": "key-contradiction",
+    "text": "a contradiction",
+    "name": "key-contradiction"
+  },
+  {
+    "town_text_id": "key-help",
+    "text": "Tap someone to find their profile. Drag to move them. Drag one person onto another to link them; click a link to change or remove it.",
+    "name": "key-help"
+  },
+  {
+    "town_text_id": "key-help-graph",
+    "text": "Drag a person to move them. Drag from the ring around a person to another to state a link between them. Click a link to change it or take it away. Click a person to pick them, and anywhere else to let go. Point at a person's pencil to edit them and their facts.",
+    "name": "key-help-graph"
+  },
+  {
+    "town_text_id": "key-stated",
+    "text": "stated by someone",
+    "name": "key-stated"
+  },
+  {
+    "town_text_id": "kind-aggregation",
+    "text": "rollup",
+    "name": "kind-aggregation"
+  },
+  {
+    "town_text_id": "kind-calculated",
+    "text": "formula",
+    "name": "kind-calculated"
+  },
+  {
+    "town_text_id": "kind-closure",
+    "text": "closure",
+    "name": "kind-closure"
+  },
+  {
+    "town_text_id": "kind-lookup",
+    "text": "lookup",
+    "name": "kind-lookup"
+  },
+  {
+    "town_text_id": "kind-raw",
+    "text": "stored",
+    "name": "kind-raw"
+  },
+  {
+    "town_text_id": "kind-relationship",
+    "text": "link",
+    "name": "kind-relationship"
+  },
+  {
+    "town_text_id": "leave-all",
+    "text": "Everyone leaves town",
+    "name": "leave-all"
+  },
+  {
+    "town_text_id": "leave-all-cancel",
+    "text": "Cancel",
+    "name": "leave-all-cancel"
+  },
+  {
+    "town_text_id": "leave-all-confirm",
+    "text": "Take all {count} out of town? Undo brings them back.",
+    "name": "leave-all-confirm"
+  },
+  {
+    "town_text_id": "leave-all-done",
+    "text": "Everyone has left town",
+    "name": "leave-all-done"
+  },
+  {
+    "town_text_id": "leave-all-title",
+    "text": "Take everybody out of the town. Undo brings them back.",
+    "name": "leave-all-title"
+  },
+  {
+    "town_text_id": "leave-all-yes",
+    "text": "Yes, everyone leaves",
+    "name": "leave-all-yes"
+  },
+  {
+    "town_text_id": "leave-town",
+    "text": "Leave town: nobody, no properties, no rules",
+    "name": "leave-town"
+  },
+  {
+    "town_text_id": "leave-town-done",
+    "text": "The town is empty: add people, properties and rules back from here",
+    "name": "leave-town-done"
+  },
+  {
+    "town_text_id": "leave-town-title",
+    "text": "Take everybody, every property and every rule out of the town. The facts of a property are kept; tick it again to bring them back. Undo brings everything back.",
+    "name": "leave-town-title"
+  },
+  {
+    "town_text_id": "lede",
+    "text": "The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it.",
+    "name": "lede"
+  },
+  {
+    "town_text_id": "link-add-property",
+    "text": "Add property",
+    "name": "link-add-property"
+  },
+  {
+    "town_text_id": "link-add-title",
+    "text": "Add a property to the town, and use it for this link",
+    "name": "link-add-title"
+  },
+  {
+    "town_text_id": "link-back",
+    "text": "Back",
+    "name": "link-back"
+  },
+  {
+    "town_text_id": "link-cancel",
+    "text": "Cancel",
+    "name": "link-cancel"
+  },
+  {
+    "town_text_id": "link-change-title",
+    "text": "{sentence}: change it to",
+    "name": "link-change-title"
+  },
+  {
+    "town_text_id": "link-from",
+    "text": "Drag from this ring to somebody to link {name} to them",
+    "name": "link-from"
+  },
+  {
+    "town_text_id": "link-instead",
+    "text": "{sentence}, instead of {old}",
+    "name": "link-instead"
+  },
+  {
+    "town_text_id": "link-menu-title",
+    "text": "What is {s} to {o}?",
+    "name": "link-menu-title"
+  },
+  {
+    "town_text_id": "link-remove",
+    "text": "Remove this link",
+    "name": "link-remove"
+  },
+  {
+    "town_text_id": "link-retarget",
+    "text": "{start} someone else:",
+    "name": "link-retarget"
+  },
+  {
+    "town_text_id": "model-hint",
+    "text": "Every table of the model. A stored cell can be edited here; a computed one shows its formula when you point at it.",
+    "name": "model-hint"
+  },
+  {
+    "town_text_id": "model-index",
+    "text": "Jump to a table:",
+    "name": "model-index"
+  },
+  {
+    "town_text_id": "name-label",
+    "text": "Name",
+    "name": "name-label"
+  },
+  {
+    "town_text_id": "new-person-button",
+    "text": "Add",
+    "name": "new-person-button"
+  },
+  {
+    "town_text_id": "new-person-label",
+    "text": "Someone new in town:",
+    "name": "new-person-label"
+  },
+  {
+    "town_text_id": "no-rows",
+    "text": "No rows yet.",
+    "name": "no-rows"
+  },
+  {
+    "town_text_id": "node-edit",
+    "text": "Edit {name} and their facts",
+    "name": "node-edit"
+  },
+  {
+    "town_text_id": "none-concluded",
+    "text": "Nothing is concluded yet. Switch a rule on.",
+    "name": "none-concluded"
+  },
+  {
+    "town_text_id": "not-a-number",
+    "text": "{value} is not a number, and {field} is one.",
+    "name": "not-a-number"
+  },
+  {
+    "town_text_id": "numbers-title",
+    "text": "The town in numbers",
+    "name": "numbers-title"
+  },
+  {
+    "town_text_id": "onto-asymmetric",
+    "text": "asymmetric: never both ways",
+    "name": "onto-asymmetric"
+  },
+  {
+    "town_text_id": "onto-chain",
+    "text": "chain of {first} then {second}",
+    "name": "onto-chain"
+  },
+  {
+    "town_text_id": "onto-disjoint",
+    "text": "never with {first}",
+    "name": "onto-disjoint"
+  },
+  {
+    "town_text_id": "onto-domain",
+    "text": "said of a {class}",
+    "name": "onto-domain"
+  },
+  {
+    "town_text_id": "onto-edit-hint",
+    "text": "To change what a table or a field means in the ontology, edit its row under The whole model.",
+    "name": "onto-edit-hint"
+  },
+  {
+    "town_text_id": "onto-from",
+    "text": "From: {from}",
+    "name": "onto-from"
+  },
+  {
+    "town_text_id": "onto-functional",
+    "text": "functional (one cell)",
+    "name": "onto-functional"
+  },
+  {
+    "town_text_id": "onto-holds",
+    "text": "holds a value",
+    "name": "onto-holds"
+  },
+  {
+    "town_text_id": "onto-inverse",
+    "text": "inverse of {first}",
+    "name": "onto-inverse"
+  },
+  {
+    "town_text_id": "onto-irreflexive",
+    "text": "irreflexive: nobody to themselves",
+    "name": "onto-irreflexive"
+  },
+  {
+    "town_text_id": "onto-links",
+    "text": "links two things",
+    "name": "onto-links"
+  },
+  {
+    "town_text_id": "onto-one-current",
+    "text": "one current value (a check)",
+    "name": "onto-one-current"
+  },
+  {
+    "town_text_id": "onto-range",
+    "text": "links to a {class}",
+    "name": "onto-range"
+  },
+  {
+    "town_text_id": "onto-subproperty",
+    "text": "narrower than {first}",
+    "name": "onto-subproperty"
+  },
+  {
+    "town_text_id": "onto-symmetric",
+    "text": "symmetric",
+    "name": "onto-symmetric"
+  },
+  {
+    "town_text_id": "onto-transitive",
+    "text": "transitive",
+    "name": "onto-transitive"
+  },
+  {
+    "town_text_id": "ontology-download-owl",
+    "text": "Download the town's model as OWL (read only)",
+    "name": "ontology-download-owl"
+  },
+  {
+    "town_text_id": "ontology-download-shacl",
+    "text": "Download its SHACL checks",
+    "name": "ontology-download-shacl"
+  },
+  {
+    "town_text_id": "ontology-hint",
+    "text": "The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town's own rows about them, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once.",
+    "name": "ontology-hint"
+  },
+  {
+    "town_text_id": "ontology-terms-hint",
+    "text": "Each property and its axioms, as the tool wrote them from the town. One cell per individual makes a property functional; a table of links, such as the parenthoods, makes a property, with what the model says it means.",
+    "name": "ontology-terms-hint"
+  },
+  {
+    "town_text_id": "ontology-terms-title",
+    "text": "Properties, and where each came from",
+    "name": "ontology-terms-title"
+  },
+  {
+    "town_text_id": "ontology-worlds-hint",
+    "text": "The open world (OWL 2 RL): what is not stated is not known, and conclusions only add. The closed world (SHACL over the rows in hand): what is not there counts as not there.",
+    "name": "ontology-worlds-hint"
+  },
+  {
+    "town_text_id": "ontology-worlds-title",
+    "text": "Two readings of the same town",
+    "name": "ontology-worlds-title"
+  },
+  {
+    "town_text_id": "owl-files-title",
+    "text": "The files themselves",
+    "name": "owl-files-title"
+  },
+  {
+    "town_text_id": "owl-lede",
+    "text": "The same town, written by the build from its rulebook: OWL 2 for what a reasoner may conclude in an open world, SHACL for what must be checked against the rows in hand. Nobody writes these files; change the town and they follow.",
+    "name": "owl-lede"
+  },
+  {
+    "town_text_id": "owl-title",
+    "text": "The end of the line: the town as OWL and SHACL",
+    "name": "owl-title"
+  },
+  {
+    "town_text_id": "pair-from",
+    "text": "From {upper} and {lower}.",
+    "name": "pair-from"
+  },
+  {
+    "town_text_id": "pairs-none",
+    "text": "Candidates that conclude nothing right now",
+    "name": "pairs-none"
+  },
+  {
+    "town_text_id": "pick-band-classes",
+    "text": "Works out",
+    "name": "pick-band-classes"
+  },
+  {
+    "town_text_id": "pick-band-links",
+    "text": "Links",
+    "name": "pick-band-links"
+  },
+  {
+    "town_text_id": "pick-band-rules",
+    "text": "Rules",
+    "name": "pick-band-rules"
+  },
+  {
+    "town_text_id": "pick-class-reads",
+    "text": "{class} reads {inputs}.",
+    "name": "pick-class-reads"
+  },
+  {
+    "town_text_id": "pick-class-setting",
+    "text": "at least {count} students attend",
+    "name": "pick-class-setting"
+  },
+  {
+    "town_text_id": "pick-ghost",
+    "text": "{rule} also acts on {links} here; it is switched in {group}. Click to go to it.",
+    "name": "pick-ghost"
+  },
+  {
+    "town_text_id": "pick-kind-defined",
+    "text": "a defined class: {field}, worked out from the facts whatever any switch says; the pages show it while {switch} is on",
+    "name": "pick-kind-defined"
+  },
+  {
+    "town_text_id": "pick-kind-property",
+    "text": "a property of her ontology with no table of its own: its facts are other facts",
+    "name": "pick-kind-property"
+  },
+  {
+    "town_text_id": "pick-kind-relationship",
+    "text": "a relationship: a row of {table} per link, {subject} \u2192 {object}",
+    "name": "pick-kind-relationship"
+  },
+  {
+    "town_text_id": "pick-kind-rule",
+    "text": "a rule: {field}",
+    "name": "pick-kind-rule"
+  },
+  {
+    "town_text_id": "pick-kind-setting",
+    "text": "a setting: {field}, a value the rules read, never a line of code",
+    "name": "pick-kind-setting"
+  },
+  {
+    "town_text_id": "pick-kind-value",
+    "text": "a value each individual says",
+    "name": "pick-kind-value"
+  },
+  {
+    "town_text_id": "pick-kind-values",
+    "text": "a property with a value: a row of {table} per statement, the one stated last current",
+    "name": "pick-kind-values"
+  },
+  {
+    "town_text_id": "pick-locked",
+    "text": "Needed by {links}: switch those off first.",
+    "name": "pick-locked"
+  },
+  {
+    "town_text_id": "pick-rule-acts",
+    "text": "{rule}: {sentence}",
+    "name": "pick-rule-acts"
+  },
+  {
+    "town_text_id": "pick-sentence-chain",
+    "text": "{from} \u2218 {from} = {to}",
+    "name": "pick-sentence-chain"
+  },
+  {
+    "town_text_id": "pick-sentence-disjoint",
+    "text": "{a} and {b} never both",
+    "name": "pick-sentence-disjoint"
+  },
+  {
+    "town_text_id": "pick-sentence-domain",
+    "text": "{links}: the one who has it is a Student, the place a School",
+    "name": "pick-sentence-domain"
+  },
+  {
+    "town_text_id": "pick-sentence-inverse",
+    "text": "{from} \u21c4 {to}",
+    "name": "pick-sentence-inverse"
+  },
+  {
+    "town_text_id": "pick-sentence-subclass",
+    "text": "{sub} is a kind of {super}",
+    "name": "pick-sentence-subclass"
+  },
+  {
+    "town_text_id": "pick-sentence-subproperty",
+    "text": "{from} \u2282 {to}",
+    "name": "pick-sentence-subproperty"
+  },
+  {
+    "town_text_id": "pick-sentence-symmetric",
+    "text": "{links}: true for both",
+    "name": "pick-sentence-symmetric"
+  },
+  {
+    "town_text_id": "pick-sentence-transitive",
+    "text": "{links} carry along themselves",
+    "name": "pick-sentence-transitive"
+  },
+  {
+    "town_text_id": "pop-help",
+    "text": "How to edit the graph",
+    "name": "pop-help"
+  },
+  {
+    "town_text_id": "portrait-address",
+    "text": "or the address of an image",
+    "name": "portrait-address"
+  },
+  {
+    "town_text_id": "portrait-bad-address",
+    "text": "That is no image address: it starts with http:// or https://",
+    "name": "portrait-bad-address"
+  },
+  {
+    "town_text_id": "portrait-button",
+    "text": "Use this image",
+    "name": "portrait-button"
+  },
+  {
+    "town_text_id": "portrait-none",
+    "text": "No portrait",
+    "name": "portrait-none"
+  },
+  {
+    "town_text_id": "portrait-title",
+    "text": "Change the portrait",
+    "name": "portrait-title"
+  },
+  {
+    "town_text_id": "props-all-title",
+    "text": "Switch on every relationship and class listed here, with the rules each needs.",
+    "name": "props-all-title"
+  },
+  {
+    "town_text_id": "props-none-title",
+    "text": "Switch off every relationship and class listed here. The rules stay as they are.",
+    "name": "props-none-title"
+  },
+  {
+    "town_text_id": "record-current",
+    "text": "In effect: the latest one stated. Click the value to switch it off.",
+    "name": "record-current"
+  },
+  {
+    "town_text_id": "record-off",
+    "text": "Switched off. Click the value to switch it on.",
+    "name": "record-off"
+  },
+  {
+    "town_text_id": "record-on",
+    "text": "Switched on",
+    "name": "record-on"
+  },
+  {
+    "town_text_id": "record-replaced",
+    "text": "Replaced by a later one. Click the value to switch it off.",
+    "name": "record-replaced"
+  },
+  {
+    "town_text_id": "record-tag-current",
+    "text": "in effect",
+    "name": "record-tag-current"
+  },
+  {
+    "town_text_id": "record-tag-off",
+    "text": "switched off",
+    "name": "record-tag-off"
+  },
+  {
+    "town_text_id": "record-tag-replaced",
+    "text": "replaced",
+    "name": "record-tag-replaced"
+  },
+  {
+    "town_text_id": "relationships-hint",
+    "text": "Every link of the town and the state it is in: who stated it, what the rules conclude from it, and whether it contradicts another. Tick a box to state a fact. The graph answers at once.",
+    "name": "relationships-hint"
+  },
+  {
+    "town_text_id": "remove",
+    "text": "Remove",
+    "name": "remove"
+  },
+  {
+    "town_text_id": "remove-person",
+    "text": "Leave town",
+    "name": "remove-person"
+  },
+  {
+    "town_text_id": "reset-button",
+    "text": "Reset to version 1",
+    "name": "reset-button"
+  },
+  {
+    "town_text_id": "reset-confirm",
+    "text": "Go back to version 1, the town as the repo has it, and delete every later version on this machine? Unsaved changes are lost too.",
+    "name": "reset-confirm"
+  },
+  {
+    "town_text_id": "rule-effects",
+    "text": "What the {rule} rule concludes right now",
+    "name": "rule-effects"
+  },
+  {
+    "town_text_id": "rules-added-title",
+    "text": "Three more rules, added by this rebuild",
+    "name": "rules-added-title"
+  },
+  {
+    "town_text_id": "rules-hint",
+    "text": "Switch one on and see what it concludes.",
+    "name": "rules-hint"
+  },
+  {
+    "town_text_id": "rules-title",
+    "text": "Talisman's five rules",
+    "name": "rules-title"
+  },
+  {
+    "town_text_id": "same-person",
+    "text": "A link needs two different individuals.",
+    "name": "same-person"
+  },
+  {
+    "town_text_id": "save-clean",
+    "text": "Saved",
+    "name": "save-clean"
+  },
+  {
+    "town_text_id": "save-dirty",
+    "text": "Save {count} changes",
+    "name": "save-dirty"
+  },
+  {
+    "town_text_id": "saved-model",
+    "text": "{rows} rows of the model were saved to {file}.",
+    "name": "saved-model"
+  },
+  {
+    "town_text_id": "setting-BigSchoolMinSize",
+    "text": "Big School Min Size:",
+    "name": "setting-BigSchoolMinSize"
+  },
+  {
+    "town_text_id": "settings-title",
+    "text": "The town's settings: values the rules read, never lines of code",
+    "name": "settings-title"
+  },
+  {
+    "town_text_id": "show-in-graph",
+    "text": "Show {name} in the graph",
+    "name": "show-in-graph"
+  },
+  {
+    "town_text_id": "stat-AncestorCount",
+    "text": "Ancestors",
+    "name": "stat-AncestorCount"
+  },
+  {
+    "town_text_id": "stat-AncestorCount-one",
+    "text": "Ancestor",
+    "name": "stat-AncestorCount-one"
+  },
+  {
+    "town_text_id": "stat-ChildCount",
+    "text": "Children",
+    "name": "stat-ChildCount"
+  },
+  {
+    "town_text_id": "stat-ChildCount-one",
+    "text": "Child",
+    "name": "stat-ChildCount-one"
+  },
+  {
+    "town_text_id": "stat-DescendantCount",
+    "text": "Descendants",
+    "name": "stat-DescendantCount"
+  },
+  {
+    "town_text_id": "stat-DescendantCount-one",
+    "text": "Descendant",
+    "name": "stat-DescendantCount-one"
+  },
+  {
+    "town_text_id": "stat-FriendCount",
+    "text": "Friends",
+    "name": "stat-FriendCount"
+  },
+  {
+    "town_text_id": "stat-FriendCount-one",
+    "text": "Friend",
+    "name": "stat-FriendCount-one"
+  },
+  {
+    "town_text_id": "stat-GrandchildCount",
+    "text": "Grandchildren",
+    "name": "stat-GrandchildCount"
+  },
+  {
+    "town_text_id": "stat-GrandchildCount-one",
+    "text": "Grandchild",
+    "name": "stat-GrandchildCount-one"
+  },
+  {
+    "town_text_id": "stat-GrandparentCount",
+    "text": "Grandparents",
+    "name": "stat-GrandparentCount"
+  },
+  {
+    "town_text_id": "stat-GrandparentCount-one",
+    "text": "Grandparent",
+    "name": "stat-GrandparentCount-one"
+  },
+  {
+    "town_text_id": "stat-ParentCount",
+    "text": "Parents",
+    "name": "stat-ParentCount"
+  },
+  {
+    "town_text_id": "stat-ParentCount-one",
+    "text": "Parent",
+    "name": "stat-ParentCount-one"
+  },
+  {
+    "town_text_id": "stat-SchoolCount",
+    "text": "Schools",
+    "name": "stat-SchoolCount"
+  },
+  {
+    "town_text_id": "stat-SchoolCount-one",
+    "text": "School",
+    "name": "stat-SchoolCount-one"
+  },
+  {
+    "town_text_id": "stat-SpouseCount",
+    "text": "Spouses",
+    "name": "stat-SpouseCount"
+  },
+  {
+    "town_text_id": "stat-SpouseCount-one",
+    "text": "Spouse",
+    "name": "stat-SpouseCount-one"
+  },
+  {
+    "town_text_id": "stat-StudentCount",
+    "text": "Students",
+    "name": "stat-StudentCount"
+  },
+  {
+    "town_text_id": "stat-StudentCount-one",
+    "text": "Student",
+    "name": "stat-StudentCount-one"
+  },
+  {
+    "town_text_id": "stated-tag",
+    "text": "stated",
+    "name": "stated-tag"
+  },
+  {
+    "town_text_id": "stated-title",
+    "text": "What is stated",
+    "name": "stated-title"
+  },
+  {
+    "town_text_id": "street-bigsize-after",
+    "text": "students",
+    "name": "street-bigsize-after"
+  },
+  {
+    "town_text_id": "street-bigsize-before",
+    "text": "A big school has at least",
+    "name": "street-bigsize-before"
+  },
+  {
+    "town_text_id": "street-bigsize-fewer",
+    "text": "One student fewer makes a school big",
+    "name": "street-bigsize-fewer"
+  },
+  {
+    "town_text_id": "street-bigsize-more",
+    "text": "One student more makes a school big",
+    "name": "street-bigsize-more"
+  },
+  {
+    "town_text_id": "street-picks-advanced",
+    "text": "Advanced",
+    "name": "street-picks-advanced"
+  },
+  {
+    "town_text_id": "street-picks-mode",
+    "text": "How much to show",
+    "name": "street-picks-mode"
+  },
+  {
+    "town_text_id": "street-picks-simple",
+    "text": "Simple",
+    "name": "street-picks-simple"
+  },
+  {
+    "town_text_id": "street-settings-all",
+    "text": "Show everything the street can draw",
+    "name": "street-settings-all"
+  },
+  {
+    "town_text_id": "street-settings-footer",
+    "text": "Part of the town: a change here is an unsaved change, saved with a version, and Undo takes it back.",
+    "name": "street-settings-footer"
+  },
+  {
+    "town_text_id": "street-settings-from-address",
+    "text": "Set by the address of this page. Use the town's own setting",
+    "name": "street-settings-from-address"
+  },
+  {
+    "town_text_id": "street-settings-group-hint",
+    "text": "{description} Use the box to switch the whole group.",
+    "name": "street-settings-group-hint"
+  },
+  {
+    "town_text_id": "street-settings-none",
+    "text": "Show none of it: the plainest street",
+    "name": "street-settings-none"
+  },
+  {
+    "town_text_id": "street-settings-off-badge",
+    "text": "{count} switched off",
+    "name": "street-settings-off-badge"
+  },
+  {
+    "town_text_id": "street-settings-off-count",
+    "text": "{count} switched off: the town still works; the street just does not draw them.",
+    "name": "street-settings-off-count"
+  },
+  {
+    "town_text_id": "street-settings-open",
+    "text": "Street settings: {on} of {count} things shown. Switch some off for a plainer street.",
+    "name": "street-settings-open"
+  },
+  {
+    "town_text_id": "street-settings-open-partial",
+    "text": "Street settings: {on} of {count} things shown. Part of the town: saved with its versions.",
+    "name": "street-settings-open-partial"
+  },
+  {
+    "town_text_id": "street-settings-other",
+    "text": "Other",
+    "name": "street-settings-other"
+  },
+  {
+    "town_text_id": "street-settings-title",
+    "text": "Street settings",
+    "name": "street-settings-title"
+  },
+  {
+    "town_text_id": "street-settings-turn-on",
+    "text": "Turn everything back on",
+    "name": "street-settings-turn-on"
+  },
+  {
+    "town_text_id": "street-tab-ontology",
+    "text": "Ontology",
+    "name": "street-tab-ontology"
+  },
+  {
+    "town_text_id": "street-tab-ui",
+    "text": "UI/UX",
+    "name": "street-tab-ui"
+  },
+  {
+    "town_text_id": "tab-model",
+    "text": "The whole model",
+    "name": "tab-model"
+  },
+  {
+    "town_text_id": "tab-people",
+    "text": "People and places",
+    "name": "tab-people"
+  },
+  {
+    "town_text_id": "tab-relationships",
+    "text": "Relationships",
+    "name": "tab-relationships"
+  },
+  {
+    "town_text_id": "tables-computed-by",
+    "text": "computed by {engine}",
+    "name": "tables-computed-by"
+  },
+  {
+    "town_text_id": "tables-filter",
+    "text": "Only the rows in use",
+    "name": "tables-filter"
+  },
+  {
+    "town_text_id": "tables-hidden",
+    "text": "{count} candidate rows that nothing uses are not shown",
+    "name": "tables-hidden"
+  },
+  {
+    "town_text_id": "tables-other",
+    "text": "Behind the page",
+    "name": "tables-other"
+  },
+  {
+    "town_text_id": "tables-own",
+    "text": "The town",
+    "name": "tables-own"
+  },
+  {
+    "town_text_id": "tables-rows",
+    "text": "{count} rows",
+    "name": "tables-rows"
+  },
+  {
+    "town_text_id": "title",
+    "text": "The town, from the other side of the coin",
+    "name": "title"
+  },
+  {
+    "town_text_id": "tool-docs",
+    "text": "Documentation",
+    "name": "tool-docs"
+  },
+  {
+    "town_text_id": "tool-editor",
+    "text": "Rulebook editor",
+    "name": "tool-editor"
+  },
+  {
+    "town_text_id": "tool-explainer",
+    "text": "Explainer: any value, down to the facts it came from",
+    "name": "tool-explainer"
+  },
+  {
+    "town_text_id": "tool-file",
+    "text": "The rulebook file",
+    "name": "tool-file"
+  },
+  {
+    "town_text_id": "tools-title",
+    "text": "The model's own rulebook",
+    "name": "tools-title"
+  },
+  {
+    "town_text_id": "total-concluded",
+    "text": "Conclusions",
+    "name": "total-concluded"
+  },
+  {
+    "town_text_id": "total-contradiction",
+    "text": "Contradictions",
+    "name": "total-contradiction"
+  },
+  {
+    "town_text_id": "total-stated",
+    "text": "Stated facts",
+    "name": "total-stated"
+  },
+  {
+    "town_text_id": "town-all-leave",
+    "text": "all leave",
+    "name": "town-all-leave"
+  },
+  {
+    "town_text_id": "town-all-versions",
+    "text": "All versions \u2192",
+    "name": "town-all-versions"
+  },
+  {
+    "town_text_id": "town-also-off",
+    "text": "{rules} went off with {what}: nothing switched on needs it any more.",
+    "name": "town-also-off"
+  },
+  {
+    "town_text_id": "town-also-on",
+    "text": "Also switched on: {rules} (it is what {what} needs).",
+    "name": "town-also-on"
+  },
+  {
+    "town_text_id": "town-avatar-add",
+    "text": "Add {name} to the town",
+    "name": "town-avatar-add"
+  },
+  {
+    "town_text_id": "town-avatar-add-cap",
+    "text": "+ Add",
+    "name": "town-avatar-add-cap"
+  },
+  {
+    "town_text_id": "town-avatar-in",
+    "text": "{name} is in the town (leave from the pencil on the card)",
+    "name": "town-avatar-in"
+  },
+  {
+    "town_text_id": "town-avatars-summary",
+    "text": "{inTown} of {count} in town",
+    "name": "town-avatars-summary"
+  },
+  {
+    "town_text_id": "town-avatars-title",
+    "text": "Avatars",
+    "name": "town-avatars-title"
+  },
+  {
+    "town_text_id": "town-button",
+    "text": "Town v{number}",
+    "name": "town-button"
+  },
+  {
+    "town_text_id": "town-button-open",
+    "text": "Close the Town panel",
+    "name": "town-button-open"
+  },
+  {
+    "town_text_id": "town-carried-tag",
+    "text": "carried",
+    "name": "town-carried-tag"
+  },
+  {
+    "town_text_id": "town-carried-title",
+    "text": "{what} came with this town. The platform has no rule, table or drawing for it: it is kept as the town said it, and goes out again with the town.",
+    "name": "town-carried-title"
+  },
+  {
+    "town_text_id": "town-current",
+    "text": "current",
+    "name": "town-current"
+  },
+  {
+    "town_text_id": "town-defined-title",
+    "text": "Defined classes (the town works them out, nobody states them)",
+    "name": "town-defined-title"
+  },
+  {
+    "town_text_id": "town-defined-town-only",
+    "text": "town only",
+    "name": "town-defined-town-only"
+  },
+  {
+    "town_text_id": "town-defined-town-only-hint",
+    "text": "Not in the OWL: absence cannot be concluded in an open world. The town alone defines it.",
+    "name": "town-defined-town-only-hint"
+  },
+  {
+    "town_text_id": "town-features-note",
+    "text": "Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. The switches are saved with the town's versions.",
+    "name": "town-features-note"
+  },
+  {
+    "town_text_id": "town-go-template",
+    "text": "Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo.",
+    "name": "town-go-template"
+  },
+  {
+    "town_text_id": "town-go-version",
+    "text": "Switch to version {number}: exactly that town, with all of its settings.",
+    "name": "town-go-version"
+  },
+  {
+    "town_text_id": "town-group-all",
+    "text": "All",
+    "name": "town-group-all"
+  },
+  {
+    "town_text_id": "town-group-all-title",
+    "text": "Switch on everything in {group}: its relationships, its rules and its classes, and what they need.",
+    "name": "town-group-all-title"
+  },
+  {
+    "town_text_id": "town-group-carried",
+    "text": "Carried with this town",
+    "name": "town-group-carried"
+  },
+  {
+    "town_text_id": "town-group-carried-about",
+    "text": "Kinds of fact this town brought that the platform does not model: no rule reads them and the street draws nothing for them. They are kept with the town. Tick one and it is on the graph as a plain link.",
+    "name": "town-group-carried-about"
+  },
+  {
+    "town_text_id": "town-group-count",
+    "text": "{on} of {count}",
+    "name": "town-group-count"
+  },
+  {
+    "town_text_id": "town-group-none",
+    "text": "None",
+    "name": "town-group-none"
+  },
+  {
+    "town_text_id": "town-group-none-title",
+    "text": "Switch off everything in {group}.",
+    "name": "town-group-none-title"
+  },
+  {
+    "town_text_id": "town-group-other",
+    "text": "Other",
+    "name": "town-group-other"
+  },
+  {
+    "town_text_id": "town-in-no-template",
+    "text": "In no template but the full town",
+    "name": "town-in-no-template"
+  },
+  {
+    "town_text_id": "town-in-templates",
+    "text": "In the templates: {names}",
+    "name": "town-in-templates"
+  },
+  {
+    "town_text_id": "town-locked-row",
+    "text": "Save or discard the unsaved changes first.",
+    "name": "town-locked-row"
+  },
+  {
+    "town_text_id": "town-needs",
+    "text": "needs {rules}",
+    "name": "town-needs"
+  },
+  {
+    "town_text_id": "town-needs-hover",
+    "text": "This relationship is incomplete without {rules}: ticking it switches {rules} on too.",
+    "name": "town-needs-hover"
+  },
+  {
+    "town_text_id": "town-needs-title",
+    "text": "Without {rules}, {what} is only a one-way link or has nothing to conclude from: switch {rules} on.",
+    "name": "town-needs-title"
+  },
+  {
+    "town_text_id": "town-now",
+    "text": "Right now: {count}",
+    "name": "town-now"
+  },
+  {
+    "town_text_id": "town-off-means",
+    "text": "Off: its facts are kept and none is in effect.",
+    "name": "town-off-means"
+  },
+  {
+    "town_text_id": "town-open",
+    "text": "Town v{number}",
+    "name": "town-open"
+  },
+  {
+    "town_text_id": "town-open-title",
+    "text": "Version {number}{name}. Who is in the town, which rules, relationships and classes it runs, and the versions it can be: all in one place.",
+    "name": "town-open-title"
+  },
+  {
+    "town_text_id": "town-properties-title",
+    "text": "Properties (a fact can be stated with)",
+    "name": "town-properties-title"
+  },
+  {
+    "town_text_id": "town-pull",
+    "text": "Pull facts\u2026",
+    "name": "town-pull"
+  },
+  {
+    "town_text_id": "town-pull-done",
+    "text": "Pulled {count} kinds of facts from v{number}: unsaved, so Undo takes it back.",
+    "name": "town-pull-done"
+  },
+  {
+    "town_text_id": "town-pull-go",
+    "text": "Pull",
+    "name": "town-pull-go"
+  },
+  {
+    "town_text_id": "town-pull-hint",
+    "text": "Only the kinds ticked are taken: those facts of v{number} replace today's of the same kind; everything else stays as it is. The result is unsaved. The ticks are remembered.",
+    "name": "town-pull-hint"
+  },
+  {
+    "town_text_id": "town-pull-kind",
+    "text": "{label} ({count})",
+    "name": "town-pull-kind"
+  },
+  {
+    "town_text_id": "town-pull-none",
+    "text": "Tick at least one kind of fact.",
+    "name": "town-pull-none"
+  },
+  {
+    "town_text_id": "town-pull-people",
+    "text": "People: whoever v{number} has in the town joins",
+    "name": "town-pull-people"
+  },
+  {
+    "town_text_id": "town-pull-title",
+    "text": "Pull facts from v{number}",
+    "name": "town-pull-title"
+  },
+  {
+    "town_text_id": "town-reads",
+    "text": "Reads: {what}",
+    "name": "town-reads"
+  },
+  {
+    "town_text_id": "town-relationships-title",
+    "text": "Relationships and values (a fact can be stated with)",
+    "name": "town-relationships-title"
+  },
+  {
+    "town_text_id": "town-reset-done",
+    "text": "The town is {town} again: unsaved, so Undo takes it back.",
+    "name": "town-reset-done"
+  },
+  {
+    "town_text_id": "town-resets-title",
+    "text": "Start again from",
+    "name": "town-resets-title"
+  },
+  {
+    "town_text_id": "town-rules-summary",
+    "text": "{rulesOn} of {rules} rules \u00b7 {propsOn} of {props} relationships \u00b7 {definedOn} of {defined} classes",
+    "name": "town-rules-summary"
+  },
+  {
+    "town_text_id": "town-rules-title",
+    "text": "Pick rules",
+    "name": "town-rules-title"
+  },
+  {
+    "town_text_id": "town-save-hint",
+    "text": "Name this town and keep it as version {number}: who is here, every fact, every rule, relationship, class and setting, and what the street draws.",
+    "name": "town-save-hint"
+  },
+  {
+    "town_text_id": "town-says",
+    "text": "{people} people \u00b7 {facts} facts \u00b7 {rules} of {ruleCount} rules \u00b7 {props} of {propCount} relationships \u00b7 big \u2265 {min}",
+    "name": "town-says"
+  },
+  {
+    "town_text_id": "town-setting-hint",
+    "text": "The town's one big choice: Reasoning.BigSchoolMinSize, a value the rules read, never a line of code. Big school reads it. Part of every version.",
+    "name": "town-setting-hint"
+  },
+  {
+    "town_text_id": "town-setting-title",
+    "text": "A big school has at least {count} students",
+    "name": "town-setting-title"
+  },
+  {
+    "town_text_id": "town-street-summary",
+    "text": "{on} of {count} \u00b7 picture, not ontology",
+    "name": "town-street-summary"
+  },
+  {
+    "town_text_id": "town-touched-by",
+    "text": "Touched by the {rules} rule(s)",
+    "name": "town-touched-by"
+  },
+  {
+    "town_text_id": "town-unsaved-row",
+    "text": "Unsaved ({count} changes) \u2192 v{number}",
+    "name": "town-unsaved-row"
+  },
+  {
+    "town_text_id": "town-versions-summary",
+    "text": "v{number} \u00b7 {name}",
+    "name": "town-versions-summary"
+  },
+  {
+    "town_text_id": "town-versions-title",
+    "text": "Versions",
+    "name": "town-versions-title"
+  },
+  {
+    "town_text_id": "value-no",
+    "text": "no",
+    "name": "value-no"
+  },
+  {
+    "town_text_id": "value-yes",
+    "text": "yes",
+    "name": "value-yes"
+  },
+  {
+    "town_text_id": "version-label",
+    "text": "Version {number} \u00b7 {hash}",
+    "name": "version-label"
+  },
+  {
+    "town_text_id": "world-closed",
+    "text": "Closed world (SHACL, as stated)",
+    "name": "world-closed"
+  },
+  {
+    "town_text_id": "world-closed-after",
+    "text": "Closed world, after the open-world conclusions are added",
+    "name": "world-closed-after"
+  },
+  {
+    "town_text_id": "world-concluded",
+    "text": "The {count} conclusions",
+    "name": "world-concluded"
+  },
+  {
+    "town_text_id": "world-consistent",
+    "text": "Consistent; {count} facts concluded.",
+    "name": "world-consistent"
+  },
+  {
+    "town_text_id": "world-inconsistent",
+    "text": "Inconsistent: a rule that ends in a contradiction fired.",
+    "name": "world-inconsistent"
+  },
+  {
+    "town_text_id": "world-no-violations",
+    "text": "No violations.",
+    "name": "world-no-violations"
+  },
+  {
+    "town_text_id": "world-open",
+    "text": "Open world (OWL 2 RL)",
+    "name": "world-open"
+  },
+  {
+    "town_text_id": "world-title",
+    "text": "The town",
+    "name": "world-title"
+  }
+]

@@ -17,7 +17,8 @@
   const FORMS = {
     ontology: { file: '/rulebook/effortless-rulebook.json', live: '/api/rulebook.json' },
     concept: { file: '/concept-rulebook/talismans-towns-concepts.json', live: '/api/concepts/rulebook.json' },
-    sdlaf: { file: '/sdlaf-rulebook/talismans-southpark-sdlaf-rulebook.json', live: '/api/model/rulebook.json' },
+    // (the town's tables are written from the rows by the platform: `file` is what the build wrote from version 1)
+    tables: { file: '/town-tables/effortless-rulebook.rulebook.json', live: '/api/tables/rulebook.json' },
   };
   // The header every page wears: the four tabs, Save, the engine, and More for this file's form.
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: FORMS[form] ? form : 'ontology' });
@@ -171,6 +172,6 @@
     $('about').textContent = T(live ? 'jsonfile-about-live' : 'jsonfile-about');
     $('raw').href = src;
     nameKinds(T, texts);
-    show(await (await api(src)).text(), live ? src : src.replace(/^\/(rulebook|concept-rulebook|sdlaf-rulebook)\//, (_, d) => ({ rulebook: 'effortless-rulebook/', 'concept-rulebook': 'concept-rulebook/', 'sdlaf-rulebook': 'talismans-southpark-sdlaf/effortless-rulebook/' })[d]));
+    show(await (await api(src)).text(), live ? src : src.replace(/^\/(rulebook|concept-rulebook|town-tables)\//, (_, d) => ({ rulebook: 'effortless-rulebook/', 'concept-rulebook': 'concept-rulebook/', 'town-tables': 'town-tables/' })[d]));
   })().catch((e) => { console.error(e); $('status').textContent = e.message; $('status').classList.add('bad'); });
 })();

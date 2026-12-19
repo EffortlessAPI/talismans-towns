@@ -2,11 +2,12 @@
 # What a copy of the South Park site does when its container starts (town-copy/Dockerfile, SAAS-PLAN.md):
 #
 #   1. starts a Postgres of its own inside the container, a fresh cluster every time (a copy keeps nothing);
-#   2. makes and loads the two databases the app uses, from the image's own generated SQL, the way the project's
+#   2. makes and loads the database the app uses, from the image's own generated SQL, the way the project's
 #      build loads them (scripts/erb_project.py reset_db: `bash postgres-bootstrap/reset-rulebook-db.sh <url>`);
-#   3. if TOWN_FILE names a town (a rulebook JSON inside the container), lays it over the image's two rulebook files
+#   3. if TOWN_FILE names a town (a rulebook JSON inside the container), lays it over the image's rulebook file
 #      with the app's own function (tools/lay-town.mjs over app/lib/laytown.mjs), before the app starts;
-#   4. becomes the app: `node server.js` on 0.0.0.0:8080, on the two databases of step 2.
+#   4. becomes the app: `node server.js` on 0.0.0.0:8080, on the database of step 2 (the app makes a schema in it
+#      for the town's tables, the first time they are asked of Postgres).
 #
 # Every wait has an end, and anything that fails says what was expected and stops the container (exit 1): a copy that
 # is not whole does not start.
@@ -22,7 +23,6 @@ BOOT_STATUS_PID=""
 fail() { printf '[town-copy] ERROR: %s\n' "$*" >&2; step foundations failed "$*"; exit 1; }
 
 PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SDLAF="$PROJECT/talismans-southpark-sdlaf"
 STATE=/var/lib/southpark
 PGDATA="$STATE/pgdata"
 PG_SOCKETS="$STATE/run"
@@ -31,7 +31,6 @@ PG_PORT=5432
 PG_START_LIMIT=30          # seconds Postgres is given to accept connections
 DB_LOAD_LIMIT=300          # seconds one database's SQL is given to load
 ONTOLOGY_DB=erb_talismans_towns
-SDLAF_DB=erb_talismans_southpark_sdlaf
 url_of() { printf 'postgresql://postgres@127.0.0.1:%s/%s' "$PG_PORT" "$1"; }
 
 # ---------------------------------------------------------------------------------------------- what must be here
@@ -42,8 +41,8 @@ export PATH="$PG_BIN:$PATH"
 for command_name in node python3 psql initdb pg_ctl pg_isready timeout; do
   command -v "$command_name" >/dev/null 2>&1 || fail "the command '$command_name' was not found in the image."
 done
-for file in app/server.js tools/lay-town.mjs postgres-bootstrap/reset-rulebook-db.sh talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh \
-            effortless-typescript/dist/erb_sdk.js talismans-southpark-sdlaf/effortless-typescript/dist/erb_sdk.js; do
+for file in app/server.js tools/lay-town.mjs postgres-bootstrap/reset-rulebook-db.sh town-tables/postgres-bootstrap/reset-rulebook-db.sh \
+            effortless-typescript/dist/erb_sdk.js town-tables/effortless-typescript/dist/erb_sdk.js; do
   [[ -f "$PROJECT/$file" ]] || fail "$PROJECT/$file is missing from the image."
 done
 [[ -d "$STATE" && -w "$STATE" ]] || fail "$STATE is not a folder this user ($(id -un)) can write: the image makes it for the user node."
@@ -54,7 +53,7 @@ fi
 
 # ---------------------------------------------------------------------------------------------- 0. say how it is going
 : >"$TOWN_BOOT_LOG"
-step foundations working "$(printf 'starting Postgres and loading the town\x27s two databases')"
+step foundations working "$(printf 'starting Postgres and loading the town\x27s database')"
 PORT=8080 HOST=0.0.0.0 node "$PROJECT/town-copy/boot-status.mjs" &
 BOOT_STATUS_PID=$!
 
@@ -92,7 +91,7 @@ done
 [[ -n "$ready" ]] || { tail -n 30 "$PG_LOG" >&2 || true; fail "Postgres did not accept connections on 127.0.0.1:$PG_PORT within $PG_START_LIMIT s (its log is above)."; }
 say "Postgres answers on 127.0.0.1:$PG_PORT"
 
-# ---------------------------------------------------------------------------------------------- 2. the two databases
+# ---------------------------------------------------------------------------------------------- 2. the database
 # load_database <database> <project folder>: the project's own database step (scripts/erb_project.py reset_db): make
 # the database, then the generated script with the database's address. The script's own DATABASE_URL comes first for
 # it, so it is set to the same address: a DATABASE_URL from outside must never choose what a copy loads.
@@ -119,7 +118,6 @@ load_database() {
   step foundations working "loaded $name ($views views)"
 }
 load_database "$ONTOLOGY_DB" "$PROJECT"
-load_database "$SDLAF_DB" "$SDLAF"
 
 # ---------------------------------------------------------------------------------------------- 3. the town
 if [[ -n "$TOWN_FILE" ]]; then
@@ -131,13 +129,12 @@ else
 fi
 
 # ---------------------------------------------------------------------------------------------- 4. the app
-# These five are a copy's own, whatever the container was handed: it answers to the outside of its container on
-# 8080, runs the compiled TypeScript it was built with, and keeps its versions and Undo's record in its own databases.
+# These four are a copy's own, whatever the container was handed: it answers to the outside of its container on
+# 8080, runs the compiled TypeScript it was built with, and keeps its versions and Undo's record in its own database.
 export HOST=0.0.0.0
 export PORT=8080
 export NODE_ENV=production
 export DATABASE_URL="$(url_of "$ONTOLOGY_DB")"
-export SDLAF_DATABASE_URL="$(url_of "$SDLAF_DB")"
 # The status answer gives the port to the app.
 if [[ -n "$BOOT_STATUS_PID" ]]; then kill "$BOOT_STATUS_PID" 2>/dev/null || true; wait "$BOOT_STATUS_PID" 2>/dev/null || true; fi
 say "starting the app on $HOST:$PORT"

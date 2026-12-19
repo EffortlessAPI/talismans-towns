@@ -16,7 +16,7 @@ import { PROJECT, startApp, tempDir, townHub } from '../her-app/lib.mjs';
 
 const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
-  const dir = tempDir('southpark-open-world-');
+  const dir = tempDir('towns-open-world-');
   const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
@@ -44,24 +44,24 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       await app.api('POST', '/api/rules/inverse/switch', { on: false });      // (every rule is on in version 1)
       let s = await statements();
       // Stated: TRUE, and not a conclusion (blank, not false).
-      assert.equal(s['Randy|isParentOf|Stan'].Holds, true);
-      assert.equal(s['Randy|isParentOf|Stan'].IsConclusion, null);
+      assert.equal(s['Martin|isParentOf|Donny'].Holds, true);
+      assert.equal(s['Martin|isParentOf|Donny'].IsConclusion, null);
       // Nothing states or concludes it: not known.
-      for (const name of FIELDS) assert.equal(s['Marvin|isParentOf|Sharon'][name], null, name);
-      assert.equal(s['Stan|isChildOf|Randy'].Holds, null, 'the inverse rule is off: not known, not false');
+      for (const name of FIELDS) assert.equal(s['Otto|isParentOf|Clara'][name], null, name);
+      assert.equal(s['Donny|isChildOf|Martin'].Holds, null, 'the inverse rule is off: not known, not false');
       for (const row of Object.values(s)) for (const name of FIELDS) assert.notEqual(row[name], false, `${row.StatementId}.${name}`);
 
       // A rule concludes it: TRUE, and a conclusion.
       await app.api('POST', '/api/rules/inverse/switch', { on: true });
       s = await statements();
-      assert.equal(s['Stan|isChildOf|Randy'].Holds, true);
-      assert.equal(s['Stan|isChildOf|Randy'].IsConclusion, true);
+      assert.equal(s['Donny|isChildOf|Martin'].Holds, true);
+      assert.equal(s['Donny|isChildOf|Martin'].IsConclusion, true);
 
       // Removing a statement does not say that its opposite is true.
-      await app.api('POST', '/api/facts/Randy%7CisParentOf%7CStan/switch', { on: false });
+      await app.api('POST', '/api/facts/Martin%7CisParentOf%7CDonny/switch', { on: false });
       s = await statements();
-      assert.equal(s['Randy|isParentOf|Stan'].Holds, null, 'switched off: not known, not false');
-      assert.equal(s['Stan|isChildOf|Randy'].Holds, null, 'nothing concludes it any more');
+      assert.equal(s['Martin|isParentOf|Donny'].Holds, null, 'switched off: not known, not false');
+      assert.equal(s['Donny|isChildOf|Martin'].Holds, null, 'nothing concludes it any more');
       for (const row of Object.values(s)) for (const name of FIELDS) assert.notEqual(row[name], false, `${row.StatementId}.${name}`);
     } finally {
       app.stop();

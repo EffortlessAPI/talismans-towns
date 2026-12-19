@@ -1,18 +1,48 @@
-# talismans-southpark-ontology
+# talismans-towns
 
 This project follows the Effortless Rulebook (ERB) methodology. Load the
 `effortless-orchestrator` skill first, and read the repo root's `CLAUDE.md`.
 
+## Nothing here names somebody else's town (2026-12-17)
+
+Owner, 2026-12-17: "ZERO references to any trademark IP in the public repo", and, of what was left after the towns became
+files, "fix the rest". The project began as a rebuild of an explainer whose example is the cast of a television show; that
+show's name, its people and links to pictures of them were in rows, tests, page words, ids and screenshots. They are gone:
+
+- **`node --test testing/app/no-borrowed-names.test.mjs` reads every tracked file** and fails on the show's name, its
+  people's surnames and the picture sites. Its two lists are the whole exception: `STILL_LIVE` (names of things outside this
+  repository that still carry the old name: the Loops branch, the Control Plane GVC and the sign-in tenant, the engine's image
+  and its service account) and `HELD_ELSEWHERE` (folders this repository does not
+  write: `migrations/`, `town-copy/`, `app/platform/`, the tool's runtime, the sign-in seed). Each live name is renamed where
+  it lives, with the owner's yes, and then taken off the list; never add a line to make a new mention pass.
+- **A picture is never checked by that test.** A screenshot that shows somebody else's characters is never committed, in
+  `intake/`, `assets/` or `app/public/v2/landing/` (`node tools/landing-pictures.mjs` shoots those from the default town).
+- **The tests' town has the default town's people.** `testing/fixtures/full-town.json` keeps the shape every test counts on
+  (a grandparent, two parents, two children, a friend, a school with one student and an empty one) with Otto, Martin, Clara,
+  Donny, Tessa, Dax, Bremen Elementary and Bremen High, and the default town's drawn portraits. A test that needs a new
+  person uses one of the spare portraits (Milo, Liam, Maya, Greg, Elena, Hannah) or any plain name.
+- **Every term is in this project's own namespace** (`https://effortlessapi.github.io/effortless-rulebooks/ns/towns#`, prefix
+  `towns`). Until this date five terms were written under the IRIs of her page's own Turtle model, through a `Vocabularies`
+  row for her page; that row and its links are gone, and with them `__meta__` `source_app`. The credit is her article
+  (`source_article`, the footer, `docs/origin.md`).
+- **Nothing downloads or runs her page any more.** `testing/her-app/compare-*.mjs` and the helpers that ran her script are
+  deleted (TOWNS-PLAN, "Drop /v1/"): her script names her town's people. What holds the rules is HermiT
+  (`owl-reasoner.test.mjs`) and the engines agreeing. `testing/her-app/lib.mjs` keeps its folder's name: every test imports it.
+- **Ids that named a person are general**: the stop is `street` (it was the show's name), the graph and the town model's world
+  row are `town`, the two imagined changes are `subject-grade-five` and `subject-leaves-school` in the button group `subject`,
+  the layout is `subject-details`, the browser's keys are `towns.*`, the street's handle is `window.townStreet`, the test
+  people are `admin@towns.test` and `donny@towns.test`. `PageTexts` `record-subject` says who the Graph stop's summary is about.
+
 ## This project is a repository of its own (2026-12-17)
 
 `EffortlessAPI/talismans-towns` (private), moved out of `effortless-rulebooks` with its history (main's, 151 commits). It is
-checked out where it always was, `effortless-rulebooks/rulebook-examples/talismans-southpark-ontology`, as a sub-repo of that
+checked out where it always was, `effortless-rulebooks/rulebook-examples/talismans-towns`, as a sub-repo of that
 repository, and it still borrows the platform from there by path (`../../orchestration`, `../../scripts`): a clone of this
 repository alone runs the app (`app/platform/` carries what a published site needs) but cannot build or run every test until
 `TOWNS-PLAN.md` step 7. Commit and push HERE (`git` in this folder is this repository; `tools/push-with-loops.sh` as before);
-`effortless-rulebooks` only records which commit of this repository it points at (`git add rulebook-examples/talismans-southpark-ontology`
+`effortless-rulebooks` only records which commit of this repository it points at (`git add rulebook-examples/talismans-towns`
 there, after a push here, when the pointer should move). Where a rule below says "the repo root" or `../../`, it means
-`effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built: towns as files, a generic default town, South Park out of every name.
+`effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built: towns as files, a generic default town, the first town out of every name.
 
 ## A town is a file, and the platform carries what it does not model (2026-12-17)
 
@@ -54,7 +84,7 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
   together** (`town-files.test.mjs` holds it), and a carried kind of link has NO candidate rows (`candidates.mjs`): only
   what is stated of it is a row, so a town carries any number of kinds at the cost of their facts. No rule concludes
   anything for a carried kind, its `symmetric` included.
-- **Somebody else's town** (South Park and the like) is a file outside this repository: `towns-local/` is git-ignored,
+- **Somebody else's town** (a show's, a film's) is a file outside this repository: `towns-local/` is git-ignored,
   and such a file is dropped on home like any other. Nothing of this repository may name it.
 - **A setting is asked for only while what reads it is on** (owner, 2026-12-17: "the dialog box will get simpler until
   the big school specifically is enabled"): "A big school has at least N students" is in the graph's gear and the Town
@@ -64,9 +94,10 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
 - **The project's names follow its folder** (`talismans-towns` since 2026-12-17): the app's database is
   `erb_<folder>` (`erb_talismans_towns`; `app/server.js`, `start.sh`, `tools/build.sh`, `effortless.json`) and the
   concept file is `<folder>-concepts.json`. Until this date the folder had been renamed while `start.sh`, the build
-  script and the build steps still said the old names, so the build reset one database and the app read another. Still
-  under the old name, each a production name that needs the owner's yes: the town model's folder
-  (`talismans-southpark-sdlaf`), the Control Plane GVC, the copy's image, the sign-in tenant and the Loops branch.
+  script and the build steps still said the old names, so the build reset one database and the app read another. The town model's
+  folder is `town-model/` and its database `erb_town_model` since 2026-12-18 (owner: "keep going"; it was the last name inside the
+  repository). Still under the old name, each a production name that needs the owner's yes: the Control Plane GVC, the copy's
+  image, the sign-in tenant and the Loops branch.
 - **What a job makes is in a folder of the running app's own** (`.run/<port>/<kind>`, `freshDir` in `server.js`). Every app
   started from this folder (the owner's, the Loops preview, each app a test starts) shared `.run/<kind>` until
   2026-12-17, and each job began by emptying it: a test's export emptied the folder under the owner's app between
@@ -76,10 +107,285 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
 - `node --test testing/app/town-files.test.mjs` holds the files, the round trip, what is carried and the default;
   `testing/app/street.test.mjs` holds "a thing of a class the street does not draw".
 
+## One stored rulebook; the town as tables is written by the platform (2026-12-18)
+
+Owner, 2026-12-17: "The idea that rules are tracked twice is the opposite of what we are going for"; the mapping between
+the forms is to be platform tooling, for any rulebook, with "NO CHEATING"; and of the town as tables: generate real
+formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated") says what is done and what is next.
+
+- **What is saved is ONE rulebook's rows**: `effortless-rulebook/effortless-rulebook.json`, the ontology form. A version,
+  its hash, Undo, a town file laid over the build: all of them are its stored rows. A rule is a row of it (an axiom, a
+  rule's switch, a property's place in the ontology, a class definition). Every other form is computed from those rows.
+- **`town-tables/` is a build output, never edited**: the step `towntables` runs the catalog's `rulebook-to-ontology`
+  with `-p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true` on the stored
+  rulebook and writes `town-tables/effortless-rulebook.rulebook.json`: `Individuals`, a table for each property, and
+  the formulas that conclude what the axioms state (`reasoning.py` of the tool; its runtime is in `app/platform/`).
+  Every fact of a property is one row of the property's own table with one field that says it holds; the transitive
+  rule is the rulebook's `closure` field (no rounds, any depth); the one row of `Reasoning` has a switch for each rule
+  and each property and the totals, set from the stored rulebook's `Rules.IsEnabled` and `Properties.IsOutOfOntology`.
+  `town-tables/` is laid out like any project the engines run: `effortless-typescript/` (with its compiled `dist/`),
+  `postgres-bootstrap/`, `effortless-owl/`, and `workbook/`, the same formulas as a workbook.
+- **`ERBFactSources` and `ERBCheckSources` are the contract** (tables of the generated rulebook): which table and
+  field hold each kind of fact, which field says it was stated or is a conclusion, where each contradiction is
+  reported. Whatever reads the generated tables reads those rows and names no table. It is what the hand-written
+  model's `FactPatterns` said by hand.
+- **A defined class is a row of `ClassDefinitions`** (a table of the stored rulebook since this date): Big school,
+  At a big school, Empty building. The columns are OWL's (`IntersectionOf`, `OnProperty`, `OnInverse`, `HasValue`,
+  `SomeValuesFrom`, `MinCount`, `OnClass`) and two that OWL cannot say: `MinCountFrom` names the setting that holds the
+  number (`Graphs.BigSchoolMinSize`: the tables get a setting of the same name, so the slider changes a row and no
+  formula), and `MaxCount` with `IsClosedWorld` counts over the facts in hand (nobody attends). A new defined class is
+  a row there, never a formula typed anywhere.
+- **The tables are a form of the running app too** (`FORMS.tables` in `app/server.js`, `app/lib/tables.mjs`): written
+  from the live rows by the platform on request (the same call as the build step; `GET /api/tables/rulebook.json`),
+  kept nowhere. Excel and LinkML go out and come back for it through the same loop as the other three forms (the jobs
+  `tables-export`, `tables-import`, `tables-linkml-export`, `tables-linkml-import`). The way back is the platform's
+  twice over: the tables are written as the ontology they state and laid over the live rows the way an OWL file is
+  (`owl.take`), and what their one `Reasoning` row says (a rule's switch, a property's place in the ontology, a
+  setting) is read by the tool's `reasoning.py said` and set on `Rules`, `Properties` and the one `Graphs` row
+  (`saidByTables`). **The Excel stop is this form's since 2026-12-18** (`Stops` row `excel`, `Form` `tables`): its
+  workbook is the generated one. The form has no rulebook editor of its own yet, so the header draws no editor link
+  for it. `node --test testing/tables/tables-form.test.mjs` holds it: the workbook unedited comes back as no change,
+  one cell edited as that one change, and a rule, a property and a setting changed in the tables' one row are the
+  stored rulebook's afterwards.
+- **The tables are computed in the running app by every engine of the platform** (`app/lib/tables-engine.mjs`): they
+  are a rulebook, so they are run as the stored rulebook is, by `lib/engines.mjs` over a folder of what the catalog
+  generates from them (TypeScript, the Postgres views, the OWL and SHACL rules). While the tables' fields are the
+  build's the folder is `town-tables/`; a kind of fact somebody adds is a new table, so any other set of fields gets
+  `.run/tables-engine/<a name for what the fields say>/`, shared by every app started from this project, where each
+  engine's part is made by the catalog the first time that engine is asked (it needs the `effortless` command and
+  the network) and moved into place whole. Postgres holds them in a schema of the app's own database, `town_tables`,
+  loaded by the tables' generated reset script for the fields in use (the schema's comment says which); the app makes
+  it, no build step does. The
+  engine is the request's (`X-ERB-Backend`), as for the stored rulebook. `GET /api/tables/facts`, `/rows` and `/view`
+  answer from it; `POST /api/tables/conformance` compares the engines cell for cell by the harness's own rule.
+  `node --test testing/tables/tables-engines.test.mjs` holds the three engines to each other after every kind of
+  change; `testing/tables/tables-engine.test.mjs` holds the tables to the stored rulebook's own engine.
+- **The tables on Postgres are a schema of the app's own database, never a database of their own** (2026-12-18).
+  Until this date the app made a database beside its own (`<the app's database>_tables`, copied from a template per set
+  of fields). A published stage's role has its one database on a shared server and may make no other: asked for the
+  tables there, Postgres answered the bare `permission denied to create database`. Now `database()` in
+  `app/lib/tables-engine.mjs` makes the schema `town_tables` in the app's database and runs the tables' reset script
+  with that schema the only one a statement finds (`options=-c search_path=town_tables` on the address; the generated
+  SQL names no schema). It looks at the schema every time Postgres is asked: a build's database step makes the app's
+  database again under a running app, and the schema with it. The Postgres engine (`lib/engines.mjs`) asks about
+  `current_schema()`, never `public`. Where the app may not even make a schema, Postgres says so in words and names
+  TypeScript and the rules; no engine is ever used in another's place. The reset script and the catalog still need
+  `psql` and, for fields the build did not write, the `effortless` command: on a real stage that is not yet seen.
+  `node --test testing/tables/tables-need-a-database.test.mjs` (a role that may not create a database).
+- **Two things the three engines taught the tool, both fixed in `rulebook-to-ontology` (v2026.12.18.1236)**: the
+  tables' `ERBTables` was keyed by `TableName`, so Postgres made up a key nothing could fill when rows were laid in
+  (it is keyed by `ERBTableId` now, as every table it writes is keyed by an `...Id`); and "this value column says
+  something" was `{{X}} <> ""`, which the OWL rules read as nothing said for a yes/no value (`is juggler: true`), so
+  the rules counted one stated fact fewer than Postgres and TypeScript and would have missed a class concluded from
+  it. A yes/no value is tested as `CONCAT({{X}}, "") <> ""`. Never test a boolean field's blank any other way in a
+  formula that has to agree on all three: `{{X}} = TRUE()` or `= FALSE()` reads a blank as FALSE everywhere.
+- **The generated reset script loads the database its ENVIRONMENT names before the one it is handed**
+  (`DATABASE_URL="${DATABASE_URL:-$1}"`). The app's environment names the app's own database, so a script run from
+  the app is given its target both ways (`database` in `tables-engine.mjs`): handed only the argument, it loaded the
+  tables' SQL into the app's own database.
+- **The Postgres stop is the town's tables** (`app/public/v2/stop-tables.html`, `GET /api/tables/view`): one table at
+  a time, every value computed by the engine picked in the header, the candidate rows nothing uses left out until
+  asked for. A stored cell that says a fact (the contract's `StatedField`, or a column the Schema rows say is a
+  property) is ticked or typed there, and a new row is two people picked for a link or a name for a newcomer; each
+  is sent as the fact it is (`/api/town/edit`). The page names no table.
+- **The stored rulebook is the town; the model's file is never laid over it** (2026-12-18). Until this date the app's
+  first look laid `town-model/`'s rulebook file over the rows ("the town model is the whole truth"). That file is
+  also where the model's rulebook editor saves a town in progress; on the owner's machine it no longer fitted the
+  stored rulebook's properties, the laying was refused and tried again on EVERY request (a copy of all rows, a
+  failure and two restores each time), and every row's version moved with every poll: every request was slow, a
+  built-in town opened as the default one, and the street said "The town changed six times while its tables were
+  being computed". `testing/app/stored-rulebook-is-the-town.test.mjs`. A look at how things stand must never move
+  `ws.version`: anything that asks about "the rows as they are" depends on it.
+- **The rulebook file is hashed only when it was written again** (`hashOnDisk` in `lib/hub.mjs`: by what the file
+  system says of the file). Every look asked several times whether the 5 MB file had been saved from outside, each
+  a read and a SHA-256; three frames of one stop page polling queued the server's one thread to over a second a poll.
+  `testing/app/poll-reads-file-once.test.mjs`.
+- **A page that shows the town asks `GET /api/town`, and changes it with `POST /api/town/edit`** (`townNow` in
+  `app/server.js`). The answer is what holds in the town's tables, read through their own contract by the server
+  (`facts` in `app/lib/tables-engine.mjs`: `links`, `isA`, `values`, each with whether it was stated or concluded and
+  by which kinds of rule, `checks`, `totals`), beside what is stored and is no conclusion: who is in town with their
+  picture, the one world row, the classes, properties, rules and defined classes there are, the pages' catalogs and
+  words. A page asks by property and by class and names no table. A change is said as what it is, `{ op: 'state' |
+  'unstate', subject, property, object | value }`, `{ op: 'rule' | 'property', ..., on }`, `{ op: 'set', values }`,
+  `{ op: 'join', label, portrait }`, `{ op: 'class', label, subClassOf }`, `{ op: 'leave', id }`: each is the stored rulebook's own operation (the ones her
+  Add fact form and rule switches use), all of a request in one write. What a page may `set` on the world row is
+  what rows name: a street feature's switch, a defined class's switch and the setting it reads, and the `__meta__`
+  list `street-settings`.
+- **What somebody is, is a class, and a class is a row anybody can add** (2026-12-19; owner: "let's make the 'isA' connected to a general
+  purpose, extendable class model"). Asked to say "Mr. Carter is a Mechanic", the conversation stated `isA` with a name that was no class: a
+  stray individual named Mechanic was made, the fact named it as a class, and the town's tables could not be written any more ("names a class
+  that is not a class"), so no page had a town to show. Now `stateFact` (`app/lib/explainer.mjs`), which every way of stating a fact ends
+  in, refuses a fact whose subject is no individual, whose object under the `type` property is no class, or whose object under a link is no
+  individual, in words, and the write is undone. A class is added with `explainer.classNamed` (`{ op: 'class', label, subClassOf }` of
+  `/api/town/edit`; the conversation's `add_class`, with `kind_of`): a `Things` row of `Kind` `class`, `IsCarried` true, exactly the row a
+  town file's class is laid as, so it goes out in the town's file again, is a chip on every card, a node on the graph, a class in the OWL and a
+  field of the tables, and the Subclass rule reads its `SubClassOf` on every engine. What the street does with whoever is one is the next rule but one (a Person, a School, a Building, or unknown). A name typed for the object of "is a" is a class there is
+  (by name or id, whatever the case), never a newcomer. `node --test testing/app/discuss.test.mjs` and `testing/tables/tables-engines.test.mjs`
+  (the three engines on a town with a class added) hold it.
+- **The street draws a Person, a School and a Building, each only once the town concludes it; everything else is unknown** (owner,
+  2026-12-19: "we should be able to make the person, school, building the main things that the UI can handle. If it is not any of those
+  things - then it's unknown - but as soon as one of those things can be concluded, then it should show that thing in a house, or as a
+  school or building"; asked whether somebody with a spouse and nothing that concludes Person is in a house: "Unknown until concluded").
+  `Building` is a class of the platform (`Things`), `School` is a kind of it (`SubClassOf`), and Empty building is defined over Building
+  (`ClassDefinitions`: "Buildings are what are empty. And schools are buildings"; its pick needs the Subclass rule, a `PickLinks` row).
+  The street reads `isA` from `/api/town` and guesses nothing: `School` is a school, `Building` that is no School a building beside the
+  schools (named for its narrower class: Library), `Person` or `Student` somebody in a house, and anything else waits in the list of
+  unknowns, whatever is said of it. So a class says what it is a kind of: a town file's class has `subClassOf` (Teacher: Person;
+  Bandstand: Building), and a class anybody adds is a kind of the class `__meta__` `new-class-kind-of` names (Person: "If the isA thing
+  is not a building, then it is a person") unless it is said to be a kind of Building. The Subclass rule concludes the rest, on every
+  engine. Never make the street decide what a thing of an unfamiliar class is, and never draw as a person somebody nothing concludes is one.
+- **The platform's own classes are the build's, in every town** (2026-12-19; `layTownInto` in `app/lib/laytown.mjs`): a town laid over
+  the build (a house opened, a copy handed its town, the tests' fixture) gets this build's rows of `Things` for the classes no town
+  brought (`Kind` class, `IsCarried` not true), whatever its own rows say of them and whether or not it has them, as a town file does.
+  A town saved before the platform had Building is laid with it, and with School as a kind of it.
+- **The street is the first page on it** (`app/public/v2/street/`, served at `/v2/street/`; it was a page of the
+  hand-written model's folder until this date). `plan.js` asks which links hold and who is of which class; it may name
+  a property or a class (it is a page made for this town), never a table.
+- **A town is built on the street without leaving it** (owner, 2026-12-18, on a recording of ASCII Town: "a settings
+  and a plus button here where we can fully do everything we want to with the town right from here ... maybe three
+  pop-ups: one for what is stated, one for what is inferred and one for what is defined"). `app/public/v2/town-tools.js`
+  (`TownTools`) reads what the town offers to change it with from `/api/town` and says each change as an op of
+  `/api/town/edit`: who could join (`waiting`, `joinOp`, `leaveOps`), the three lists (`facts`: stated, follows,
+  defined; they add up to the town's own counts), the picks with what each needs (`picks`, `pickOps`: a property's id,
+  `rule:<RuleId>`, `class:<ClassDefinitionId>`, as `PickLinks` names them; what a kind of fact needs is read from a
+  rule's `AxiomColumn` and `IsRequired` and the tables' Schema rows) and the links a reader may state (`linkable`).
+  It draws nothing. The street draws them: `#street-join` (the plus), the picks inside the gear's box under the
+  street's features (`.ss-picks`; they are no `section`, which the features are), `#town-facts` beside the town's name
+  with `#facts-pop`, and `#link-menu` when one person is dropped on another (`personAt`, on the street or in the list
+  of unknowns). Every word of them is a `TownTexts` row that was there already (`join-*`, `leave-all-*`,
+  `stated-title`, `inferences-title`, `defined-title`, `pick-*`, `link-menu-title`). The graph, the panel and the
+  cards use `TownTools` too since they ask `/api/town` (`v2/graph.js`: `joinable`, `needsOf`, `requiredOf`, `heldBy`,
+  `pickEdits` are calls of it; a link is the pick `rel:<id>` on that page and the bare id in the tools): never a
+  third reading. By the tables' rows a property whose domain is a class (has favorite color: Person) needs Domain
+  and range, on every page. `node --test testing/app/street-builds-a-town.test.mjs`.
+- **What the pages are shown with is rows of the stored rulebook**, moved out of the hand-written model on this
+  date: the street's catalog (`StreetFeatures`, `StreetFeatureGroups`), the panel's groups and connections
+  (`PickGroups`, `PickLinks`: a pick is `rule:<RuleId>`, `class:<ClassDefinitionId>`, a property's id or
+  `setting:<field>`), the words of the pages that show the town (`TownTexts`), and the columns `Rules.Glyph`,
+  `PickGroup`, `AxiomColumn`, `IsRequired`; `ClassDefinitions.SwitchField`, `Badge`, `PickGroup`; `Things.Badge`;
+  `Properties.InverseWording`, `Lineage`.
+- **The build no longer writes the town model's file into the stored rulebook** (the step `townfacts` is gone): the
+  stored rulebook is where a town's facts are, and the model's file, which the owner's editor saves his town in
+  progress into, is never laid over it by a build.
+- **The graph beside a stop, the Town panel and a card are the page `/v2/graph.html`** (`v2/graph.js`; 2026-12-18:
+  they were modes of the fourth tab's page, `sdlaf.html` and `sdlaf.js`, which read the hand-written model and are
+  deleted; an address of before, `sdlaf.html?frame=graph|town|card`, goes to the page). It asks `GET /api/town` and
+  writes `POST /api/town/edit`, and names no table: where a fact is held comes with the fact (`at`: the table, the
+  row's key and the fields that say it holds or is concluded, from the tables' contract), so a mark of the explainer
+  is `dag(at, field)`. What it shows that the old page could not: the conclusions are the tables' (21 on the tests'
+  town where the hand-written model said 15: it never read the domain of has address or has favorite color, nor the
+  mirror of a sibling link), and a kind of link somebody adds is drawn, offered and concluded like any other. What
+  it does not show: how many conclusions each rule drew (the tables count conclusions by table, never by rule).
+  In the page a rule's switch is `input[data-rule="<RuleId>"]`, a class's is `input[data-world="<its SwitchField>"]`,
+  a pick is `rel:<PropertyId>`, `rule:<RuleId>` or `class:<ClassDefinitionId>`, a class chip is `data-class` (stated
+  or concluded) or `data-defined`, a value box `data-value`, the name `data-name`.
+- **The explainer of the town's tables** is `town-tables/explainer/` (the steps `towntablesexplainerdag` and
+  `towntablesexplainertypescript`, served at `/town-tables/explainer/`): what the page's marks open, with the witness
+  computed from the tables' rows as they are (`GET /api/tables/rows`). **It is the explainer of the fields the town has
+  now** (2026-12-19): `town-tables/explainer/` while they are the build's; for any other set of fields (a kind of fact
+  or a class somebody added), `tablesEngine.explainer` has the catalog write one into `.run/tables-engine/<fields>/explainer/`
+  the first time it is asked for (`rulebook-to-explainer-dag`, and `rulebook-to-typescript` for its witness: the layout
+  of the two build steps), and the route `/town-tables/explainer` serves that one. A page's files are never held up by
+  the making (until it is made they are the build's); `stamp.json` waits for it and names it, the explainer takes the
+  newer one in place (its own way of following a build), and `explain()` in `graph.js` lets no mark open, and hands over
+  no rows, before the stamp the page holds is the one served. Until this date every town was explained by the build's
+  formulas over its own rows: behind "Person, concluded" of a newcomer who was one by the domain of a property the
+  conversation had just added, the card said "is person concluded = blank, is person = blank" (owner: "This feels
+  pretty big bug, no?"). `node --test testing/app/explainer-follows-the-town.test.mjs`.
+- **The small i after a fact IS the explainer's mark** (`whyIcon` in `graph.js`, `.why-icon` in `style.css`): the
+  explainer puts its own mark inside the icon and the stylesheet lays it, unseen, over the whole icon, so the icon is
+  what is pointed at. Until 2026-12-18 the icon only sat beside a much smaller mark, and on camera it took the owner
+  four tries to open the card; a card in the street's frame opened nothing, because that frame hid everything of the
+  body but the card (`framed.css`: the explainer's own layers are let through), and a card opened between two looks
+  at the town had no marks until the next look (`fillPop`). A class that is stated says why too. The explainer
+  itself placed a tall card over a cell by a guess of its height, off the bottom of the window: fixed in
+  `rulebook-to-explainer-dag` v2026.12.18.1726. `node --test testing/app/concluded-icons.test.mjs`.
+- **A test asks the town with `testing/app/town.mjs`** (`townOf`, `change`, `ruleIsOn`, `isIn`, `holds`, `linksOf`,
+  `are`, `valueOf`, `townSays`, `showCard`): `GET /api/town` and `POST /api/town/edit`, the pages' own two calls.
+  A new test never asks `/api/sdlaf`. `openPage(...).errors()` (`browser.mjs`) is what a page threw.
+- **A name typed where an individual is wanted** (`objectNamed` on a `state`, a `join`) is somebody in town by that
+  name; else, whatever its case, the portrait nobody wears that answers to it, as that individual wearing it (owner,
+  2026-12-13); else a newcomer by that name. The server decides it (`unwornPortrait` in `server.js`), never a page.
+- **The Rulebook stop is the generated editor on the town's tables** (2026-12-18; `Stops` row `rulebook`, `Form`
+  `tables`; it was the hand-written model's editor). The tables are written from the stored rulebook, so their editor
+  runs on a COPY of them in a folder of the running app's own (`TABLES_EDITOR_DIR`, `.run/<port>/tables-editor`): the
+  generated editor's files (`town-tables/docker`, `town-tables/edit-rulebook.sh`, the build step `towntableseditor`) and
+  the tables as they were when it was last handed them. `./start.sh --tables-editor` starts it (the app does, when the
+  stop or More opens it: `prepareTablesEditor` in `server.js`), on ports 43661 (API), 43662 (UI), 43663 (Postgres), 43664.
+  - **Opened, it is handed the town as it is** (`followTablesEditor`; owner, 2026-12-10: only when somebody goes to
+    it, never after every change). While the tables' fields are the ones it was built from (`.fields-handed` in its
+    folder), its database gets the rows: the Postgres engine's own mirror (`tablesEngine.follower`), in a few
+    milliseconds. When they are not (a kind of fact somebody added is a new table), the tables are written into its
+    folder and it is asked to build again (`POST <its page>/__boot/rebuild`: about 25 s; Docker Desktop does not pass
+    on that the file changed, so it is asked). The look every page makes (`keepEditorLevel`) puts the town back after
+    the editor's own Rebuild. Never hand rows to an editor that was asked to build and has not yet (`building`).
+  - **Its Save rewrites its file, and what that says is taken in** by `takeFiles`, the way a workbook of the tables is
+    (`tables.take`, `saidByTables`): as the next version when nothing is unsaved here; joining the unsaved changes when
+    the editor held those very rows (`editorLevelled.version === ws.version` and it has not built since); and not at
+    all when the town changed here since it was handed it (the reader is told: `file-tables-*` in `PageTexts`). A fact
+    is a row of its property's table (`IsStated`), so a new fact in the editor is a NEW ROW; a rule's switch, a
+    property's place in the ontology and a setting are cells of the one `Reasoning` row.
+  - A stand-in for the editor's rebuilt database must be loaded by the tables' generated reset script, never copied
+    from a template database: the mirror knows a rebuilt table by its new id, and a copy keeps the old ids.
+  - `node --test testing/app/editors.test.mjs` (a stand-in editor and database); the real editor was run end to end by
+    hand on 2026-12-18 (handed the town, a cell and a new row changed in it, saved, taken in over an unsaved change).
+- **The hand-written model is gone (2026-12-18)**: `town-model/`, `app/lib/sdlaf.mjs`, `app/lib/town-ontology.mjs`,
+  `FactPatterns`, every `/api/sdlaf` route, the model's workspace, engines, file and database in `server.js`
+  (`SDLAF_*`), the fifth tab's page (`owl.html`), the school office page, and the tests of the model itself
+  (`two-rulebooks`, `office`, `town-ontology`, `rule-order`, `stored-rulebook-is-the-town`, the model form's LinkML,
+  `testing/ontology/test_town_*.py`). There is ONE rulebook that is written by hand, the stored one; the town as tables
+  is written from it by the platform. The sections further down that describe the model ("The town model is the whole
+  truth", "Four tabs, four sides of one town, and the SDLAF model", and every mention of `FactPatterns`, `sdlaf.js`,
+  `/api/sdlaf`, `Reasoning`/`Individuals` as the model's tables, `town.level()`) are history: they say how a thing
+  came to be, never how it is. How it is: a page asks `GET /api/town` and writes `POST /api/town/edit`; a test uses
+  `testing/app/town.mjs`; a town is laid over ONE file (`layTown({ hubPath, town })`); Save, Make v1 and a version
+  concern the stored rulebook's rows alone (`unsavedTotal` is its changed rows); `tools/set-rounds.py` writes the
+  stored rulebook's rounds only (the tables' transitive rule is a closure).
+- **The copy's image carries the town's tables** (`town-copy/Dockerfile`, `Dockerfile.dockerignore`, `entrypoint.sh`):
+  `town-tables/` is let in, its TypeScript is compiled while the image is built, ONE database is loaded (the app makes
+  the tables' schema in it), and the TypeScript compiler stays in the image (`effortless-typescript/node_modules`),
+  because a town handed to a copy may have kinds of fact the build's town has not: its tables then have other fields,
+  and the app compiles the engine the catalog writes for them.
+- **The classes the stored rulebook defines are in its OWL, and held to HermiT** (`ClassDefinitions` rows; the tool's
+  `ontology_owl.to_owl`, `defined_by_rows`). Each is written as the `owl:equivalentClass` it is; the number a
+  definition takes from a setting (`MinCountFrom`) is pinned at the setting's value; the individuals are declared
+  `owl:AllDifferent`, because a least number counts them (without it HermiT finds no big school); a closed-world
+  count (Empty building) is left out, since OWL cannot conclude absence.
+  - **The file the OWL stop shows, the download, the build's `ontology/` file and the published namespace all say
+    them** (since `rulebook-to-ontology` v2026.12.18.2217). The one file that does not is the one HermiT is asked to
+    hold the RULES against (`switched`: Ask HermiT): a definition is no rule with a switch.
+  - **Read back, the file is the same rows** (`from_owl`, `_definitions_of_the_file`, `_lay_definitions`). A number
+    edited in the file is the town's SETTING changed (`Graphs.BigSchoolMinSize`): the row goes on taking its number
+    from the setting. A definition taken out of the file is its row removed; one changed is its row changed; a
+    closed-world row, which the file never held, stays; a file that names no definition says nothing about them.
+  - `testing/tables/platform.py defined` asks HermiT who is of each class, and `town-tables.test.mjs` holds the tables
+    to that on the committed town at settings 1, 2, 3 and 5 and on every built-in town. `owl.test.mjs` holds the file
+    and the way back in the running app.
+  - **The tables hold the definitions as rows too, and written back as OWL they say them** (since
+    `rulebook-to-ontology` v2026.12.18.2326): the generated tables have a `ClassDefinitions` table, the rows the
+    stored rulebook has (a number from a setting is `Reasoning.<setting>` there), and `rulebook_to_ontology.forms` on
+    the tables writes the same file as on the stored rulebook: the same ontology, triple for triple, definitions
+    included (`town-tables.test.mjs`). The fields that compute a defined class are written from those rows when the
+    tables are written; a definition edited in the tables (a workbook, the editor) comes back as the stored
+    rulebook's row changed, and the tables are then written again. The way to the tables itself asks for the file
+    without them (`forms(definitions=False)`): the definitions are handed over as rows, never as OWL to read again.
+- **`node --test testing/tables/town-tables.test.mjs`** holds it: `town-tables/` is what the platform writes from the
+  committed rulebook; on the committed town, with the rules as stored, every rule on and each rule off, the tables'
+  engine concludes what the stored rulebook's engine concludes and counts the same; owlrl concludes the same and the
+  tables written back as OWL are the same ontology; the defined classes are what HermiT concludes from them at every
+  setting; and the same on each built-in town, whose tables are written and compiled for it (that last test calls
+  the catalog and takes a few minutes). The tool's own tests (`Versioned-Stable-SSoTme-Tools`,
+  `rulebook-to-ontology/tests/test_reasoning.py`) hold the formulas to owlrl and HermiT on random ontologies.
+- **A step's folder is never named after a conformance substrate** (`xlsx`, `owl`, `python`...): `owl.test.mjs` refuses
+  it, because the harness would grade that substrate against this project. The tables' workbook is `workbook/`.
+- **A carried kind of link gets its rules in the tables**: there every property is a table like any other, so a
+  symmetric kind somebody brings is mirrored once it is switched into the ontology. The stored rulebook's own engine
+  still concludes nothing for a carried kind (it has no candidate rows); where the two differ, the tables are right.
+
 ## What this project is
 
-Jessica Talisman's interactive South Park Ontology Explainer
-(https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, companion to her
+Jessica Talisman's interactive ontology explainer
+(https://jessicatalisman.substack.com/p/what-is-an-ontology, companion to her
 article https://jessicatalisman.substack.com/p/what-is-an-ontology), rebuilt on one
 rulebook: `effortless-rulebook/effortless-rulebook.json`. The page in
 `app/` looks and behaves like hers and can be computed by three interchangeable engines
@@ -88,7 +394,7 @@ rulebook tools: an admin over every table, Save as versions (version 1 is the ru
 and import, the generated rulebook editor, the explainer, and live conformance between the
 engines. The README is the user-facing account; this file is how to work on it.
 
-## Her page is the reference
+## Tests, and what you may do on this machine
 
 **The tests run on demand, not after every change** (owner, 2026-11-29: "We don't need to run the app
 tests on every change. The tests can be on demand, or when needed."). Run the one test that covers what
@@ -102,13 +408,12 @@ with `./start.sh` in the foreground (a detached one is refused by Postgres.app).
 restarted it. Until this date this file said never to test while the owner was using the app, and a session waited
 on him. This is about this machine only: a published stage is production and needs his yes.
 
-- `node testing/her-app/compare-app-with-her-app.mjs --engine=all` runs her whole page
-  script against a stub document and this project's real server side by side, gives both
-  the same random clicks (including names and values the rulebook has never seen), and
-  fails on the first screen that differs, once per engine. Run it when a change could make
-  her page and this one differ.
-- `node testing/her-app/compare-with-her-app.mjs` runs her reasoner and the Postgres views
-  through 224 fact-and-rule states.
+**An app a session starts has no chat** (2026-12-19). `./start.sh` run from a session's shell has no `ANTHROPIC_API_KEY`
+(the owner's terminal has it; a session never reads or sets it), so Discuss answers "ANTHROPIC_API_KEY is not set": that
+day a session restarted the owner's app while he was using the chat, and he had to start it again himself. `start.sh`
+says so when it starts without the key. When the owner is using the app, tell him the code is in and let him restart it
+from his terminal; restart it yourself only for your own checks, and say that its chat is off until he starts it.
+
 - `node --test testing/app/app.test.mjs` covers what her page cannot do (admin edits, Save,
   the candidate generator), on each engine, and the Excel round trip (export, edit one cell,
   import) through the catalog's `rulebook-to-xlsx` and `xlsx-to-rulebook`.
@@ -129,18 +434,13 @@ on him. This is about this machine only: a published stage is production and nee
 - `node --test testing/app/admin-page.test.mjs` drives the admin page itself in headless Chrome
   (`testing/app/browser.mjs`): what a person does with the mouse, not only what the API accepts.
   A page behaviour that broke goes there.
-- `node --test testing/app/two-rulebooks.test.mjs` holds the SDLAF model to this rulebook (see
-  "Four tabs, four sides of one town"), and `node --test testing/app/town-page.test.mjs` drives the model's
-  page in headless Chrome.
-- The tests download her page each time, so they also report when her page changes. When
-  her page and the rulebook disagree, the rulebook is wrong until shown otherwise: read
-  her page's script (one inline script) before changing a rule.
+- (`two-rulebooks.test.mjs` held the hand-written model to this rulebook until the model was deleted on 2026-12-18; what holds the
+  town's tables to this rulebook is `testing/tables/town-tables.test.mjs`.)
 - The app tests use databases of their own and a temporary copy of the rulebook
-  (`RULEBOOK_PATH`). `erb_talismans_southpark_ontology_test` is loaded from the build, and each
+  (`RULEBOOK_PATH`). `erb_talismans_towns_test` is loaded from the build, and each
   app a test starts runs on a copy of it named for its port (`freshDatabase` in
   `testing/her-app/lib.mjs`): the app keeps its versions in its database, so two apps on one
   would number each other's Saves. `loadDatabase` makes one again the way a build does.
-  `compare-with-her-app.mjs` writes the project's own database directly: stop the app before running it.
 
 ## The app holds no rules, on any engine
 
@@ -169,7 +469,7 @@ on him. This is about this machine only: a published stage is production and nee
 - **An answer is laid over the rows it was computed from** (2026-12-13). `townView` (`server.js`) reads the stored rows and asks the
   request's engine for everything else; Postgres takes a second and the rules engine longer, and the pages ask every few seconds, so
   a change can land while the engine works. The rows read afterwards then held a row the answer had never seen, and the street said
-  in red "The engine computed no row Shelly|attends|SouthParkElementary of Enrollments". When the workspace's `version` moved while
+  in red "The engine computed no row Tessa|attends|BremenElementary of Enrollments". When the workspace's `version` moved while
   the engine worked, the engine is asked again. A new route that lays an engine's answers over stored rows does the same.
   `node --test testing/app/answers-are-for-the-rows.test.mjs` holds it on Postgres and on the rules.
 - **Readings of Postgres that overlap are one reading** (2026-12-13). Postgres keeps no answer: every asking reads every view (43 of
@@ -179,16 +479,16 @@ on him. This is about this machine only: a published stage is production and nee
   (the workspace's `version`); when it ends nothing is kept. Never turn that into an answer kept between askings.
   `node --test testing/app/postgres-reads-are-shared.test.mjs`.
 - **Her page's record summary stands when its subject has left town** (2026-12-13). `recordSummary` (`lib/explainer.mjs`) summarises
-  what is stated about the thing `PageTexts` `record-subject` names (Stan). Anybody can leave town now, Stan too; with him gone it
+  what is stated about the thing `PageTexts` `record-subject` names (Donny). Anybody can leave town now, Donny too; with him gone it
   threw, so tab 1 had nothing to show and the conversation's `describe_town` (which reads that page) answered with an error about
-  Stan: an assistant asked to build a town from nothing said so on camera. Nothing is stated about somebody who is not here, and the
+  Donny: an assistant asked to build a town from nothing said so on camera. Nothing is stated about somebody who is not here, and the
   summary says that in its usual words. `node --test testing/app/discuss-empty-town.test.mjs` (the model is stood in for).
 - **While the app runs, its databases hold the app's rows, not the file's.** A build's database
   step and any reset drop a project's tables and load them from the rulebook file. The Postgres
   engine sees that a table it filled is no longer the one there (`filled` in `engines.mjs`) and
   mirrors the live rows again; until 2026-11-28 it went on answering for the file's rows, without
   a word. So anything that needs the file's rows in a project's own database
-  (`compare-with-her-app.mjs`, a conformance grade) still needs the app stopped; the tests keep
+  (a conformance grade) still needs the app stopped; the tests keep
   databases of their own.
 - Do not add another way to run a substrate, compare values, or write the rulebook.
   TypeScript is computed by the SDK's own `evaluate()`, which is the same computation
@@ -265,9 +565,8 @@ each marked as ours wherever it shows:
   comparison with her page reads that list.
 - **`isAncestorOf`**: transitive, with `isParentOf` a subproperty of it. Her grandparent chain is
   untouched.
-- **`Vocabularies` and `VocabularyLinks`**: a term her own Turtle model defines is written with her IRI
-  (Relation `is`); every other term is in this ontology's own namespace (`__meta__` `model_namespace`,
-  served from `docs/ns/southpark/` by GitHub Pages) and may be linked to schema.org, FOAF or
+- **`Vocabularies` and `VocabularyLinks`**: every term is in this ontology's own namespace (`__meta__` `model_namespace`,
+  served from `docs/ns/towns/` by GitHub Pages) and may be linked to schema.org, FOAF or
   RELATIONSHIP by a row whose `Relation` is the predicate. Before adding a link, read the outside
   term's own definition and check which way it points. RELATIONSHIP's family terms (`parentOf`, `childOf`,
   `grandparentOf`, `ancestorOf`) are NOT linked: the vocabulary words them from opposite sides, so whichever
@@ -285,12 +584,12 @@ is asked the same questions.
   the request's engine's `IsInEffect`, the way `concepts.mjs` hands the mapping its rows, and an import ends in
   `concepts.load` (`ws.replaceAll` and `syncCandidates`): one store. Never write Turtle in the app, and never parse it there.
 - **Three places hold the same file**: `ontology/effortless-rulebook.ttl` (the build step `ontologytoowl`),
-  `docs/ns/southpark/southpark.ttl` beside `index.html` (what answers at the ontology's namespace IRI, served by
+  `docs/ns/towns/towns.ttl` beside `index.html` (what answers at the ontology's namespace IRI, served by
   GitHub Pages: `python3 tools/publish-namespace.py` after a build that changed a thing, property, axiom, link or
   stated fact), and the app's download from the live rows. `testing/app/owl.test.mjs` fails when the first two are
   not the export of the committed rulebook.
-- **Her terms keep her IRIs; ours are never coined in her namespace.** `VocabularyLinks` Relation `is` says a term
-  IS her term. A thing or property a reader adds is in this ontology's own namespace (`__meta__` `model_namespace`).
+- **Every term is in this ontology's own namespace** (`__meta__` `model_namespace`), a reader's own included. `VocabularyLinks`
+  Relation `is` still says a term IS an outside term, for a town that brings one; version 1 has no such row.
 - **The import is the whole ontology**: what the file does not name goes, and what the model cannot hold refuses
   the whole file. It arrives as unsaved changes, like an Excel import, so it can be reviewed and discarded.
 - **Ask HermiT** (`POST /api/owl/check`, `orchestration/owl_reasoner.py`): the export with only the axioms of the
@@ -301,7 +600,7 @@ is asked the same questions.
   those links here and asking again.
 - **Where there is no Docker (a published site) HermiT runs as a Java process** (2026-12-07): the runner
   (`take-test.py`, `_robot`) fetches a private JRE (Temurin 17, from Adoptium) and the pinned `robot.jar` (v1.9.11,
-  sha256 checked) once into `southpark-robot/` of the temporary folder and runs ROBOT on it; the first Ask HermiT
+  sha256 checked) once into `towns-robot/` of the temporary folder and runs ROBOT on it; the first Ask HermiT
   there takes the download. Docker stays the way wherever it is installed with the image (`ROBOT_FORCE_LOCAL=1` takes
   the Java one, for a test). It needs the stage to reach github.com and api.adoptium.net.
 - `node --test testing/app/owl.test.mjs` (the file out and back in) and `node --test testing/app/owl-reasoner.test.mjs`
@@ -326,7 +625,7 @@ this date the Excel export and import were written out three times, once per for
 - **A formula is carried, never translated**: LinkML has no lookup across classes and no aggregation, so each
   derived field is an attribute with `erb:formula` and `erb:fieldType`. Do not ask the tool for `equals_expression`:
   a formula translated in part would be a fourth engine that nothing grades.
-- `linkml/` (and `talismans-southpark-sdlaf/linkml/`) is the build step `rulebooktolinkml`: the schema alone
+- `linkml/` (and `town-model/linkml/`) is the build step `rulebooktolinkml`: the schema alone
   (`-p data=none`), a build output.
 - `node --test testing/app/linkml.test.mjs` holds the three forms and the header's controls.
 
@@ -361,7 +660,7 @@ them there. See "Two forms of one rulebook" in the README.
   per field, the module's own columns first), with the ontology's attributes as further
   columns. Rows about other tables and fields are the mirror; the mapping reads only the rows
   of classes, properties and property columns.
-- **The concept rulebook is also a file**, `concept-rulebook/talismans-southpark-ontology-concepts.json`:
+- **The concept rulebook is also a file**, `concept-rulebook/talismans-towns-concepts.json`:
   a build output (the `concept-rulebook` step runs `scripts/extract-concept-rulebook.py`): the
   concept form of version 1, which Make v1 also writes (Save never does). An editor's Save of it
   that the app takes in is the next version, in the database; `conceptFileVersion` in `server.js`
@@ -386,12 +685,17 @@ them there. See "Two forms of one rulebook" in the README.
 
 ## The town model is the whole truth; her ontology is one projection of it (2026-12-02)
 
-Owner, 2026-12-02: "the town model is the whole truth". Tab 4's town model (`talismans-southpark-sdlaf/`) says what
+> **2026-12-18.** What follows describes the model that was written by hand. In the running app the direction was
+> always the other way round: what is saved is the ontology-form rulebook, and this model's rows are re-made from it.
+> The model is being replaced by tables the platform writes from the stored rulebook: see "One stored rulebook; the
+> town as tables is written by the platform" above.
+
+Owner, 2026-12-02: "the town model is the whole truth". Tab 4's town model (`town-model/`) says what
 each of its tables and fields is in the ontology, in its own `ERBTables` and `ERBFields` rows (Parenthoods is the
 property isParentOf with the inverse isChildOf, a subproperty of isAncestorOf and disjoint with isSpouseOf; Marriages
 and Friendships are symmetric; Grandparenthoods is the chain; Ancestries is transitive; the grade and role records
 state their rows switched on). Its build step `rulebooktoontology` runs the catalog tool `rulebook-to-ontology`,
-which writes `talismans-southpark-sdlaf/ontology/` (OWL, SHACL, both forms, and the tool's runtime).
+which writes `town-model/ontology/` (OWL, SHACL, both forms, and the tool's runtime).
 `testing/ontology/test_town_is_her_ontology.py` holds that the town's OWL contains every triple of her ontology's
 (`ontology/effortless-rulebook.ttl`); what the town says beyond it is named in the test (today: `hasAge` is
 functional, one cell). `testing/ontology/test_town_big_school_hermit.py` holds the big school's OWL definition to HermiT
@@ -405,7 +709,7 @@ the town: each makes its `Edits` on a copy and asks both readings. Its words are
 `node --test testing/app/town-ontology.test.mjs` holds it.
 
 **The town's file is where the facts come from.** The project's build starts with the step `townfacts`
-(`talismans-southpark-sdlaf/tools/sdlaf-to-ontology.mjs`): her ontology rulebook's facts, cast and rule switches are
+(`town-model/tools/sdlaf-to-ontology.mjs`): her ontology rulebook's facts, cast and rule switches are
 written from the town file before anything is built from it. The app's first look (`firstLook` in `server.js`) lays
 the town file's facts over the rows before the first answer: when the two files are level nothing changes; when the
 town says more, her ontology follows, as version 1. While the app runs, an edit on any tab is the same facts in both
@@ -425,12 +729,9 @@ field of the class Student, SubClassOf Person.
 that whoever attends, or has a grade level or a role, is a Person; this rebuild's concludes Student ("on OUR end we
 want to just BASICALLY search/replace person<->student - since that just tells the story better"), and Person is
 only stated (or concluded from Student by the Subclass rule). `Properties.DomainClass` of attends, hasGradeLevel and
-hasRole is Student; tab 1's footer says so (`PageTexts` footer-swap). Every test that checks against her LIVE page
-makes the same swap on our side before comparing, in one helper per language: `withStudentDomain` in
-`testing/her-app/lib.mjs` (her script) and `her_turtle_as_rebuilt` in `../../scripts/tests/test_ontology_owl.py`
-(her Turtle model). Never compare with her page without it, and never put Person back as the domain. In the town,
+hasRole is Student; the Graph stop's footer says so (`PageTexts` footer-swap). Never put Person back as the domain. In the town,
 the range check's SHACL shape targets the domain class, and nobody is stated a Student, so the case "A school nobody
-said was a school" says Stan is one first.
+said was a school" says Donny is one first.
 
 **Drag and drop on tab 4's graph.** Drop one person on another and pick what links them (a link pattern of
 `FactPatterns`); click a stated link to change it or take it away. Each is a `town.edit`, stated as her facts.
@@ -438,7 +739,7 @@ Its words are the town's `PageTexts` (`link-*`). `testing/app/town-ontology.test
 
 ## A town is a complete snapshot, and nothing of it is in the browser (2026-12-14)
 
-`SAAS-PLAN.md` is the design of South Park as a service (a town per signed-in person, each a list of snapshots) and says what is built. Its first rule is in
+`SAAS-PLAN.md` is the design of towns as a service (a town per signed-in person, each a list of snapshots) and says what is built. Its first rule is in
 force now: **what belongs to the town is rows, never browser storage.** What the street draws (each `StreetFeatures` row names its `SwitchField`), the speed of
 its day (`StreetSpeed`) and its note (`StreetNoteIsClosed`) are fields of the one world row of both rulebooks (`Reasoning` in the town, `Graphs` in the
 ontology, same names), carried by `streetFields` in `app/lib/sdlaf.mjs` the way a setting is: an unsaved change, in every version, undone by Undo. This reversed the owner's rule of 2026-12-13 (the street's settings in `localStorage`, `Workspace.apart`, not versioned); those keys and that code are gone. A
@@ -508,7 +809,7 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
   every 15 s; `GET /api/copies/mine` and `touch {active: false}` only ask. One nobody has done anything in for `TOWN_COPY_IDLE_MS` (thirty minutes) is
   closed, its saves kept first; its status carries `offInMs`, the countdown beside Stop (`boot-off-in`). `POST /api/copies/mine/start|stop|restart` are home's buttons. With neither command set, a house opens in the site's own
   rows, as before.
-- **An admin's towns run in the site itself, on every stage, Dev included; a member's in an engine of their own, Dev included** (owner, 2026-12-15: "ej and admin on dev run it locally - but make stan a user that opens up the external engine like it does on production"; `SITE` in `server.js`). The sign-in reads its session only under `/api`, so for a page the front reads it from the seed's own cookie with the seed's `readSession` (without it `/v2/` sent a signed-in admin home: "The town is not opening"): an admin passessuch a person passes the front's gate to every page
+- **An admin's towns run in the site itself, on every stage, Dev included; a member's in an engine of their own, Dev included** (owner, 2026-12-15: "ej and admin on dev run it locally - but make donny a user that opens up the external engine like it does on production"; `SITE` in `server.js`). The sign-in reads its session only under `/api`, so for a page the front reads it from the seed's own cookie with the seed's `readSession` (without it `/v2/` sent a signed-in admin home: "The town is not opening"): an admin passessuch a person passes the front's gate to every page
   and route, a house is laid into the front's own rows in memory (`layHere` with `files: false`, over `layTownInto`; the files stay the build's), and the
   front's header knows it (`/api/frame` `copy.site`: its logo pulls the saves and goes home). `siteOrCopy` gives SITE and a copy the same five operations,
   so a house is opened, kept and parked the same way wherever it runs. **The templates are the admins' towns, each at its newest version**
@@ -539,7 +840,11 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
 - **Build this project with `tools/build.sh`, never a bare `effortless build`** (2026-12-15). A build's last step drops and reloads this machine's
   database, and the people who joined, their towns and every saved version exist ONLY there. The script copies those three tables out first (with a
   `pg_dump` of the server's own version: Homebrew's older one refuses, which is how two towns and eight versions were lost that day while the build ran
-  on), stops before building if the copy fails or is empty, builds, and puts them back. Push with `tools/push-with-loops.sh`: it pushes the Loops branch and keeps its one pull request into main open; main takes it only by "Squash and merge" (the only merge GitHub offers here since 2026-12-15). Never push the branch to main.
+  on), stops before building if the copy fails or is empty, builds, and puts them back. Push with `tools/push-with-loops.sh`: it pushes the Loops branch and keeps its one pull request into main open; main takes it only by "Squash and merge" (the only merge GitHub offers here since 2026-12-15). Never push the branch to main. **And there is no building one step**: `effortless build -id <step>` ran EVERY step, the database's reset with it
+  (2026-12-18: a session meant to regenerate two files of `postgres-bootstrap/` that way and wiped this machine's three towns and eight
+  saved versions; they were put back from the copy `tools/build.sh` had made ten minutes earlier, `$TMPDIR/towns-saved-<time>.sql`).
+  Whatever the change, the only command is `tools/build.sh`; in the town model's folder a bare `effortless build` is safe (that
+  database holds nothing of anybody's).
 - **The image is the working tree at the time it was built**: rebuild it (`docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .`) after a
   project build or a change to the app, or a copy runs yesterday's pages.
 - Tests: `town-copy.test.mjs`, `front.test.mjs`, `held-to-rls.test.mjs`. They use ports 438xx.
@@ -547,7 +852,7 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
 ## The tests have a town of their own (2026-12-14)
 
 Version 1 is whatever town was last made the starting point (on 2026-12-14 the owner made a six-individual town version 1, and about thirty tests that
-expected Marvin failed). A test of how the app BEHAVES starts from `townHub()` / `townModel()` (`testing/her-app/lib.mjs`): `testing/fixtures/full-town.json`
+expected Otto failed). A test of how the app BEHAVES starts from `townHub()` / `townModel()` (`testing/her-app/lib.mjs`): `testing/fixtures/full-town.json`
 (her eight individuals, every rule on) laid over the COMMITTED build's two rulebook files by `app/lib/laytown.mjs`, the same function a copy of the site is
 handed its town by. `startApp` uses it by default. `committedHub()` / `committed(path)` are only for a test ABOUT the committed files (the README's counts,
 the files being level, what is published). A field added since the fixture was made keeps the build's own value. Never point a behaviour test at version 1.
@@ -598,7 +903,7 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   about 70 px), the graph's row takes the rest (`minmax(0, 1fr)`, the svg 100% of it, no `max-height`), and the page does not scroll unless the frame is under
   420 px (`testing/app/graph-bottom.test.mjs`); the picture is still sized by its width (its viewBox is as wide as the layout), so the room it gains is under it,
   for a person dragged lower. **What follows is resizable** (the bar down its
-  edge, `.follows-bar`, kept as `southpark.follows`; double-click puts it back) and starts wide enough for most of
+  edge, `.follows-bar`, kept as `towns.follows`; double-click puts it back) and starts wide enough for most of
   its lines on one line. **In a frame taller than wide** (4:5 or taller: a phone, the vertical shorts; owner,
   2026-12-12) the graph is across the top, the lists under it and the rule switches at the bottom (`v2/framed.css`;
   `testing/app/graph-portrait.test.mjs`). **Who is picked stands out** (the rest step back, their links are strong, nobody wears a
@@ -615,7 +920,7 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   People tab's own card, not modal; Close, Escape or a click outside closes it); whoever no link names waits under
   the picture; the how-to is the one pop-up (`body[data-pop-open]`; never `data-pop` on the body: the buttons carry
   that). **The two sides of a stop are resized by the bar between them, and either can have the whole page**
-  (`stops.js`: kept in the browser as `southpark.stops.split`, so the next stop is the same). **The Postgres stop is the town's whole model**
+  (`stops.js`: kept in the browser as `towns.stops.split`, so the next stop is the same). **The Postgres stop is the town's whole model**
   (`TABLES`: `?frame=tables`): one table at a time, and a candidate row is listed only when a fact pattern of its
   table marks it (`tableView`). Both are the town page itself with a mode, never a copy, and neither changes tab 4
   of the previous app; their looks are in `v2/framed.css`, their words in the town's `PageTexts`.
@@ -630,23 +935,23 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   There is no settings page: More is where the settings are.
 - **A page that is no stop and no tab stays in the app it was opened from** (the versions, a file, starting an
   editor; owner, 2026-12-09: the versions page opened from a stop wore the previous app's header). The header
-  remembers the app and the stop for the browser tab (`southpark.at` in `sessionStorage`); with nothing remembered
+  remembers the app and the stop for the browser tab (`towns.at` in `sessionStorage`); with nothing remembered
   such a page is the line of stops, and under `/v1/` it is the previous app. Its Back goes to the stop, or the tab,
   it was opened from.
 - **A table editor inside a stop gives the rows the room** (owner, 2026-12-09; `?frame=editor` on the ontology
   form and the concept form: `compactEditor`, `rowOf` and `binCell` in `admin-shared.js`, the last section of
   `v2/framed.css`). No paragraph over the rows (a table's description is its name's hover); the name, the filters and
   Add a row are one line; a bin ends each row; three switches lead the tools, kept in the browser
-  (`southpark.editor`): the list of tables, the card of what the table is, the key column (which also shows while a
+  (`towns.editor`): the list of tables, the card of what the table is, the key column (which also shows while a
   row is added). Each switch is named by what it switches (the list's and the card's own labels, the key field's
   name), so they need no words of their own. The same pages as tabs of the previous app are as they were.
 - **Text on a stop is shown as code** (`v2/code.js`, `CodeView`: Turtle, YAML, JSON coloured by what each piece
   is; `read` for a text that is read, `edit` for a textarea, which keeps its id and value over a coloured sheet).
   A new text view uses it; never a bare `<pre>` or `<textarea>`.
-- **South Park (stop 1; the Bespoke App, then Schooling, on 2026-12-10, when the owner made it the first stop and named it for the town; StopId `southpark`) is South Park Street** (2026-12-10; `talismans-southpark-sdlaf/street/`, served at
-  `/sdlaf-model/street/`: a page of the model's own, like the office, so it may name the model's tables). It does something
-  with the town other than edit it, and everything it does is client-side orchestration of facts the model already says
-  (`GET /api/sdlaf`): `plan.js` decides who lives with whom (spouses together; every child lives with their parents, at a school or not
+- **The street (stop 1; the Bespoke App, then Schooling, then named for the first town from 2026-12-10 to 2026-12-17; StopId `street`) is the town's street** (2026-12-10; `app/public/v2/street/`, served at
+  `/v2/street/` since 2026-12-18: a page made for this town, so it may name a property or a class, and no table). It does something
+  with the town other than edit it, and everything it does is client-side orchestration of facts the town already says
+  (`GET /api/town`: see "One stored rulebook"; what follows names the hand-written model's fields where it was written before that date): `plan.js` decides who lives with whom (spouses together; every child lives with their parents, at a school or not
   (owner, 2026-12-10); everybody else has a house of their own) and `street.js` runs the day (who walks, who rides the
   school bus when `IsBigSchool` says the school is big, back home in the afternoon). It states no fact and holds no rule of the
   ontology: a place somebody attends that is not known to be a school yet is no house and no school, and is said so. A change
@@ -660,11 +965,11 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   (`drag` in `testing/app/browser.mjs`). The graph beside a stop wears the same badges (see "The street's badges on the graph"); the cards
   of the town page do not yet.
 - **Who lives where on the street (2026-12-10; priorities 2026-12-13)**: `plan.js` joins, in this order of priority: **the physical address a person says** (owner, 2026-12-13, which REPLACES "spouses always": "the house NUMBER overrides everything else. No house numbers then get matched with the same housing arrangements that currently drive the town. But it means that we can put anyone in the same house by just explicitly setting their address": whoever says the same address, in the same words, lives in one house, married or not; two spouses who say two addresses live in two houses, and a join that would put two addresses in one house is never made), then **spouses** (a spouse who says none lives at the address of the one who does), then each child who says no address of their own to a parent, except a child who is a parent too (so a grandparent lives alone); a child whose parents live in two houses is `shared` between them and the street picks the house at random at every layout and every new day. Parents do not walk children to school (removed in c28dd105): a child who walks, walks alone.
-- **The park, the juggler, the fights and the rules (2026-12-13)**: to the right of the houses (after the stop's note) the street has a playground of its own (`L.park`, class `park`). **Every afternoon**, when the bell goes, everybody who has a friend (`plan.friends`: friends both ways, or one way mirrored by the Symmetric rule) walks to it (`L.players`: from the school's front if they go to one, from the house if not), plays there (`playAt`, the same swings, slide and seesaw as a school's yard), and walks home from it before home time: the bus does not take them, and the walks are made quicker when the park is far, so there is always time to play. **The juggler** (`isJuggler` said true: a third property of a person, made like the other two) goes instead to the spot just right of the playground (`L.juggleSpot`), puts on a clown hat (`.clown`) and juggles three balls (`.balls`), and ignores their friends (a friend who juggles is no playmate). **Siblings** (`plan.siblings`: `is sibling of` said, from either end) who live in one house fight each night: they shake and a cloud of dust and stars (`.fight`, `street.fights()`) is over the pair. A school or any other building has the edit pencil a person has (`structurePencil`: it opens that individual's card). **The rules are switched under the street** (`#rules`, `rulesRow`: FactPatterns kind switch, the same edit of the world row as the graph's own switches), so the street mirrors the graph's rules; the graph's lists of stated and concluded facts are not mirrored. The stop's note ("1 South Park ...") starts closed (version 1 says `StreetNoteIsClosed` true, and a town that says nothing has it closed; owner, 2026-12-16) and opens from its ?; open it is yellow with an x; closed it is a yellow ? in the scene's top right corner, just left of the clock and the full-screen button (`#words-open`; owner, 2026-12-13), the town's `StreetNoteIsClosed`, and the note's slot in the row of houses is gone.
+- **The park, the juggler, the fights and the rules (2026-12-13)**: to the right of the houses (after the stop's note) the street has a playground of its own (`L.park`, class `park`). **Every afternoon**, when the bell goes, everybody who has a friend (`plan.friends`: friends both ways, or one way mirrored by the Symmetric rule) walks to it (`L.players`: from the school's front if they go to one, from the house if not), plays there (`playAt`, the same swings, slide and seesaw as a school's yard), and walks home from it before home time: the bus does not take them, and the walks are made quicker when the park is far, so there is always time to play. **The juggler** (`isJuggler` said true: a third property of a person, made like the other two) goes instead to the spot just right of the playground (`L.juggleSpot`), puts on a clown hat (`.clown`) and juggles three balls (`.balls`), and ignores their friends (a friend who juggles is no playmate). **Siblings** (`plan.siblings`: `is sibling of` said, from either end) who live in one house fight each night: they shake and a cloud of dust and stars (`.fight`, `street.fights()`) is over the pair. A school or any other building has the edit pencil a person has (`structurePencil`: it opens that individual's card). **The rules are switched under the street** (`#rules`, `rulesRow`: FactPatterns kind switch, the same edit of the world row as the graph's own switches), so the street mirrors the graph's rules; the graph's lists of stated and concluded facts are not mirrored. The stop's note ("1 Bremen ...") starts closed (version 1 says `StreetNoteIsClosed` true, and a town that says nothing has it closed; owner, 2026-12-16) and opens from its ?; open it is yellow with an x; closed it is a yellow ? in the scene's top right corner, just left of the clock and the full-screen button (`#words-open`; owner, 2026-12-13), the town's `StreetNoteIsClosed`, and the note's slot in the row of houses is gone.
 - **The picks are three kinds of thing, told apart and CONNECTED (2026-12-13; owner: "the RULES and properties and classes are all totally mixed together ... Inverse is a parent of certain property. Symmetry of others")**: inside each group, bands Links (round pills, with a glyph badge for each rule that acts on them), Rules (square tabs: glyph, name, and a line built from rows, "is parent of ⇄ is child of", "is grandparent of = is parent of ∘ is parent of") and Works out (dashed equations: "Big school ≡ School with ≥ 2 Student that attends it"). All of it is derived: a rule acts on the links whose axiom row (`ERBTables`, one row per table, named for its first link by `OntologyLabel`; a property with no table of its own contributes only `IsSymmetric`) has the rule's `AxiomColumn` set, and the other end of its line is the value in that cell; a class reads its `ERBFields` OWL definition; what no column states is a `PickLinks` row (`produces`, `counts`, `reads`, `needs`); `FactPatterns.RuleGlyph` is the mark. A rule is ticked in ONE place (its group); another group it also acts on shows a dotted ghost line that jumps to it. Ticking a pick switches on everything it needs, in one change (`requiredOf`: a friend link brings Symmetric, At a big school brings Big school, which brings attends and Domain and range); a pick that a ticked pick needs is LOCKED, and its hover says by whom. Pointing at or focusing a pick keeps what it is connected to at full strength (`relatedOf`, `data-pick`/`data-related`). `testing/app/town-panel.test.mjs`.
 - **A computed field never carries a switch of the pages (2026-12-13; owner: "if it is a school, with 5 students, and only 2 are needed, then it is a big school ... the UI is the thing that should be checking what is and is not on")**: `Individuals.IsBigSchool`, `AttendsBigSchool` and `IsEmptyBuilding` are computed from the facts and the setting (`BigSchoolMinSize`) alone, whatever any switch says. The switch cells (`Reasoning`/`Graphs` `BigSchoolIsOn`, `BigSchoolStudentIsOn`, `EmptyBuildingIsOn`, named by the `defined` FactPatterns rows' `SwitchField`) stay as stored data, so a version remembers them, and are read ONLY by the pages: `classOn` in `sdlaf.js` (cards, the graph's marks, What is defined) and `shows()` in `street/plan.js` (the BIG sign, the bus, the EMPTY sign). Still baked into computed fields, and the same shape of problem: `Statements.IsInEffect` reads `PropertyIsOutOfOntology`, and `project()` drops the facts of a property that is out (the town never computes them); the rules' own switches (`InverseIsOn`...) are her page's rules, not pages' switches.
-- **The Town panel is the header's version, dropped from the top right (2026-12-13; owner: the Town button and the versions page "do effectively the same thing ... combine them and have the big list popup ... from the top right in the header", replacing "move it to the LEFT side")**: `?frame=town` is a mode of `sdlaf.js` (`TOWN`) that is only the panel; the stop's page (`v2/index.html`, `v2/stops.js`) holds it as a frame `#stop-panel` (a direct child of the body, fixed under the header at the right, 640 px wide, kept loaded and shown with `.open`). The header's version (`#version`, "Rulebook v<n> ▾") opens and closes it on a stop (`stops.js` takes its `href` away; the versions page is still one link away in the panel's foot and in More); the street has NO Town button, and the header's own dirty mark and Save badge say what is unsaved. Messages: `erb-town-open {section, from}` / `erb-town-close` (the version, Escape, or a click on any other frame or the page), `erb-person-added {id, from}`, `erb-lit {key}`. `erb-town-label` is still sent by the panel and kept, unused. The graph's bar, in the top right corner, has the + (the people to add), the gear beside it (`#props-open`: the relationships and rules that can be used, as a thumbnail; its pop-up opens under the bar; owner, 2026-12-15: "Move the settings button up to the top right corner next to the add people"; it was alone in the bottom right corner of the frame from 2026-12-13) and the `?`. The street has no rules row and no school size: the panel has them. **The street's gear (`#street-gear`, beside the ? and the clock) opens its settings**: the street's features (the town's `StreetFeatures` catalog, grouped by `StreetFeatureGroups`; no `IsOn` column) on and off, All and None per group and for all, each a field of the town's world row (see "A town is a complete snapshot"): an unsaved change, in a version; `?features=all|none|a,b|-a,-b` is session-only (a film or a test); `window.southparkStreet.features()/setFeatures()/openSettings()`; `plan(view, { off })` in `plan.js`. `testing/app/street-settings.test.mjs`, `town-panel.test.mjs`.
-- **The town is ONE pop-up beside a stop, "Town v<n>" (2026-12-13; owner: "combine the whole 'the town' functionality along with the versioning ... fewer buttons")**: the graph bar has two controls, `#town-open` and the how-to; `renderTownPop` and its helpers in `sdlaf.js` draw everything from rows. Top to bottom: the town's one big setting as a 1-5 slider (`FactPatterns` kind `setting`); **Versions** (the unsaved row with the name field, Save and Discard; every saved version is the button that switches to it, with a line of what it picks from `GET /api/versions`; the templates `Scenarios` rows of `ButtonGroup reset`: full, basic and empty town; Pull facts; Undo/Redo); **Avatars** (every `Portraits` row: a click adds that person and the cell goes grey; "all leave"); **Pick rules** (the defined classes, her rules and ours, every relationship and value). Every chip's hover is its definition, built from rows: an `ERBTables` row's axioms for a relationship, the `ERBFields` row's OWL definition and the formula for a defined class, the field's description and the `AxiomColumn` of the switch pattern for a rule. **Just Rules and Just Data are GONE**: a version is switched to whole (exactly that rulebook and all its settings; the templates are version 1 plus a scenario) and **Pull facts** (`POST /api/versions/<n>/pull`, `pullFromVersion` in `server.js`, `RulebookAdmin.pullChooser` in `admin-shared.js`, also on `/versions.html`) takes only the kinds of facts ticked (a property each; its property comes into the ontology) and optionally the people; the ticks are remembered in the browser (`southpark.pull`); the result is unsaved. **Everything is a switch, none special**: every property of her ontology is a `PropertyDefinitions` row (`Properties.IsOutOfOntology` in the hub: its facts are kept, none in effect, and no rule concludes it: `Firings.Applies`, and the town's `Reasoning.GrandparentIsDefined` / `AncestorIsDefined`; 2026-12-15, so grandparent and ancestor, which nobody states, can be switched off; `testing/app/concluded-property-off.test.mjs`), the three defined classes (Big school, At a big school, Empty building) have switch cells `Reasoning.<X>IsOn` (hub `Graphs.<X>IsOn`, carried by `FactPatterns.SwitchField`) that their formulas read. **What the street draws is not in the town pop-up; it is switched at the street's gear and is the town's** (since 2026-12-14; `Workspace.apart` is gone). `PickKind` on `ERBFields`/`ERBTables` marks which fields and tables are pickable. **The picks are grouped by story and related to each other, all from rows (2026-12-13; owner: "they're related ... we can't really have friends and siblings without inverse ... store the different templates that they should each be included in")**: the town's `PickGroups` table (FactPatterns kind `groups`: Family; Friends and siblings; School; About a person; a group is a row) and a `PickGroup` on each pick (`PropertyDefinitions.PickGroup`, which `project` carries from the hub's `Properties.PickGroup`; `FactPatterns.PickGroup` on each switch and defined row); a pick with no group (a property an AI just added) is listed under Other. What a relationship NEEDS is read, never listed twice: the rule whose `FactPatterns.AxiomColumn` is set on the relationship's axiom row (its `ERBTables` row, or its `OtherProperties` row) and whose `IsRequired` is true (Inverse for a child link, Symmetric for a friend or sibling link; Subproperty, Transitive, Chain, Disjoint only enrich): ticking the relationship switches the rule on in the same change, and a relationship whose needed rule is off wears a "needs Symmetric" tag. Each group has All and None. **Templates**: a `Scenarios` row of `ButtonGroup reset` has `PicksDefault` and the hub's `ScenarioPicks` rows (`PickKind` relationship | rule | defined, `Pick`, `IsOn`) list only what differs from it (`runScenario`), so editing a template as a set is editing its rows, and every pick's hover says which templates it is in (`GET /api/town/resets`). `ScenarioPropertySettings` and `ScenarioClassSettings` are gone. Designs: the scratchpad's design/ and design2/ folders of the session of 2026-12-13. `node --test testing/app/town-panel.test.mjs`, `town-pop.test.mjs`.
+- **The Town panel is the header's version, dropped from the top right (2026-12-13; owner: the Town button and the versions page "do effectively the same thing ... combine them and have the big list popup ... from the top right in the header", replacing "move it to the LEFT side")**: `?frame=town` is a mode of `sdlaf.js` (`TOWN`) that is only the panel; the stop's page (`v2/index.html`, `v2/stops.js`) holds it as a frame `#stop-panel` (a direct child of the body, fixed under the header at the right, 640 px wide, kept loaded and shown with `.open`). The header's version (`#version`, "Rulebook v<n> ▾") opens and closes it on a stop (`stops.js` takes its `href` away; the versions page is still one link away in the panel's foot and in More); the street has NO Town button, and the header's own dirty mark and Save badge say what is unsaved. Messages: `erb-town-open {section, from}` / `erb-town-close` (the version, Escape, or a click on any other frame or the page), `erb-person-added {id, from}`, `erb-lit {key}`. `erb-town-label` is still sent by the panel and kept, unused. The graph's bar, in the top right corner, has the + (the people to add), the gear beside it (`#props-open`: the relationships and rules that can be used, as a thumbnail; its pop-up opens under the bar; owner, 2026-12-15: "Move the settings button up to the top right corner next to the add people"; it was alone in the bottom right corner of the frame from 2026-12-13) and the `?`. The street has no rules row and no school size: the panel has them. **The street's gear (`#street-gear`, beside the ? and the clock) opens its settings**: the street's features (the town's `StreetFeatures` catalog, grouped by `StreetFeatureGroups`; no `IsOn` column) on and off, All and None per group and for all, each a field of the town's world row (see "A town is a complete snapshot"): an unsaved change, in a version; `?features=all|none|a,b|-a,-b` is session-only (a film or a test); `window.townStreet.features()/setFeatures()/openSettings()`; `plan(view, { off })` in `plan.js`. `testing/app/street-settings.test.mjs`, `town-panel.test.mjs`.
+- **The town is ONE pop-up beside a stop, "Town v<n>" (2026-12-13; owner: "combine the whole 'the town' functionality along with the versioning ... fewer buttons")**: the graph bar has two controls, `#town-open` and the how-to; `renderTownPop` and its helpers in `sdlaf.js` draw everything from rows. Top to bottom: the town's one big setting as a 1-5 slider (`FactPatterns` kind `setting`); **Versions** (the unsaved row with the name field, Save and Discard; every saved version is the button that switches to it, with a line of what it picks from `GET /api/versions`; the templates `Scenarios` rows of `ButtonGroup reset`: full, basic and empty town; Pull facts; Undo/Redo); **Avatars** (every `Portraits` row: a click adds that person and the cell goes grey; "all leave"); **Pick rules** (the defined classes, her rules and ours, every relationship and value). Every chip's hover is its definition, built from rows: an `ERBTables` row's axioms for a relationship, the `ERBFields` row's OWL definition and the formula for a defined class, the field's description and the `AxiomColumn` of the switch pattern for a rule. **Just Rules and Just Data are GONE**: a version is switched to whole (exactly that rulebook and all its settings; the templates are version 1 plus a scenario) and **Pull facts** (`POST /api/versions/<n>/pull`, `pullFromVersion` in `server.js`, `RulebookAdmin.pullChooser` in `admin-shared.js`, also on `/versions.html`) takes only the kinds of facts ticked (a property each; its property comes into the ontology) and optionally the people; the ticks are remembered in the browser (`towns.pull`); the result is unsaved. **Everything is a switch, none special**: every property of her ontology is a `PropertyDefinitions` row (`Properties.IsOutOfOntology` in the hub: its facts are kept, none in effect, and no rule concludes it: `Firings.Applies`, and the town's `Reasoning.GrandparentIsDefined` / `AncestorIsDefined`; 2026-12-15, so grandparent and ancestor, which nobody states, can be switched off; `testing/app/concluded-property-off.test.mjs`), the three defined classes (Big school, At a big school, Empty building) have switch cells `Reasoning.<X>IsOn` (hub `Graphs.<X>IsOn`, carried by `FactPatterns.SwitchField`) that their formulas read. **What the street draws is not in the town pop-up; it is switched at the street's gear and is the town's** (since 2026-12-14; `Workspace.apart` is gone). `PickKind` on `ERBFields`/`ERBTables` marks which fields and tables are pickable. **The picks are grouped by story and related to each other, all from rows (2026-12-13; owner: "they're related ... we can't really have friends and siblings without inverse ... store the different templates that they should each be included in")**: the town's `PickGroups` table (FactPatterns kind `groups`: Family; Friends and siblings; School; About a person; a group is a row) and a `PickGroup` on each pick (`PropertyDefinitions.PickGroup`, which `project` carries from the hub's `Properties.PickGroup`; `FactPatterns.PickGroup` on each switch and defined row); a pick with no group (a property an AI just added) is listed under Other. What a relationship NEEDS is read, never listed twice: the rule whose `FactPatterns.AxiomColumn` is set on the relationship's axiom row (its `ERBTables` row, or its `OtherProperties` row) and whose `IsRequired` is true (Inverse for a child link, Symmetric for a friend or sibling link; Subproperty, Transitive, Chain, Disjoint only enrich): ticking the relationship switches the rule on in the same change, and a relationship whose needed rule is off wears a "needs Symmetric" tag. Each group has All and None. **Templates**: a `Scenarios` row of `ButtonGroup reset` has `PicksDefault` and the hub's `ScenarioPicks` rows (`PickKind` relationship | rule | defined, `Pick`, `IsOn`) list only what differs from it (`runScenario`), so editing a template as a set is editing its rows, and every pick's hover says which templates it is in (`GET /api/town/resets`). `ScenarioPropertySettings` and `ScenarioClassSettings` are gone. Designs: the scratchpad's design/ and design2/ folders of the session of 2026-12-13. `node --test testing/app/town-panel.test.mjs`, `town-pop.test.mjs`.
 - **What the street can draw is a list of rows (2026-12-13; owner: "The UI just shows what it is given ... it has no understanding of what gives someone a sibling, or what makes someone a juggler, or a bus rider ... we should be able to simulate how many (which) of the features are/are not developed")**: the town's `StreetFeatures` table (`StreetFeatureId`, `Label`, `Description`, `StreetFeatureGroup`, `SwitchField`, `SortOrder`; `FactPatterns` row `features`, whose `FlagField` names the column that holds each row's switch) has one row for each thing `plan.js` and `street.js` can draw: `friendsPlay`, `juggler`, `siblingFights`, `favoriteColor`, `address`, `studentCap`, `goToSchool` (off, nobody goes to school: everybody is home all morning and no bus runs; the schools and who attends them stay in the town; owner, 2026-12-16), `bigSchool`, `schoolBus` (the bus is the big school's, so it runs only where `bigSchool` and `goToSchool` are on) and `emptySchool`. **A feature is off ONLY when its switch (a field of the world row) says false**: a town with no such table (the rows made for the purpose in `street.test.mjs`) draws everything; that is the contract, not a fallback. Off, `plan()` leaves it out, so the street does not draw it and it has no effect on the day; the FACT stays in the model, on the graph and in the lists. The street decides nothing about the facts. **The switches are the town's** (2026-12-14, see "A town is a complete snapshot"): an unsaved change, in every version, undone by Undo; a template or a reset brings version 1's. `node --test testing/app/street-settings.test.mjs` holds the gear on the real model, and the plan's rules are in `street.test.mjs` ("a street feature a row says is off"). A new drawing is a row here, its boolean field on both world rows, a `draws('<id>')` in `plan.js` and its way of drawing in `street.js`.
 - **A favorite color and a physical address (2026-12-13)**: two properties of a person, `hasFavoriteColor` and `hasAddress`, made the way the card's "+ property" makes one (`Properties` in her ontology, `OtherProperties` in the town; values are `OtherFacts` rows, the latest `StatedSeq` the current one). **Version 1 says both for the cast, with the addresses of the houses the street made without them (101, 102, 103 Main St), so the houses are as they were; with nobody saying one (the basic town) the people live as they always did, and the houses are numbered by the street.** A color (any CSS color: a name, `#rrggbb`) colours the outside of the person's picture (`.fav` ring, `.person.has-color`; one the browser does not know is said in the picture's hover and not drawn). **Every house has a number** (a plate on the roof, `address-plate`; owner, 2026-12-13): the address somebody in it says (whoever says the same one, in the same words whatever their case and spacing, lives in it, and it overrides a marriage and a parent's house), or, where nobody says one, the next number after the stated ones (`101 Main St` when none is stated; in the cast's order), gated by the `address` street feature (off: no numbers, no plates). Spouses who say two addresses live in two houses (`why` says so). `testing/app/street.test.mjs` holds the rules (rows made for the purpose) and the picture (the real model).
 - **A student wears a graduation cap on a badge (2026-12-11; owner: "student credentials")**: anybody the model's `IsStudent` says is one (stated, or concluded by Domain and range) has a blue badge with a white mortarboard at the lower left of their picture, as the big school's bus badge is at the lower right (`.student-badge` beside `.badge` in `syncPeople`, `plan.people[].student`); both can be worn. `testing/app/street.test.mjs` holds both.
@@ -737,18 +1042,18 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   is stated as an other fact; `otherLinks()` in `sdlaf.js` makes a link pattern from that row and the property's own (same fields,
   `PropertyField` set), so the graph draws it, a drop of one person on another offers it, the cards list it and it is stated and taken
   away like any link. Open: the Symmetric rule's mirror of such a property (the model has no field that concludes it, as
-  `Friendships.MirrorIsConcluded` does for friends), so Shelly's card does not say "is sibling of Stan" yet. `testing/app/other-links.test.mjs`.
+  `Friendships.MirrorIsConcluded` does for friends), so Tessa's card does not say "is sibling of Donny" yet. `testing/app/other-links.test.mjs`.
 - **Discuss is a conversation that changes the town, and a button, not a stop** (owner, 2026-12-10: "back to 10 tabs + a chat icon on the right"; it was stop 11 for a day). `chatButton` in `admin-shared.js` ends the second row of the band on every page of `/v2/` and opens a small panel under it holding `v2/stop-discuss.html?frame=editor`; the panel goes on a click anywhere else (another frame tells the page with `erb-pointer`, as every framed page does; the window losing focus and Escape do too) and comes back with the conversation, which the page keeps loaded and the tab keeps (`sessionStorage`). Its words are `chat-*` in `PageTexts`. A stop's hover is `Label: Shows`, so a stop that is only its number when the band narrows still says its whole name. `testing/app/discuss.test.mjs` drives it with real clicks. (owner, 2026-12-10: "we talk to the chatbot about the
   conceptual changes, and it updates the model"). `v2/stop-discuss.*` is the panel's page; `POST /api/discuss` (`lib/discuss.mjs`) runs a
-  language model with seven tools (describe the town; state or unstate a fact; switch a rule; add a person; add a property for people
-  or for schools; set a setting). Each tool is an operation the pages already use, handed in by `server.js` (`explainer.addFact`,
+  language model with eight tools (describe the town; state or unstate a fact; switch a rule; add a person; add a class; add a property
+  for people or for schools; set a setting). Each tool is an operation the pages already use, handed in by `server.js` (`explainer.addFact`,
   `switchFact`, `switchRule`, `addThing`, `concepts.edit` addColumn, `town.edit`) and each is one `write()`, so what the chat did is
   undone and saved like any other change; the model decides nothing the pages cannot. **The model is reached with
   `ANTHROPIC_API_KEY` from the app's environment, read when a message is sent (owner's explicit yes, 2026-12-10)**; a missing key is
   an error that says so, with no other route and no stand-in. `DISCUSS_API_URL` names another Messages-API address and exists only so
   `testing/app/discuss.test.mjs` can stand in for the service (nothing in a test uses a key or costs anything). A property added by
   the conversation or from a card is the concept form's `addColumn` (`Person` or `School`), never a table made by code.
-- **The model's rulebook editor is made level with the town when it is opened, and again whenever it builds again after that (2026-12-13)**: an editor's own Rebuild loads the file's rows (version 1), which the owner saw as "the rulebook does not match the current town"; `keepEditorLevel` (the look at `GET /api/town-admin/changes`) puts the town's rows back once the editor's boot page says it built again, and never while the file changed since (that is the editor's own Save, waiting to be taken in). `testing/app/editors.test.mjs` holds it. Before that it was leveled at the opening only (2026-12-10; owner: "leave the
+- **(Until 2026-12-18; the editor on the Rulebook stop is the town's tables' now, see "The Rulebook stop is the generated editor on the town's tables".)** The model's rulebook editor was made level with the town when it was opened, and again whenever it built again after that (2026-12-13)**: an editor's own Rebuild loads the file's rows (version 1), which the owner saw as "the rulebook does not match the current town"; `keepEditorLevel` (the look at `GET /api/town-admin/changes`) puts the town's rows back once the editor's boot page says it built again, and never while the file changed since (that is the editor's own Save, waiting to be taken in). `testing/app/editors.test.mjs` holds it. Before that it was leveled at the opening only (2026-12-10; owner: "leave the
   editor out of all updates except when the rulebook tab is selected directly", after keeping it level on every write had it in the way
   and the editor stopped starting): `followTownEditor` in `server.js` (over `mirrorOf` in `lib/engines.mjs`, the Postgres engine's own
   mirror) runs when `GET` or `POST /api/editor` is asked for that form (`openedEditor`), which `editor.html` does when the stop or a
@@ -759,10 +1064,11 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   the town's schema changed is asked to rebuild once. Tests start the app with `SDLAF_EDITOR_PG_PORT=1` (`startApp`) so they never
   touch a real editor's database. **An editor's launcher is given the app's own `effortless` command** (`cliEnv`, as the jobs are):
   without Docker `edit-rulebook.sh --host` needs it, and a preview's trimmed PATH has none.
-- **Docs (stop 10) is the model's documentation in all 16 languages**, with the language picker: the build step
-  `townrulebooktodocumentation` runs `rulebook-to-documentation -p languages=all -p rulespeak=true` on the model's rulebook and
-  writes `app/public/town-docs/` (the 25 MB `documentation.html` is not committed, like the ontology's; a published stage makes
-  it at publish because it is inside the app's folder). The model's own folder keeps its English `rulespeak.html`.
+- **Docs (stop 10) is the documentation of the town's tables in all 16 languages**, with the language picker: the build
+  step `townrulebooktodocumentation` runs `rulebook-to-documentation -p languages=all -p rulespeak=true` on the tables the
+  step `towntables` wrote (`town-tables/effortless-rulebook.rulebook.json`; until 2026-12-18 on the hand-written model's
+  rulebook) and writes `app/public/town-docs/` (the large `documentation.html` is not committed, like the ontology's; a
+  published stage makes it at publish because it is inside the app's folder). The stop's form is `tables`.
 - **Stops made for the line** are `v2/stop-*.html` with their script: `stop-owl` (the ontology's Turtle edited on the
   page: Apply the text is `POST /api/owl/import`, the platform's one reader; the SHACL beside it is the town's and
   only read), `stop-linkml` (the stop's form as a LinkML schema and data, written by the server's `linkml-export`
@@ -781,7 +1087,9 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   change the town gains its step there; what a stop cannot do yet is a `todo` in that file with the reason, never a
   gap. Run it before a change to an export, an import, `FORMS`, `sdlaf.mjs` or either rulebook's facts is pushed.
 
-## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)
+## Four tabs, four sides of one town, and the SDLAF model: `town-model/` (2026-11-29)
+
+> **2026-12-18.** History: the model this section describes was deleted on this date (see "The hand-written model is gone").
 
 The app is four tabs, ordered from her page to the model, with the same header on every page
 (`header` in `admin-shared.js`; see "One header on every page" below). Owner, 2026-11-29: "We are
@@ -797,20 +1105,20 @@ another tab, and see those changes."
 4. **The town as a model** (`/sdlaf.html`): the same facts in the SDLAF rulebook.
 
 No tab may show a different town. A change made on any tab is on the others at their next read,
-and a tab that has not shown it yet carries a dot until it is visited (`southpark.seen` in
+and a tab that has not shown it yet carries a dot until it is visited (`towns.seen` in
 `sessionStorage`). Her graph can stay open beside tabs 2-4 (Graph in the header: `/?embed=1` in a
 frame, drawn again whenever the rows or the engine change; `admin-page.test.mjs` holds both).
 
-`talismans-southpark-sdlaf/` is a project of its own inside this one (its own
+`town-model/` is a project of its own inside this one (its own
 `effortless.json`, generated substrates, editor on 43631-43633 and database
-`erb_talismans_southpark_sdlaf`): the same world as an ordinary rulebook, with no statement
+`erb_town_model`): the same world as an ordinary rulebook, with no statement
 store and no rule engine. Its README maps each fact and rule to its field.
 
 - **Only the fact pattern goes back and forth**: which individuals there are, which facts are
   stated, which rules are on. `app/lib/sdlaf.mjs` is the one mapping: `project` (her stated
   facts as the model's rows), `state` (the model's rows stated as her facts, through
   `explainer.stateFact`, the Add fact form's own path) and `outcome` (the model's computed
-  flags, named as her facts). The two tools in `talismans-southpark-sdlaf/tools/` are that
+  flags, named as her facts). The two tools in `town-model/tools/` are that
   module on the two files.
 - **`FactPatterns` (a table of the SDLAF rulebook) is the contract**: where each kind of fact
   lives and which flag shows each kind of conclusion. The mapping, the page and the tests read
@@ -831,9 +1139,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   are level; a test fails when the committed files are not.
 - **The model computes for itself.** The same three engines run it, from its own generated
   code and database (`modelEngines`); the page reads computed values only from them. Its
-  Postgres engine mirrors the live rows into `erb_talismans_southpark_sdlaf`, so nothing else
-  may load that database while the app runs: `talismans-southpark-sdlaf/testing/test_sdlaf.py`
-  and the app tests use `erb_talismans_southpark_sdlaf_test`, and a second copy of the app is
+  Postgres engine mirrors the live rows into `erb_town_model`, so nothing else
+  may load that database while the app runs: `town-model/testing/test_sdlaf.py`
+  and the app tests use `erb_town_model_test`, and a second copy of the app is
   given `SDLAF_DATABASE_URL`. (The model's own build does reload it; the engine then mirrors
   the live rows again on its next read.)
 - **`node --test testing/app/two-rulebooks.test.mjs` is what "the two say the same" means**:
@@ -873,10 +1181,11 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **Do not copy her prose or her embedded images into the repo.** Her article is
   subscriber-only and her page text and illustrations are hers. Short interface strings
   (headings, hints, rule explanations, source lines, card and alert wording) are
-  `PageTexts` and other rows; her long explanatory sections are not. Portraits are linked
-  to Fandom from `Portraits`, never downloaded.
+  `PageTexts` and other rows; her long explanatory sections are not. Portraits are drawn by the
+  app from a town's description of a face or a place (`app/lib/portraits.mjs`): never a link to a picture of
+  somebody else's character.
 - **Never present the page as hers.** The byline and footer say it is a rebuild of her
-  explainer and link to the original.
+  explainer and link to her article.
 - **Tab 1 keeps her layout, cards and wording.** What Effortless adds there is the header, the
   hover on derived values, and `effortless-note` lines inside her cards (the town's three counts
   in her conclusions card); its wording is `PageTexts`. Never add a card of our own to tab 1.
@@ -946,7 +1255,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
   row holds the same buttons in the same places (on the current row they are `.held`: unseen, inert, with "current" over Switch's), and a
   switch that worked says nothing in the header's tray, whose message would push the list down; the line above the list says it.
 - **What a reader opens with the explainer is the rule, never the sentence that words it** (owner, 2026-11-30: the film
-  drilled into "Marvin is grandparent of Stan" and spent its layers on how the English is spelled). A conclusion is marked
+  drilled into "Otto is grandparent of Donny" and spent its layers on how the English is spelled). A conclusion is marked
   as the fact that holds (`Statements.Holds` on tab 1; the conclusion flag its `FactPatterns` row names on tab 4); the card
   or sentence that words it (`Firings.CardText`, `Words`, `Name`) is plain text and carries no mark. Tab 4 has the
   explainer too, built from the model's own rulebook (`/sdlaf-model/explainer/`) and run on the model's own rows
@@ -980,7 +1289,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **Make v1 writes stored rows only** (`writeHub` in `app/lib/hub.mjs`): never schema, never computed
   values, and never over a file that changed on disk since it was loaded.
 - **Loading the database**: the build's last step (`init-db`, `scripts/reset-project-db.py`) drops, creates and
-  loads `erb_talismans_southpark_ontology`; `python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db`
+  loads `erb_talismans_towns`; `python3 ../../scripts/erb_project.py talismans-towns --reset-db`
   does the same without a build. (Until 2026-11-26 the step failed on most builds; this note said so until 2026-12-01.)
 - **The documentation step writes inside the app's folder** (`app/public/rulespeak/`, served at `/rulespeak/`): the
   28 MB page is not committed, and a published stage has only what is committed plus what the steps inside the app's
@@ -1061,8 +1370,8 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **Several sessions and Effortless Loops work in this one checkout** (it sits on the Loops line, `effortless-loops-talismans-southpark-ontology`; the owner
   publishes to Production from the Loops editor). Commit only your own files, by name; never `git add -A`, a stash or a checkout of the folder. Loops rebuilds
   the generated files inside `app/` within seconds of a change to the rulebook, so they change under you.
-- **The town model's rulebook file changes under you while the owner uses the app**: the model's rulebook editor (the
-  Rulebook stop) saves `talismans-southpark-sdlaf/effortless-rulebook/...-rulebook.json` with the town he is working
+- **The town model's rulebook file changed under you while the owner used the app, until 2026-12-18** (nothing saves into it any more; a diff of it in the working tree is his town of before, never to be committed): the model's rulebook editor (the
+  Rulebook stop) saves `town-model/effortless-rulebook/...-rulebook.json` with the town he is working
   on, computed values baked in. That is his work in progress, never the project's version 1. Commit that file only when
   you changed it yourself, and look at its diff first: on 2026-12-17 a commit made from the list of changed files took
   his town in, and the file had to be put back.
@@ -1075,7 +1384,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
 
 ## Folders
 
-- `talismans-southpark-sdlaf/` the SDLAF model, a project of its own (see above).
+- (`town-model/`, the SDLAF model, was a project of its own here until 2026-12-18.)
   Its `office/` is the school office page (2026-12-06), served at `/sdlaf-model/office/`: a page of the model's own, made
   from one sentence, that reads `/api/sdlaf`, holds no rules and names this model's tables (the one page that may: the
   app's tabs are drawn from `FactPatterns`). `node --test testing/app/office.test.mjs` holds it to the engine.
@@ -1089,14 +1398,13 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - `app/` the server, the page and the admin. `testing/` the tests. `effortless-*/`,
   `postgres-bootstrap/`, `app/public/rulespeak/`, `explainer/`, `concept-rulebook/` are build outputs;
   never edit them.
-- `bootstrap/` is the earlier chat session's output (a first rulebook read off a
-  screenshot, its workbook, docs and OWL). It is history, not input to the build.
-- `conversation.txt` and `original-post.txt` are that session's transcript and the
-  LinkedIn post that pointed at her article.
-- `FINDINGS.md` is the digest of that transcript: what was tested, each result, its limits,
-  and the positions the session reversed. Read it before quoting `conversation.txt`. The
-  transcript states positions it later withdraws, so a passage found by search can say the
-  opposite of where the session ended.
+- `FINDINGS.md` is the digest of the chat session this project started from: what was tested, each
+  result, its limits, and the positions the session reversed. The transcript, the post that pointed at
+  the article, the session's first rulebook (`bootstrap/`) and the screenshots uploaded while asking for
+  changes (`intake/`) were taken out of the repository on 2026-12-17 (owner: "remove them"): they named
+  and showed another town's people. `bootstrap/` is git-ignored and stays on the machine it is on; the
+  screenshots are in `towns-local/intake-before-2026-12-17/` there (git-ignored too). A picture that shows
+  somebody else's characters is never committed, in `intake/` or anywhere.
 - `session-tests/` holds new tests of that session's claims (open-world answers, schema-level
   reasoning with no data, the Pizza ontology), each compared with HermiT. They are not part of
   the build or of the registered corpus. `python3 session-tests/run_all.py` runs them; its

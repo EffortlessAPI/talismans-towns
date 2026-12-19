@@ -1,25 +1,28 @@
 # How the model works
 
-> This page came out of the README on 2026-12-17. It was written while the project was a rebuild of one explainer
-> with a four-tab app. That app's addresses now open the line of stops ([the tour](tour.md)), and the examples here
-> name the people of the tests' town, not of the default town. It is reworded as
-> [TOWNS-PLAN.md](../TOWNS-PLAN.md) step 6 lands.
+[Back to the front page](../README.md)
+
+The tables of the ontology rulebook, [`effortless-rulebook/effortless-rulebook.json`](../effortless-rulebook/effortless-rulebook.json):
 
 | Table | Rows | What it holds |
 |---|---|---|
 | `Graphs` | 1 | Wording variables and totals, and the next numbers a write needs |
 | `Rules` | 8 | Inverse, Symmetric, Property chain, Domain and range, Disjoint, and the three this rebuild added (`IsAddition`): Subproperty, Transitive, Subclass; `IsEnabled` is the checkbox |
 | `FiringKinds` | 9 | How each rule names itself on a conclusion card |
-| `Things` | 15 | The individuals and classes; a new name becomes a row here |
-| `Portraits`, `PortraitAliases` | 18, 37 | Her Fandom portraits and the names each answers to |
-| `Properties`, `PropertyAxioms` | 18, 5 | Her ten properties, `isAncestorOf`, and four of this rebuild's for the street (`hasFavoriteColor`: the color the outside of a person's picture is drawn in; `hasAddress`: a physical mailing address, which adds a house with it to the street for whoever says it; `isJuggler`: true for the one who puts on a clown hat and juggles beside the park each afternoon; `isSiblingOf`: siblings who live in one house fight each night), each in the town's ontology or not (`IsDefined`: taken out, its facts are kept and none is in effect), and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
-| `Vocabularies`, `VocabularyLinks` | 4, 15 | The outside vocabularies, and which term IS or is linked to which of theirs |
-| `Statements` | 798 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
-| `Firings` | 2278 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
+| `Things` | 16 | The individuals and classes; a new name becomes a row here |
+| `Portraits`, `PortraitAliases` | 18, 37 | The pictures of the town's people and places, drawn from the town's description of each, and the names each answers to |
+| `Properties`, `PropertyAxioms` | 17, 5 | Her nine properties, `isAncestorOf`, and four of this rebuild's for the street (`hasFavoriteColor`: the color the outside of a person's picture is drawn in; `hasAddress`: a physical mailing address, which adds a house with it to the street for whoever says it; `isJuggler`: true for the one who puts on a clown hat and juggles beside the park each afternoon; `isSiblingOf`: siblings who live in one house fight each night), each in the town's ontology or not (`IsDefined`: taken out, its facts are kept and none is in effect), and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
+| `ClassDefinitions` | 3 | The classes that are defined, never stated: a big school (a school that at least so many students attend, the number being the setting `Graphs.BigSchoolMinSize`), somebody at one, and an empty building (a school nobody attends, counted over the facts in hand). The platform writes each row as a formula of the town's tables |
+| `Vocabularies`, `VocabularyLinks` | 3, 9 | The outside vocabularies, and which term is linked to which of theirs |
+| `Statements` | 808 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
+| `Firings` | 2288 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
 | `DisjointChecks` | 90 | Every pair the disjoint rule watches |
-| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPicks`, `ScenarioDepartures` | 11, 6, 24, 14, 1 | Her seven buttons, the header's Start blank, and the town's three templates in the Town pop-up: the full town (everything on), the basic town (her family) and the empty town (nobody, nothing on). A template has a `PicksDefault` (what a relationship, rule or defined class with no row is) and lists in `ScenarioPicks` only what differs from it, so a relationship added later is in the full town and out of the others with no template edited |
+| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPicks`, `ScenarioDepartures` | 11, 6, 24, 13, 1 | Her seven buttons, the header's Start blank, and the town's three templates in the Town pop-up: the full town (everything on), the basic town (her family) and the empty town (nobody, nothing on). A template has a `PicksDefault` (what a relationship, rule or defined class with no row is) and lists in `ScenarioPicks` only what differs from it, so a relationship added later is in the full town and out of the others with no template edited |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
-| `PageTexts` | about 670 | Every string on the page and in the admin |
+| `PageTexts` | about 670 | Every string the pages show |
+| `TownTexts` | about 365 | The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards) |
+| `PickGroups`, `PickLinks` | 4, 14 | The groups of the town's panel, and how its picks are connected where no axiom says it (a defined class counts a relationship, reads a setting, needs a rule) |
+| `StreetFeatures`, `StreetFeatureGroups` | 10, 3 | What the street can draw, a row each; its switch is a field of the one `Graphs` row, so which drawings are on is the town's |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
 | `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
 | `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
@@ -32,12 +35,12 @@ most recently, so switching grade 5 on puts grade 4 out of effect without deleti
 opposite is true"). A fact about the cast is TRUE when it is stated or an enabled rule
 concludes it, and otherwise *not known*: `Statements.Holds`, each round's `HoldsAfterRound1`
 to `5` and `IsConclusion` are `IF(..., TRUE())`, TRUE or blank, never FALSE.
-Switching a fact off, or Stan leaving school, leaves it not known rather than false, and a
-candidate nothing concludes (Kyle is parent of Sharon) is not known either. The admin
+Switching a fact off, or Donny leaving school, leaves it not known rather than false, and a
+candidate nothing concludes (Dax is parent of Clara) is not known either. The Ontology stop
 shows such a value blank. A rule fires only from facts that are known: counts, cards and
 alarms read a blank as FALSE in a predicate (the project's `erbBlankLogic=coerce`), so the
-page behaves as hers does. What stays TRUE or FALSE is about this record, not about South
-Park: whether a fact is listed, stated or in effect, a rule switched on, a contradiction
+page behaves as hers does. What stays TRUE or FALSE is about this record, not about the
+town: whether a fact is listed, stated or in effect, a rule switched on, a contradiction
 found. [`testing/app/open-world.test.mjs`](../testing/app/open-world.test.mjs) holds it on
 every engine.
 

@@ -44,22 +44,24 @@ RUN mkdir -p "$SOUTHPARK_PROJECT" /var/lib/southpark && chown -R node:node /srv/
 USER node
 WORKDIR $SOUTHPARK_PROJECT
 
-# The generated TypeScript of both rulebooks (her ontology's and the town model's), compiled here from the sources the
-# build wrote, so dist/ is there and is these sources' (the town model's dist/ is not committed). With
-# NODE_ENV=production and dist/ present the app never compiles (engines.mjs TypeScriptSdkEngine.load). The compiler is
-# removed afterwards: dist/ imports nothing but Node's own modules.
+# The generated TypeScript of the stored rulebook and of the town's tables (town-tables/, which the platform writes from
+# it), compiled here from the sources the build wrote, so dist/ is there and is these sources'. With NODE_ENV=production
+# and dist/ present the app never compiles them (engines.mjs TypeScriptSdkEngine.load). The compiler STAYS, in
+# effortless-typescript/node_modules: a town handed to a copy may have kinds of fact the build's town has not, its
+# tables then have other fields, and the app compiles the engine the catalog writes for them (lib/tables-engine.mjs,
+# lib/compile-engine.mjs: the compiler of the project's own generated TypeScript).
 COPY --chown=node:node effortless-typescript/package.json effortless-typescript/package-lock.json effortless-typescript/tsconfig.json effortless-typescript/erb_sdk.ts effortless-typescript/erb_runtime.ts effortless-typescript/main.ts effortless-typescript/
 RUN cd effortless-typescript \
     && npm ci --include=dev --no-audit --no-fund \
     && npm run build \
     && test -f dist/erb_sdk.js && test -f dist/erb_runtime.js \
-    && rm -rf node_modules /home/node/.npm
-COPY --chown=node:node talismans-southpark-sdlaf/effortless-typescript/package.json talismans-southpark-sdlaf/effortless-typescript/package-lock.json talismans-southpark-sdlaf/effortless-typescript/tsconfig.json talismans-southpark-sdlaf/effortless-typescript/erb_sdk.ts talismans-southpark-sdlaf/effortless-typescript/erb_runtime.ts talismans-southpark-sdlaf/effortless-typescript/main.ts talismans-southpark-sdlaf/effortless-typescript/
-RUN cd talismans-southpark-sdlaf/effortless-typescript \
-    && npm ci --include=dev --no-audit --no-fund \
-    && npm run build \
-    && test -f dist/erb_sdk.js && test -f dist/erb_runtime.js \
-    && rm -rf node_modules /home/node/.npm
+    && rm -rf /home/node/.npm
+COPY --chown=node:node town-tables/effortless-typescript/package.json town-tables/effortless-typescript/tsconfig.json town-tables/effortless-typescript/erb_sdk.ts town-tables/effortless-typescript/erb_runtime.ts town-tables/effortless-typescript/main.ts town-tables/effortless-typescript/
+RUN cd town-tables/effortless-typescript \
+    && ln -s ../../effortless-typescript/node_modules node_modules \
+    && ../../effortless-typescript/node_modules/.bin/tsc -p . \
+    && rm node_modules \
+    && test -f dist/erb_sdk.js && test -f dist/erb_runtime.js
 
 # The app's packages (express, pg and the effortless CLI with this platform's binary), exactly as its lock file says.
 COPY --chown=node:node app/package.json app/package-lock.json app/
@@ -75,18 +77,19 @@ COPY --chown=node:node . .
 RUN set -e; \
     for f in app/server.js app/lib/laytown.mjs tools/lay-town.mjs town-copy/entrypoint.sh \
              effortless-rulebook/effortless-rulebook.json \
-             talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json \
-             postgres-bootstrap/reset-rulebook-db.sh talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh \
+             town-tables/effortless-rulebook.rulebook.json \
+             postgres-bootstrap/reset-rulebook-db.sh town-tables/postgres-bootstrap/reset-rulebook-db.sh \
              app/platform/orchestration/live_substrates.py app/platform/orchestration/ontology_form.py \
-             effortless-owl/src/ontology.owl talismans-southpark-sdlaf/effortless-owl/src/ontology.owl \
-             talismans-southpark-sdlaf/ontology/runtime/rulebook_to_ontology.py \
+             effortless-owl/src/ontology.owl town-tables/effortless-owl/src/ontology.owl \
+             app/platform/orchestration/rulebook-to-ontology/runtime/ontology_to_rulebook.py \
+             effortless-typescript/node_modules/.bin/tsc \
              explainer/rulebook-explainer-dag/explainer-dag.js; do \
       test -f "$f" || { echo "ERROR: $f is not in the image: build the project (effortless build) before building this image" >&2; exit 1; }; \
     done; \
     test ! -e ../../orchestration || { echo "ERROR: /srv/site/orchestration exists: the app would take it for the repository" >&2; exit 1; }; \
     test ! -e ../../scripts || { echo "ERROR: /srv/site/scripts exists: the app would take it for the repository" >&2; exit 1; }; \
     if find . -name '.env*' -not -path './app/node_modules/*' | grep -q .; then echo "ERROR: a .env file is in the image" >&2; exit 1; fi; \
-    for d in effortless-typescript talismans-southpark-sdlaf/effortless-typescript; do \
+    for d in effortless-typescript town-tables/effortless-typescript; do \
       node -e "import(process.argv[1]).then((m) => { if (typeof m.evaluate !== 'function') { console.error('ERROR: ' + process.argv[1] + ' has no evaluate()'); process.exit(1); } })" "$PWD/$d/dist/erb_sdk.js"; \
     done; \
     app/node_modules/.bin/effortless -version | grep -q . || { echo "ERROR: the effortless CLI (app/node_modules/.bin/effortless) does not run in this image: Excel, LinkML and the rulebook editors need it" >&2; exit 1; }; \

@@ -1,8 +1,8 @@
 [
   {
-    "scenario_fact_change_id": "stan-grade-five:Stan|hasGradeLevel|5",
-    "scenario": "stan-grade-five",
-    "subject": "Stan",
+    "scenario_fact_change_id": "subject-grade-five:Donny|hasGradeLevel|5",
+    "scenario": "subject-grade-five",
+    "subject": "Donny",
     "property": "hasGradeLevel",
     "object_key": "5",
     "action": "on",
@@ -11,9 +11,9 @@
     "name": null
   },
   {
-    "scenario_fact_change_id": "stan-grade-five:Stan|isA|Person",
-    "scenario": "stan-grade-five",
-    "subject": "Stan",
+    "scenario_fact_change_id": "subject-grade-five:Donny|isA|Person",
+    "scenario": "subject-grade-five",
+    "subject": "Donny",
     "property": "isA",
     "object_key": "Person",
     "action": "on",
@@ -22,9 +22,9 @@
     "name": null
   },
   {
-    "scenario_fact_change_id": "stan-leaves-school:Stan|attends|*",
-    "scenario": "stan-leaves-school",
-    "subject": "Stan",
+    "scenario_fact_change_id": "subject-leaves-school:Donny|attends|*",
+    "scenario": "subject-leaves-school",
+    "subject": "Donny",
     "property": "attends",
     "object_key": null,
     "action": "off",
@@ -33,9 +33,9 @@
     "name": null
   },
   {
-    "scenario_fact_change_id": "stan-leaves-school:Stan|hasGradeLevel|*",
-    "scenario": "stan-leaves-school",
-    "subject": "Stan",
+    "scenario_fact_change_id": "subject-leaves-school:Donny|hasGradeLevel|*",
+    "scenario": "subject-leaves-school",
+    "subject": "Donny",
     "property": "hasGradeLevel",
     "object_key": null,
     "action": "off",
@@ -44,9 +44,9 @@
     "name": null
   },
   {
-    "scenario_fact_change_id": "stan-leaves-school:Stan|hasRole|*",
-    "scenario": "stan-leaves-school",
-    "subject": "Stan",
+    "scenario_fact_change_id": "subject-leaves-school:Donny|hasRole|*",
+    "scenario": "subject-leaves-school",
+    "subject": "Donny",
     "property": "hasRole",
     "object_key": null,
     "action": "off",
@@ -55,9 +55,9 @@
     "name": null
   },
   {
-    "scenario_fact_change_id": "stan-leaves-school:Stan|isA|Person",
-    "scenario": "stan-leaves-school",
-    "subject": "Stan",
+    "scenario_fact_change_id": "subject-leaves-school:Donny|isA|Person",
+    "scenario": "subject-leaves-school",
+    "subject": "Donny",
     "property": "isA",
     "object_key": "Person",
     "action": "on",

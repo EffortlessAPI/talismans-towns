@@ -30,14 +30,14 @@ if [[ "$(psql -d postgres -qAt -c "SELECT 1 FROM pg_database WHERE datname = '$D
   HAVE=()
   for t in "${KEPT_TABLES[@]}"; do [[ "$(psql -d "$DB" -qAt -c "SELECT to_regclass('public.$t') IS NOT NULL")" == "t" ]] && HAVE+=("-t" "$t"); done
   if [[ ${#HAVE[@]} -gt 0 ]]; then
-    KEEP="${TMPDIR:-/tmp}/southpark-saved-$(date +%Y%m%d-%H%M%S).sql"
+    KEEP="${TMPDIR:-/tmp}/towns-saved-$(date +%Y%m%d-%H%M%S).sql"
     "$DUMP" -d "$DB" --data-only --column-inserts --on-conflict-do-nothing "${HAVE[@]}" > "$KEEP" || fail "what people saved in $DB could not be copied out. Nothing was built."
     [[ -s "$KEEP" ]] || fail "the copy of what people saved in $DB is empty ($KEEP). Nothing was built."
     echo "kept: $(grep -c '^INSERT INTO public.towns' "$KEEP" || true) towns, $(grep -c '^INSERT INTO public.rulebook_versions' "$KEEP" || true) versions, $(grep -c '^INSERT INTO public.app_users' "$KEEP" || true) people -> $KEEP"
   fi
 fi
 
-LOG="${TMPDIR:-/tmp}/southpark-build-$(date +%Y%m%d-%H%M%S).log"
+LOG="${TMPDIR:-/tmp}/towns-build-$(date +%Y%m%d-%H%M%S).log"
 (cd "$PROJECT" && effortless build -continueOnError) > "$LOG" 2>&1 || true
 FAILED="$(grep -E '^\[cli\]   FAILED:' "$LOG" || true)"
 

@@ -27,7 +27,7 @@ test('pressing Export to Excel on the Excel stop saves the workbook through a na
     assert.equal(await page.run(`location.pathname === window.__path`), true, 'and the page did not go to the file\'s address');
     // the link a click can use: the file's name, pointing at the finished export
     const link = await page.run(`(() => { const a = document.querySelector('#message a.save-link'); return [a.textContent, a.getAttribute('href'), a.download]; })()`);
-    assert.deepEqual([link[0] === link[2], link[1]], [true, '/api/town-admin/jobs/model-export/download']);
+    assert.deepEqual([link[0] === link[2], link[1]], [true, '/api/town-admin/jobs/tables-export/download']);
     const got = await fetch(`http://127.0.0.1:${PORT}${link[1]}`);
     assert.equal(got.status, 200, 'and the file is there when the link is clicked');
   } finally { await page.close(); app.stop(); }

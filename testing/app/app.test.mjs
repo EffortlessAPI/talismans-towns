@@ -17,7 +17,7 @@ import { PROJECT, everyRuleOff, loadDatabase, startApp, tempDir, townHub } from 
 
 const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
-  const dir = tempDir('southpark-hub-');
+  const dir = tempDir('towns-hub-');
   const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
@@ -42,15 +42,15 @@ test('a new individual gets its candidates, and loses them when it goes', () => 
   ws.insert('Things', { ThingId: 'Wendy', Label: 'Wendy', Kind: 'individual', SortOrder: 99, Portrait: null });
   const added = syncCandidates(ws, 500000);
   // The tests' town has 8 individuals before, and 8 object properties (her six, isAncestorOf and isSiblingOf): each property in both
-  // directions with each of them, and membership of 3 classes (Person, School and Student).
+  // directions with each of them, and membership of 4 classes (Person, Building, School and Student).
   assert.deepEqual([ws.rows('Things').filter((t) => t.Kind === 'individual').length - 1, ws.rows('Properties').filter((p) => p.PropertyKind === 'object').length,
-    ws.rows('Things').filter((t) => t.Kind === 'class').length], [8, 8, 3], 'the town the test starts from');
-  assert.equal(ws.rows('Statements').length - before.s, 8 * 2 * 8 + 3);
-  assert.ok(ws.get('Firings', 'subproperty:Randy|isParentOf|Wendy>Randy|isAncestorOf|Wendy'), 'a parent is an ancestor');
-  assert.ok(ws.get('Firings', 'transitive:Marvin|isAncestorOf|Randy+Randy|isAncestorOf|Wendy>Marvin|isAncestorOf|Wendy'), 'and an ancestor of an ancestor');
+    ws.rows('Things').filter((t) => t.Kind === 'class').length], [8, 8, 4], 'the town the test starts from');
+  assert.equal(ws.rows('Statements').length - before.s, 8 * 2 * 8 + 4);
+  assert.ok(ws.get('Firings', 'subproperty:Martin|isParentOf|Wendy>Martin|isAncestorOf|Wendy'), 'a parent is an ancestor');
+  assert.ok(ws.get('Firings', 'transitive:Otto|isAncestorOf|Martin+Martin|isAncestorOf|Wendy>Otto|isAncestorOf|Wendy'), 'and an ancestor of an ancestor');
   assert.equal(ws.rows('DisjointChecks').length - before.d, 2 * 8);
-  assert.ok(ws.get('Firings', 'chain:Marvin|isParentOf|Randy+Randy|isParentOf|Wendy>Marvin|isGrandparentOf|Wendy'));
-  assert.equal(ws.get('Statements', 'Wendy|isFriendOf|Stan').SortOrder >= 500000, true);
+  assert.ok(ws.get('Firings', 'chain:Otto|isParentOf|Martin+Martin|isParentOf|Wendy>Otto|isGrandparentOf|Wendy'));
+  assert.equal(ws.get('Statements', 'Wendy|isFriendOf|Donny').SortOrder >= 500000, true);
   assert.equal(added.removed, 0);
   ws.remove('Things', 'Wendy');
   syncCandidates(ws, 600000);
@@ -60,8 +60,8 @@ test('a new individual gets its candidates, and loses them when it goes', () => 
 
 test('the workspace refuses what the rulebook does not allow', () => {
   const ws = new Workspace(HUB);
-  assert.throws(() => ws.patch('Statements', 'Marvin|isParentOf|Randy', { Holds: true }), /is computed/);
-  assert.throws(() => ws.patch('Statements', 'Marvin|isParentOf|Randy', { Subject: 'Nobody' }), /Things has no row "Nobody"/);
+  assert.throws(() => ws.patch('Statements', 'Otto|isParentOf|Martin', { Holds: true }), /is computed/);
+  assert.throws(() => ws.patch('Statements', 'Otto|isParentOf|Martin', { Subject: 'Nobody' }), /Things has no row "Nobody"/);
   assert.throws(() => ws.patch('Rules', 'inverse', { SortOrder: 'first' }), /whole number/);
   assert.throws(() => ws.patch('Rules', 'inverse', { RuleId: 'other' }), /key .* cannot be changed/);
   assert.throws(() => ws.insert('Rules', { RuleId: 'inverse' }), /already has a row/);
@@ -76,7 +76,7 @@ test('the file is written (by Make v1) with the stored rows, as UTF-8, as versio
   const was = { inverse: ws.get('Rules', 'inverse').IsEnabled, symmetric: ws.get('Rules', 'symmetric').IsEnabled };
   ws.patch('Rules', 'inverse', { IsEnabled: !was.inverse });
   assert.equal(ws.changes().total, 1, 'the rule switched is a change');
-  ws.patch('PageTexts', 'title', { Text: 'South Park facts — café edition' });
+  ws.patch('PageTexts', 'title', { Text: 'Bremen facts — café edition' });
   ws.settle(3);
   ws.writeFile();
   assert.equal(ws.changes().total, 0);
@@ -149,13 +149,13 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       assert.ok(page.properties.some((p) => p.label === 'is cousin of'), 'the Add fact form offers it');
       // 2. A fact with it, about a name the rulebook has never seen but a portrait answers to.
       await api('POST', '/api/rules/symmetric/switch', { on: true });
-      const added = await api('POST', '/api/facts', { subject: 'Stan', property: 'isCousinOf', object: 'Kenny McCormick' });
+      const added = await api('POST', '/api/facts', { subject: 'Donny', property: 'isCousinOf', object: 'Milo Novak' });
       assert.equal(added.added, true);
       page = added.page;
-      const kenny = page.things.find((t) => t.label === 'Kenny McCormick');
-      assert.match(kenny.portrait_image, /Kenny-mccormick\.png/, 'the new thing found its portrait by name');
+      const milo = page.things.find((t) => t.label === 'Milo Novak');
+      assert.match(decodeURIComponent(milo.portrait_image), /^data:image\/svg\+xml.*effortless-town-portrait/, 'the new thing found its portrait by name');
       const cards = page.conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text} | ${c.card_text}`);
-      assert.ok(cards.includes('Kenny McCormick is cousin of Stan | Worked out by the symmetric rule from “Stan is cousin of Kenny McCormick”.'), cards.join('\n'));
+      assert.ok(cards.includes('Milo Novak is cousin of Donny | Worked out by the symmetric rule from “Donny is cousin of Milo Novak”.'), cards.join('\n'));
       // 3. Wording is a row too.
       await api('PATCH', '/api/town-admin/tables/FiringKinds/rows/symmetric', { Wording: 'both-ways rule' });
       page = await api('GET', '/api/page');
@@ -191,7 +191,7 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
 // must still reach the page, quickly. (Until 2026-11-26 every click went
 // python3 -> node -> temp files, about 0.5 s each.)
 test('the TypeScript engine computes in the app process, with no python3 on the PATH', async () => {
-  const bin = tempDir('southpark-bin-');
+  const bin = tempDir('towns-bin-');
   for (const tool of ['node', 'npm']) {
     const found = spawnSync('which', [tool], { encoding: 'utf8' }).stdout.trim();
     assert.ok(found, `${tool} is on this machine`);
@@ -211,7 +211,7 @@ test('the TypeScript engine computes in the app process, with no python3 on the 
       const page = await api('GET', '/api/page');
       timings.push(Date.now() - started);
       const cards = page.conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text}`).sort();
-      assert.deepEqual(cards, on ? ['Randy is child of Marvin', 'Shelly is child of Randy', 'Stan is child of Randy'] : []);
+      assert.deepEqual(cards, on ? ['Donny is child of Martin', 'Martin is child of Otto', 'Tessa is child of Martin'] : []);
     }
     const ts = (await api('GET', '/api/health')).engines.find((e) => e.id === 'typescript');
     assert.ok(ts.lastMs < 300, `one evaluation took ${ts.lastMs} ms`);
@@ -254,7 +254,7 @@ test('Compare the engines reports each engine\'s computation time, not a cache r
 // computations had taken 6 and 165 ms, and the owner asked whether those engines ran at all.
 test('the time beside the engine is its computation time, not the time to read a kept answer', async () => {
   const port = 43291;
-  const app = await startApp({ port, env: { RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  const app = await startApp({ port, env: { RULEBOOK_PATH: copyOfHub() } });
   try {
     const get = async (url) => {
       const r = await fetch(`http://127.0.0.1:${port}${url}`);
@@ -271,9 +271,10 @@ test('the time beside the engine is its computation time, not the time to read a
         const hers = await get(`/api/page?backend=${e.id}`);
         const took = (await get('/api/engines')).engines.find((x) => x.id === e.id).lastMs;
         if (hers.pageMs !== took) wrong.push(`her page, ${e.label}, ${read} read: shown ${hers.pageMs} ms, the computation took ${took} ms`);
-        const town = await get(`/api/sdlaf?backend=${e.id}`);
-        const modelTook = town.engines.find((x) => x.id === e.id).lastMs;
-        if (town.ms !== modelTook) wrong.push(`the model's page, ${e.label}, ${read} read: shown ${town.ms} ms, the computation took ${modelTook} ms`);
+        // (the town's pages: the time is the one the town's tables took on that engine, for the same rows)
+        const town = await get(`/api/town?backend=${e.id}`);
+        const tablesTook = (await get(`/api/tables/facts?backend=${e.id}`)).ms;
+        if (town.ms !== tablesTook || town.engine !== e.id) wrong.push(`the town's pages, ${e.label}, ${read} read: shown ${town.ms} ms on ${town.engine}, the tables took ${tablesTook} ms`);
       }
     }
     assert.deepEqual(wrong, []);
@@ -286,7 +287,7 @@ test('the time beside the engine is its computation time, not the time to read a
 // the rulebook file (scripts/erb_project.py reset_db). The Postgres engine went on believing its
 // tables held the rows it had mirrored there, so the views answered for the file's rows. On
 // 2026-11-28 another session's build reloaded the model's database under the running app, whose
-// page then failed with "The engine computed no row Kyle|isParentOf|Shelly of Parenthoods" (a
+// page then failed with "The engine computed no row Dax|isParentOf|Tessa of Parenthoods" (a
 // fact stated in the app and not yet saved). A change to a row the file also has is answered
 // wrongly and says nothing, which is what this test does.
 test('the Postgres engine mirrors the live rows again after its database is loaded again from the file', async () => {
@@ -300,7 +301,7 @@ test('the Postgres engine mirrors the live rows again after its database is load
     await everyRuleOff(api);
     assert.deepEqual(await cards(), [], 'with every rule off nothing is concluded');
     await api('POST', '/api/rules/inverse/switch', { on: true });
-    const live = ['Randy is child of Marvin', 'Shelly is child of Randy', 'Stan is child of Randy'];
+    const live = ['Donny is child of Martin', 'Martin is child of Otto', 'Tessa is child of Martin'];
     assert.deepEqual(await cards(), live, 'the rules switched in the app, not saved');
     loadDatabase(new URL(app.databaseUrl).pathname.slice(1));   // made again and loaded from the build, as reset_db does
     assert.deepEqual(await cards(), live, 'the page still answers for the rows the app holds');
@@ -384,7 +385,7 @@ test('Excel round trip, in the background: the export with one cell edited impor
     assert.equal(exportJob.ok, true, exportJob.error);
     const exported = await fetch(`${base}/api/town-admin/jobs/export/download`);
     assert.equal(exported.status, 200, 'the finished export downloads');
-    const dir = tempDir('southpark-xlsx-');
+    const dir = tempDir('towns-xlsx-');
     const original = path.join(dir, 'exported.xlsx'), edited = path.join(dir, 'edited.xlsx');
     fs.writeFileSync(original, Buffer.from(await exported.arrayBuffer()));
     assert.equal(fs.statSync(original).size, exportJob.result.bytes);

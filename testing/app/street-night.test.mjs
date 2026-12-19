@@ -1,4 +1,4 @@
-// South Park Street: the night goes by one and a half times as fast as the day (owner, 2026-12-13: "have the nighttime go 1.5x
+// Town Street: the night goes by one and a half times as fast as the day (owner, 2026-12-13: "have the nighttime go 1.5x
 // as fast as it does right now"). Nothing happens on the street at night, so a film or a reader waits through it for the next
 // morning. Held here, in a real browser on the real model: the clock's own step is 1.5 times as long by night as by day at the
 // same speed, the night is the same hours the picture is dark for, and the running day really steps that way.
@@ -11,7 +11,7 @@ import { openPage } from './browser.mjs';
 
 test('the night goes by one and a half times as fast as the day', async () => {
   const app = await startApp({ engine: 'typescript', port: 43287 });
-  const page = await openPage('http://127.0.0.1:43287/sdlaf-model/street/');
+  const page = await openPage('http://127.0.0.1:43287/v2/street/');
   try {
     await page.until(`window.street && street.plan()`, 'the street');
     assert.equal(await page.run(`typeof street.advance`), 'function', 'the street says how far its clock goes in a step');

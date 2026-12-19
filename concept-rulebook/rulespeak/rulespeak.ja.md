@@ -1,4 +1,4 @@
-# 📘 Talisman's South Park ontology explainer: the concept form — ドキュメント
+# 📘 Effortless Towns: the concept form — ドキュメント
 
 _This ontology in the concept form: a table of individuals, a table per class, a table or a column per property, and ERBTables and ERBFields for what the structure cannot say. orchestration/ontology_form.py wrote it; injecting it over the ontology brings the ontology's things, properties, axioms and facts in line with these tables._
 
@@ -16,15 +16,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Portrait | 定義済みの属性。 | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | 定義済みの属性。 | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Is Carried | 空文字列とき真。 | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
+| Badge | 定義済みの属性。 | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Label | Sort Order | Sub Class of | Is Carried |
-|---|---|---|---|
-| Otto | 1 | — | false |
-| Martin | 2 | — | false |
-| Clara | 3 | — | false |
+| Label | Sort Order | Sub Class of | Is Carried | Badge |
+|---|---|---|---|---|
+| Otto | 1 | — | false | — |
+| Martin | 2 | — | false | — |
+| Clara | 3 | — | false | — |
 
 </details>
 
@@ -47,6 +48,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | — | 12 Old Mill Rd | — |
 
 </details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | 定義済みの属性。 | _The individual's row in Things._ |
+| Is Asserted | 空文字列とき真。 | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
@@ -144,12 +151,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | 定義済みの属性。 | _The value._ |
-
-| 用語 | 説明 | 補足コメント |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -186,10 +187,10 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
-| **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
-| Display Name | 定義済みの属性。 | _The name on the portrait's Fandom page._ |
-| Page | 定義済みの属性。 | _The Fandom page credited for the portrait._ |
-| Image | 定義済みの属性。 | _The original Fandom image._ |
+| **Portrait** | The pictures of the town's people and places, including those of people a reader may add. | — |
+| Display Name | 定義済みの属性。 | _The name the portrait goes by._ |
+| Page | 定義済みの属性。 | _Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it._ |
+| Image | 定義済みの属性。 | _The picture itself: the drawing the app made from the town's description of it, or an image's address._ |
 | Sort Order | 定義済みの属性。 | _Position in the credits._ |
 | Name | display name と同じ。 | _Order 1. The portrait's name._ |
 
@@ -220,13 +221,16 @@ _ƒ は計算列を示します。_
 | Portrait | 定義済みの属性。 | _For a class: The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | 定義済みの属性。 | _For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Is Carried | 空文字列とき真。 | _For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has._ |
+| Badge | 定義済みの属性。 | _For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 | Is User Addable | 空文字列とき真。 | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | 空文字列とき真。 | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | 空文字列とき真。 | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Is Out of Ontology | 空文字列とき真。 | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Pick Group | 定義済みの属性。 | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
+| Inverse Wording | 定義済みの属性。 | _For a property: How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
+| Lineage | 定義済みの属性。 | _For a property: For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
 | Value Node Label | 定義済みの属性。 | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | 定義済みの属性。 | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | 定義済みの属性。 | _For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | 定義済みの属性。 | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | 定義済みの属性。 | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | 定義済みの属性。 | _For a property: Position of this property in the current-record summary._ |
@@ -239,11 +243,11 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is Carried | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is Carried | Badge | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -263,9 +267,11 @@ _ƒ は計算列を示します。_
 | Is Out of Ontology | 空文字列とき真。 | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Is Carried | 空文字列とき真。 | _For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has._ |
 | Pick Group | 定義済みの属性。 | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
+| Inverse Wording | 定義済みの属性。 | _For a property: How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
+| Lineage | 定義済みの属性。 | _For a property: For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
 | Sort Order | 定義済みの属性。 | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | 定義済みの属性。 | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | 定義済みの属性。 | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | 定義済みの属性。 | _For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | 定義済みの属性。 | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | 定義済みの属性。 | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | 定義済みの属性。 | _For a property: Position of this property in the current-record summary._ |
@@ -278,11 +284,11 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -290,6 +296,7 @@ _ƒ は計算列を示します。_
 
 - **thing**は**portrait**を 1 件参照できます
 - **person**は**thing**をちょうど 1 件参照します
+- **building**は**thing**をちょうど 1 件参照します
 - **school**は**thing**をちょうど 1 件参照します
 - **student**は**thing**をちょうど 1 件参照します
 - **teacher**は**thing**をちょうど 1 件参照します
@@ -300,7 +307,6 @@ _ƒ は計算列を示します。_
 - **is friend of**は**thing**をちょうど 1 件参照します
 - **attend**は**student**をちょうど 1 件参照します
 - **attend**は**school**をちょうど 1 件参照します
-- **has age**は**thing**をちょうど 1 件参照します
 - **is grandparent of**は**thing**をちょうど 1 件参照します
 - **is ancestor of**は**thing**をちょうど 1 件参照します
 - **is sibling of**は**person**をちょうど 1 件参照します
@@ -324,6 +330,8 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - thingは labelおよびsort order を持た**なければなりません**。
 - personは「thing」をちょうど 1 件参照し**なければなりません**。
 - personは 「Asserted」であるかどうかを記録し**なければなりません**。
+- buildingは「thing」をちょうど 1 件参照し**なければなりません**。
+- buildingは 「Asserted」であるかどうかを記録し**なければなりません**。
 - schoolは「thing」をちょうど 1 件参照し**なければなりません**。
 - schoolは 「Asserted」であるかどうかを記録し**なければなりません**。
 - studentは「thing」をちょうど 1 件参照し**なければなりません**。
@@ -342,8 +350,6 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - is friend ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - attendは、subjectとして「student」をちょうど 1 件参照し**なければなりません**。
 - attendは、objectとして「school」をちょうど 1 件参照し**なければなりません**。
-- has ageは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
-- has ageは value を持た**なければなりません**。
 - is grandparent ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is grandparent ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is ancestor ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。

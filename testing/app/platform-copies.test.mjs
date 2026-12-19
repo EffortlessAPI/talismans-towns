@@ -12,7 +12,7 @@ const repo = path.resolve(project, '../..');
 const COPIES = ['orchestration/ontology_form.py', 'orchestration/ontology_owl.py', 'orchestration/owl_reasoner.py', 'scripts/rulebook_layout.py', 'orchestration/live_substrates.py', 'orchestration/shared.py',
   'scripts/erb_project.py', 'execution-substrates/owl/take-test.py',
   // The three modules above load rulebook-to-ontology's own Python, which the root build writes here.
-  ...['ontology_form.py', 'ontology_owl.py', 'rulebook_layout.py', 'domain_ontology.py', 'shapes.py', 'reading.py', 'rulebook_to_ontology.py', 'ontology_to_rulebook.py', 'form/ontology-form.json',
+  ...['ontology_form.py', 'ontology_owl.py', 'rulebook_layout.py', 'domain_ontology.py', 'shapes.py', 'reading.py', 'rulebook_to_ontology.py', 'ontology_to_rulebook.py', 'reasoning.py', 'form/ontology-form.json',
     // rulebook_to_ontology.py imports formulas.py, which runs rulebook-to-owl's translation vendored beside it.
     'formulas.py', 'rulebook_to_owl/inject-into-owl.py', 'rulebook_to_owl/owl_names.py', 'rulebook_to_owl/orchestration/__init__.py',
     'rulebook_to_owl/orchestration/formula_parser.py', 'rulebook_to_owl/orchestration/shared.py', 'rulebook_to_owl/orchestration/erb_build_parameters.py']
@@ -20,7 +20,7 @@ const COPIES = ['orchestration/ontology_form.py', 'orchestration/ontology_owl.py
 for (const file of COPIES) {
   test(`app/platform/${file} is the platform's ${file}`, () => {
     assert.equal(fs.readFileSync(path.join(project, 'app/platform', file), 'utf8'), fs.readFileSync(path.join(repo, file), 'utf8'),
-      `copy it again: cp ${file} rulebook-examples/talismans-southpark-ontology/app/platform/${file}`);
+      `copy it again: cp ${file} rulebook-examples/talismans-towns/app/platform/${file}`);
   });
 }
 

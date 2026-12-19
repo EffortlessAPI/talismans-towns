@@ -1,5 +1,25 @@
 [
   {
+    "page_text_id": "account-setup",
+    "text": "Sign-in setup",
+    "name": "account-setup"
+  },
+  {
+    "page_text_id": "account-sign-out",
+    "text": "Sign out",
+    "name": "account-sign-out"
+  },
+  {
+    "page_text_id": "account-switch",
+    "text": "Switch person",
+    "name": "account-switch"
+  },
+  {
+    "page_text_id": "account-title",
+    "text": "{name}: your account",
+    "name": "account-title"
+  },
+  {
     "page_text_id": "add-button",
     "text": "Add fact",
     "name": "add-button"
@@ -11,7 +31,7 @@
   },
   {
     "page_text_id": "add-hint",
-    "text": "Try Sharon, is parent of, Stan. Then try Sharon, is parent of, Randy with the disjoint rule on.",
+    "text": "Try Clara, is parent of, Donny. Then try Clara, is parent of, Martin with the disjoint rule on.",
     "name": "add-hint"
   },
   {
@@ -215,14 +235,54 @@
     "name": "admin-title"
   },
   {
+    "page_text_id": "app-here",
+    "text": "You are here",
+    "name": "app-here"
+  },
+  {
+    "page_text_id": "app-open",
+    "text": "Open",
+    "name": "app-open"
+  },
+  {
+    "page_text_id": "app-v1-text",
+    "text": "Four tabs: Talisman's explainer and the town as two sides of one coin, then the forms down the line. The five-part series One Town, One Ontology shows this one.",
+    "name": "app-v1-text"
+  },
+  {
+    "page_text_id": "app-v2-text",
+    "text": "A line of ten stops. Each shows the model in one more form, with the town's graph beside it.",
+    "name": "app-v2-text"
+  },
+  {
+    "page_text_id": "apps-heading",
+    "text": "Two ways through the same town",
+    "name": "apps-heading"
+  },
+  {
     "page_text_id": "back-to",
     "text": "Back to {tab}",
     "name": "back-to"
   },
   {
-    "page_text_id": "bar-changes-label",
-    "text": "What is unsaved, and the versions",
-    "name": "bar-changes-label"
+    "page_text_id": "bar-badge-more",
+    "text": "10+",
+    "name": "bar-badge-more"
+  },
+  {
+    "page_text_id": "bar-blank",
+    "text": "Start blank",
+    "name": "bar-blank"
+  },
+  {
+    "page_text_id": "bar-blank-done",
+    "text": "Every fact and every rule is switched off. Nothing was removed.",
+    "name": "bar-blank-done"
+  },
+  {
+    "page_text_id": "bar-blank-hint",
+    "text": "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.",
+    "name": "bar-blank-hint"
   },
   {
     "page_text_id": "bar-close",
@@ -255,11 +315,6 @@
     "name": "bar-excel-heading"
   },
   {
-    "page_text_id": "bar-model-rows",
-    "text": "Save also writes the model's rulebook file: {count} of its rows follow these changes.",
-    "name": "bar-model-rows"
-  },
-  {
     "page_text_id": "bar-more",
     "text": "More",
     "name": "bar-more"
@@ -285,14 +340,29 @@
     "name": "bar-reasoner"
   },
   {
+    "page_text_id": "bar-redo",
+    "text": "Redo",
+    "name": "bar-redo"
+  },
+  {
     "page_text_id": "bar-save-count",
     "text": "Save {count} changes",
     "name": "bar-save-count"
   },
   {
     "page_text_id": "bar-save-hint",
-    "text": "Saves the rows as the next version, in this app's database. No rulebook file is written: Make v1 on the Versions page does that.",
+    "text": "Opens the Versions page, where this version is named and saved as the next one, in this app's database. No rulebook file is written: Make v1 there does that. Ctrl or Command S does the same.",
     "name": "bar-save-hint"
+  },
+  {
+    "page_text_id": "bar-save-list-derived",
+    "text": "and {count} rows the rules read, added or taken away to match",
+    "name": "bar-save-list-derived"
+  },
+  {
+    "page_text_id": "bar-save-list-hint",
+    "text": "Lists what is unsaved and names this version as the next one, right here, in this app's database. The number is how many changes are unsaved.",
+    "name": "bar-save-list-hint"
   },
   {
     "page_text_id": "bar-save-one",
@@ -310,9 +380,199 @@
     "name": "bar-saving"
   },
   {
+    "page_text_id": "bar-undo",
+    "text": "Undo",
+    "name": "bar-undo"
+  },
+  {
     "page_text_id": "bar-versions-link",
     "text": "All versions of the rulebook",
     "name": "bar-versions-link"
+  },
+  {
+    "page_text_id": "boot-failed",
+    "text": "Your town designer could not start: {reason}",
+    "name": "boot-failed"
+  },
+  {
+    "page_text_id": "boot-hide",
+    "text": "Hide",
+    "name": "boot-hide"
+  },
+  {
+    "page_text_id": "boot-hint-foundations",
+    "text": "Postgres starts inside your designer, the town’s two databases are loaded, and Postgres works out the whole town once.",
+    "name": "boot-hint-foundations"
+  },
+  {
+    "page_text_id": "boot-hint-ground",
+    "text": "A workload of your own is made on Control Plane, the designer’s image is pulled and its container starts.",
+    "name": "boot-hint-ground"
+  },
+  {
+    "page_text_id": "boot-hint-moving-in",
+    "text": "The street is worked out: who lives where, who goes to which school and how.",
+    "name": "boot-hint-moving-in"
+  },
+  {
+    "page_text_id": "boot-hint-rules",
+    "text": "The generated TypeScript and the OWL and SHACL rules each work out the whole town once, so every engine is warm.",
+    "name": "boot-hint-rules"
+  },
+  {
+    "page_text_id": "boot-hint-tools",
+    "text": "The rulebook editors, Excel in and out, and the documentation are checked to be in place.",
+    "name": "boot-hint-tools"
+  },
+  {
+    "page_text_id": "boot-off",
+    "text": "Your town designer is off",
+    "name": "boot-off"
+  },
+  {
+    "page_text_id": "boot-off-in",
+    "text": "Switches off in {time}",
+    "name": "boot-off-in"
+  },
+  {
+    "page_text_id": "boot-off-in-hint",
+    "text": "Thirty minutes after the last thing you did on this site (a click, a key, a scroll), your town designer is switched off: what was saved is kept, what was not goes with it. Doing anything starts the count again; a page that is only open does not.",
+    "name": "boot-off-in-hint"
+  },
+  {
+    "page_text_id": "boot-part-docs",
+    "text": "the documentation",
+    "name": "boot-part-docs"
+  },
+  {
+    "page_text_id": "boot-part-editors",
+    "text": "the editors",
+    "name": "boot-part-editors"
+  },
+  {
+    "page_text_id": "boot-part-excel",
+    "text": "Excel",
+    "name": "boot-part-excel"
+  },
+  {
+    "page_text_id": "boot-part-street",
+    "text": "the street",
+    "name": "boot-part-street"
+  },
+  {
+    "page_text_id": "boot-ready",
+    "text": "Your town designer is ready",
+    "name": "boot-ready"
+  },
+  {
+    "page_text_id": "boot-restart",
+    "text": "Restart",
+    "name": "boot-restart"
+  },
+  {
+    "page_text_id": "boot-restart-hint",
+    "text": "Keeps what was saved in it, switches it off and starts a fresh one",
+    "name": "boot-restart-hint"
+  },
+  {
+    "page_text_id": "boot-show",
+    "text": "Show what it did",
+    "name": "boot-show"
+  },
+  {
+    "page_text_id": "boot-site",
+    "text": "Your designs open in this site itself",
+    "name": "boot-site"
+  },
+  {
+    "page_text_id": "boot-site-hint",
+    "text": "As an admin, your designs open in the site’s own process: a change to its code is there as soon as the site restarts, and there is no designer to start or stop. The newest house of each admin design is a template for everybody.",
+    "name": "boot-site-hint"
+  },
+  {
+    "page_text_id": "boot-site-no-restart",
+    "text": "Your designs open in this site itself: there is no designer of yours to start or stop.",
+    "name": "boot-site-no-restart"
+  },
+  {
+    "page_text_id": "boot-start",
+    "text": "Start",
+    "name": "boot-start"
+  },
+  {
+    "page_text_id": "boot-step-foundations",
+    "text": "Laying the foundations",
+    "name": "boot-step-foundations"
+  },
+  {
+    "page_text_id": "boot-step-ground",
+    "text": "Breaking ground",
+    "name": "boot-step-ground"
+  },
+  {
+    "page_text_id": "boot-step-moving-in",
+    "text": "Moving everyone in",
+    "name": "boot-step-moving-in"
+  },
+  {
+    "page_text_id": "boot-step-rules",
+    "text": "Teaching the town its rules",
+    "name": "boot-step-rules"
+  },
+  {
+    "page_text_id": "boot-step-tools",
+    "text": "Putting in the tools",
+    "name": "boot-step-tools"
+  },
+  {
+    "page_text_id": "boot-stop",
+    "text": "Stop",
+    "name": "boot-stop"
+  },
+  {
+    "page_text_id": "boot-stop-hint",
+    "text": "Keeps what was saved in it and switches it off; what was not saved goes with it",
+    "name": "boot-stop-hint"
+  },
+  {
+    "page_text_id": "boot-title",
+    "text": "Getting your town designer ready",
+    "name": "boot-title"
+  },
+  {
+    "page_text_id": "brand",
+    "text": "Effortless Town Designer",
+    "name": "brand"
+  },
+  {
+    "page_text_id": "brand-home-hint",
+    "text": "{app}: back to where it starts",
+    "name": "brand-home-hint"
+  },
+  {
+    "page_text_id": "brand-home-towns",
+    "text": "Back to your town designs, to open another or to mix two",
+    "name": "brand-home-towns"
+  },
+  {
+    "page_text_id": "brand-to-v2",
+    "text": "New: {app}",
+    "name": "brand-to-v2"
+  },
+  {
+    "page_text_id": "brand-to-v2-hint",
+    "text": "The new way through this town: a line of ten stops, each showing the model in one more form with the town's graph beside it.",
+    "name": "brand-to-v2-hint"
+  },
+  {
+    "page_text_id": "brand-v1",
+    "text": "One town, four sides",
+    "name": "brand-v1"
+  },
+  {
+    "page_text_id": "brand-v2",
+    "text": "One model, ten forms",
+    "name": "brand-v2"
   },
   {
     "page_text_id": "byline-author",
@@ -333,6 +593,16 @@
     "page_text_id": "byline-suffix",
     "text": "· Intentional Arrangement",
     "name": "byline-suffix"
+  },
+  {
+    "page_text_id": "chat-hint",
+    "text": "Say in words what should change in the town and a language model changes it. Click anywhere else and this closes; the conversation is kept.",
+    "name": "chat-hint"
+  },
+  {
+    "page_text_id": "chat-open",
+    "text": "Discuss",
+    "name": "chat-open"
   },
   {
     "page_text_id": "concepts-a-member",
@@ -731,8 +1001,33 @@
   },
   {
     "page_text_id": "credits-summary",
-    "text": "Fandom supplies the character and location images",
+    "text": "Where the pictures come from",
     "name": "credits-summary"
+  },
+  {
+    "page_text_id": "edit-added",
+    "text": "added {key} to {table}",
+    "name": "edit-added"
+  },
+  {
+    "page_text_id": "edit-changed",
+    "text": "changed {fields} of {key} in {table}",
+    "name": "edit-changed"
+  },
+  {
+    "page_text_id": "edit-derived",
+    "text": "{count} rows the rules read",
+    "name": "edit-derived"
+  },
+  {
+    "page_text_id": "edit-more",
+    "text": "{what}, and {count} more",
+    "name": "edit-more"
+  },
+  {
+    "page_text_id": "edit-removed",
+    "text": "removed {key} from {table}",
+    "name": "edit-removed"
   },
   {
     "page_text_id": "editor-failed",
@@ -750,9 +1045,9 @@
     "name": "editor-heading-ontology"
   },
   {
-    "page_text_id": "editor-heading-sdlaf",
-    "text": "The rulebook editor, on the model's rulebook",
-    "name": "editor-heading-sdlaf"
+    "page_text_id": "editor-heading-tables",
+    "text": "The rulebook editor, on the town's tables",
+    "name": "editor-heading-tables"
   },
   {
     "page_text_id": "editor-retry",
@@ -790,6 +1085,21 @@
     "name": "engine-label"
   },
   {
+    "page_text_id": "engine-short-owl",
+    "text": "OWL & SHACL",
+    "name": "engine-short-owl"
+  },
+  {
+    "page_text_id": "engine-short-postgres",
+    "text": "Postgres",
+    "name": "engine-short-postgres"
+  },
+  {
+    "page_text_id": "engine-short-typescript",
+    "text": "TypeScript",
+    "name": "engine-short-typescript"
+  },
+  {
     "page_text_id": "engine-timing",
     "text": "{ms} ms",
     "name": "engine-timing"
@@ -798,11 +1108,6 @@
     "page_text_id": "engine-unavailable",
     "text": "{engine} is not available: {reason}",
     "name": "engine-unavailable"
-  },
-  {
-    "page_text_id": "fandom-link",
-    "text": "{name} on Fandom",
-    "name": "fandom-link"
   },
   {
     "page_text_id": "file-held-base",
@@ -825,24 +1130,24 @@
     "name": "file-held-start"
   },
   {
-    "page_text_id": "file-model-held-base",
-    "text": "The model's rulebook file ({file}) was saved from outside, but it is not of rulebook v{number}, so loading it would undo what was saved since. Make v{number} the new version 1 first, or bring its changes in by Excel.",
-    "name": "file-model-held-base"
-  },
-  {
-    "page_text_id": "file-model-refused",
-    "text": "The model's rulebook file ({file}) was saved from outside but could not be taken in: {reason}",
-    "name": "file-model-refused"
-  },
-  {
-    "page_text_id": "file-model-waiting-unsaved",
-    "text": "The model's rulebook file ({file}) was saved from outside, but there are unsaved changes here, so it was not loaded by itself. Save or discard them and it is taken in.",
-    "name": "file-model-waiting-unsaved"
-  },
-  {
     "page_text_id": "file-refused-hub",
     "text": "{file} changed on disk and could not be loaded: {reason}",
     "name": "file-refused-hub"
+  },
+  {
+    "page_text_id": "file-tables-held-base",
+    "text": "The town's tables were saved from their rulebook editor ({file}), but the editor was not handed rulebook v{number}, so loading its Save would undo what was saved since. Open the Rulebook stop again (the editor is handed the town as it is now) and make the change there.",
+    "name": "file-tables-held-base"
+  },
+  {
+    "page_text_id": "file-tables-refused",
+    "text": "The town's tables were saved from their rulebook editor ({file}) but what they say could not be taken in: {reason}",
+    "name": "file-tables-refused"
+  },
+  {
+    "page_text_id": "file-tables-waiting-unsaved",
+    "text": "The town's tables were saved from their rulebook editor ({file}), but the town has changed here since the editor was handed it and there are unsaved changes, so the Save was not loaded by itself. Save or discard the changes here and it is taken in.",
+    "name": "file-tables-waiting-unsaved"
   },
   {
     "page_text_id": "file-taken-concept",
@@ -855,9 +1160,14 @@
     "name": "file-taken-hub"
   },
   {
-    "page_text_id": "file-taken-model",
-    "text": "Rulebook v{number}: {file} was saved from outside this app (the model's rulebook editor, or by hand) and {rows} of its rows were taken into the ontology.",
-    "name": "file-taken-model"
+    "page_text_id": "file-taken-tables",
+    "text": "Rulebook v{number}: the town's tables were saved from their rulebook editor ({file}) and what they say was taken into the rulebook: {rows} of its rows changed.",
+    "name": "file-taken-tables"
+  },
+  {
+    "page_text_id": "file-taken-tables-unsaved",
+    "text": "The town's tables were saved from their rulebook editor, which held the town as it is here, unsaved changes and all. Rows of the rulebook it changed: {rows}. Review them, then save.",
+    "name": "file-taken-tables-unsaved"
   },
   {
     "page_text_id": "file-waiting-unsaved",
@@ -911,8 +1221,13 @@
   },
   {
     "page_text_id": "footer-credit",
-    "text": "A rebuild of Jessica Talisman’s South Park Ontology Explainer for Intentional Arrangement, made from a rulebook. The model, wording and layout follow her page. South Park is the work of Trey Parker and Matt Stone; the portraits are Fandom images.",
+    "text": "A rebuild of Jessica Talisman’s ontology explainer for Intentional Arrangement, made from a rulebook. The model, wording and layout of this page follow hers; the town and its people are this project’s own.",
     "name": "footer-credit"
+  },
+  {
+    "page_text_id": "footer-swap",
+    "text": "In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated.",
+    "name": "footer-swap"
   },
   {
     "page_text_id": "form-replaced",
@@ -930,14 +1245,274 @@
     "name": "form-switch-ontology"
   },
   {
-    "page_text_id": "form-switch-sdlaf",
-    "text": "The town as a model",
-    "name": "form-switch-sdlaf"
+    "page_text_id": "form-switch-tables",
+    "text": "The town as tables",
+    "name": "form-switch-tables"
   },
   {
     "page_text_id": "grade-input-note",
     "text": "For has grade level, enter an integer (a number with no fractional part), such as 4 or 5. This form checks integer input as an application check. For has role, enter text such as Student. A new grade or role replaces that person’s previous active value in this page’s current record. Uncheck a role fact to clear it.",
     "name": "grade-input-note"
+  },
+  {
+    "page_text_id": "home-drag-hint",
+    "text": "Click the house to open it. Drag it onto another house to bring its facts into that house's rules.",
+    "name": "home-drag-hint"
+  },
+  {
+    "page_text_id": "home-drop-all",
+    "text": "All",
+    "name": "home-drop-all"
+  },
+  {
+    "page_text_id": "home-drop-cancel",
+    "text": "Cancel",
+    "name": "home-drop-cancel"
+  },
+  {
+    "page_text_id": "home-drop-file",
+    "text": "From a town file",
+    "name": "home-drop-file"
+  },
+  {
+    "page_text_id": "home-drop-file-hint",
+    "text": "A town is one file (.town.json). Drop one anywhere on this page, or pick it. Whatever it says that this platform does not model comes with it.",
+    "name": "home-drop-file-hint"
+  },
+  {
+    "page_text_id": "home-drop-go",
+    "text": "Open the mix",
+    "name": "home-drop-go"
+  },
+  {
+    "page_text_id": "home-drop-here",
+    "text": "Drop to bring v{from}'s facts here",
+    "name": "home-drop-here"
+  },
+  {
+    "page_text_id": "home-drop-intro",
+    "text": "The town will be {into}, with its rules and settings, and the facts you tick below from {from} in place of its own. Nothing is saved until you save it.",
+    "name": "home-drop-intro"
+  },
+  {
+    "page_text_id": "home-drop-kind",
+    "text": "{label} ({count})",
+    "name": "home-drop-kind"
+  },
+  {
+    "page_text_id": "home-drop-kinds",
+    "text": "Facts from v{from}",
+    "name": "home-drop-kinds"
+  },
+  {
+    "page_text_id": "home-drop-none",
+    "text": "None",
+    "name": "home-drop-none"
+  },
+  {
+    "page_text_id": "home-drop-people",
+    "text": "People and places from v{from}",
+    "name": "home-drop-people"
+  },
+  {
+    "page_text_id": "home-drop-self",
+    "text": "A house dropped on itself brings nothing: drop it on another house.",
+    "name": "home-drop-self"
+  },
+  {
+    "page_text_id": "home-drop-settings",
+    "text": "Settings",
+    "name": "home-drop-settings"
+  },
+  {
+    "page_text_id": "home-drop-settings-hint",
+    "text": "Left off, the rules, the relationships of the ontology and the big-school size stay those of v{into}, the house dropped on.",
+    "name": "home-drop-settings-hint"
+  },
+  {
+    "page_text_id": "home-drop-settings-line",
+    "text": "v{number}: {rules} · relationships: {properties} · big school from {big} students",
+    "name": "home-drop-settings-line"
+  },
+  {
+    "page_text_id": "home-drop-settings-take",
+    "text": "Use v{from}'s settings instead of v{into}'s",
+    "name": "home-drop-settings-take"
+  },
+  {
+    "page_text_id": "home-drop-title",
+    "text": "The facts of v{from} in the rules of v{into}",
+    "name": "home-drop-title"
+  },
+  {
+    "page_text_id": "home-file-pick",
+    "text": "Pick a town file",
+    "name": "home-file-pick"
+  },
+  {
+    "page_text_id": "home-from-file",
+    "text": "A town file",
+    "name": "home-from-file"
+  },
+  {
+    "page_text_id": "home-house-delete",
+    "text": "Delete this house",
+    "name": "home-house-delete"
+  },
+  {
+    "page_text_id": "home-house-delete-confirm",
+    "text": "Delete house v{number} of {label}? This cannot be undone.",
+    "name": "home-house-delete-confirm"
+  },
+  {
+    "page_text_id": "home-house-delete-last-confirm",
+    "text": "v{number} is the last house of {label}: deleting it deletes {label} too. This cannot be undone.",
+    "name": "home-house-delete-last-confirm"
+  },
+  {
+    "page_text_id": "home-house-deleted",
+    "text": "House v{number} of {label} is deleted.",
+    "name": "home-house-deleted"
+  },
+  {
+    "page_text_id": "home-house-file",
+    "text": "Download this house as a town file",
+    "name": "home-house-file"
+  },
+  {
+    "page_text_id": "home-in-engine",
+    "text": "Open in your designer now",
+    "name": "home-in-engine"
+  },
+  {
+    "page_text_id": "home-in-engine-unsaved",
+    "text": "Has changes you have not saved",
+    "name": "home-in-engine-unsaved"
+  },
+  {
+    "page_text_id": "home-intro",
+    "text": "Each town you design is a street of houses: every Save is a house, the whole design as it was at that moment. Open a house to carry on designing from there. Or take the rules of one design and the facts of another, and see what happens.",
+    "name": "home-intro"
+  },
+  {
+    "page_text_id": "home-join-done",
+    "text": "You are in. Pick your name above.",
+    "name": "home-join-done"
+  },
+  {
+    "page_text_id": "home-join-go",
+    "text": "Join",
+    "name": "home-join-go"
+  },
+  {
+    "page_text_id": "home-join-hint",
+    "text": "Type your email to start designing a town of your own.",
+    "name": "home-join-hint"
+  },
+  {
+    "page_text_id": "home-join-title",
+    "text": "New here?",
+    "name": "home-join-title"
+  },
+  {
+    "page_text_id": "home-new-town",
+    "text": "Design a new town from a template",
+    "name": "home-new-town"
+  },
+  {
+    "page_text_id": "home-open-failed",
+    "text": "This house could not be opened: {reason}",
+    "name": "home-open-failed"
+  },
+  {
+    "page_text_id": "home-sign-out",
+    "text": "Sign out",
+    "name": "home-sign-out"
+  },
+  {
+    "page_text_id": "home-signed-in",
+    "text": "Signed in as {name}",
+    "name": "home-signed-in"
+  },
+  {
+    "page_text_id": "home-starter-name",
+    "text": "My first town",
+    "name": "home-starter-name"
+  },
+  {
+    "page_text_id": "home-starter-version",
+    "text": "The starter town",
+    "name": "home-starter-version"
+  },
+  {
+    "page_text_id": "home-template-by",
+    "text": "by {name}",
+    "name": "home-template-by"
+  },
+  {
+    "page_text_id": "home-template-default",
+    "text": "The town a new person starts with",
+    "name": "home-template-default"
+  },
+  {
+    "page_text_id": "home-template-file",
+    "text": "The starter town",
+    "name": "home-template-file"
+  },
+  {
+    "page_text_id": "home-template-random",
+    "text": "Different every time: who is in town is drawn by chance when it starts",
+    "name": "home-template-random"
+  },
+  {
+    "page_text_id": "home-templates-title",
+    "text": "Start a new design from",
+    "name": "home-templates-title"
+  },
+  {
+    "page_text_id": "home-town-carried",
+    "text": "It brought {count} thing(s) this platform does not model ({names}): kept with the town, switched off.",
+    "name": "home-town-carried"
+  },
+  {
+    "page_text_id": "home-town-delete",
+    "text": "Delete this design",
+    "name": "home-town-delete"
+  },
+  {
+    "page_text_id": "home-town-delete-confirm",
+    "text": "Delete {label} and its {count} saved houses? This cannot be undone.",
+    "name": "home-town-delete-confirm"
+  },
+  {
+    "page_text_id": "home-town-deleted",
+    "text": "{label} is deleted.",
+    "name": "home-town-deleted"
+  },
+  {
+    "page_text_id": "home-town-from-file",
+    "text": "{label} is built from the file.",
+    "name": "home-town-from-file"
+  },
+  {
+    "page_text_id": "home-town-made",
+    "text": "{label} is yours: open its first house and start designing.",
+    "name": "home-town-made"
+  },
+  {
+    "page_text_id": "home-town-new-name",
+    "text": "{name} town {number}",
+    "name": "home-town-new-name"
+  },
+  {
+    "page_text_id": "home-town-rename",
+    "text": "Rename",
+    "name": "home-town-rename"
+  },
+  {
+    "page_text_id": "home-your-towns",
+    "text": "Your town designs",
+    "name": "home-your-towns"
   },
   {
     "page_text_id": "hood-complete",
@@ -966,7 +1541,7 @@
   },
   {
     "page_text_id": "image-note",
-    "text": "Character portraits and South Park Elementary are Fandom images, linked from the rulebook’s Things table. Dashed circles mark classes; solid circles show individual things or values.",
+    "text": "Portraits are drawn by this app from each town’s own description of its people and places. Dashed circles mark classes; solid circles show individual things or values.",
     "name": "image-note"
   },
   {
@@ -981,7 +1556,7 @@
   },
   {
     "page_text_id": "intro",
-    "text": "An ontology defines kinds of things, their properties and rules. This knowledge graph uses those definitions to connect facts about South Park. Stan’s school facts can change while Stan stays the same person.",
+    "text": "An ontology defines kinds of things, their properties and rules. This knowledge graph uses those definitions to connect facts about one small town. Donny’s school facts can change while Donny stays the same person.",
     "name": "intro"
   },
   {
@@ -991,7 +1566,7 @@
   },
   {
     "page_text_id": "jsonfile-about-live",
-    "text": "The concept rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved: one field or one row of a table per line.",
+    "text": "The rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved: one field or one row of a table per line.",
     "name": "jsonfile-about-live"
   },
   {
@@ -1025,9 +1600,19 @@
     "name": "jsonfile-heading-ontology"
   },
   {
-    "page_text_id": "jsonfile-heading-sdlaf",
-    "text": "The model's rulebook file",
-    "name": "jsonfile-heading-sdlaf"
+    "page_text_id": "jsonfile-heading-ontology-live",
+    "text": "The rulebook of the rows here",
+    "name": "jsonfile-heading-ontology-live"
+  },
+  {
+    "page_text_id": "jsonfile-heading-tables",
+    "text": "The town's tables, as the build wrote them from version 1",
+    "name": "jsonfile-heading-tables"
+  },
+  {
+    "page_text_id": "jsonfile-heading-tables-live",
+    "text": "The town's tables, written from the rows here",
+    "name": "jsonfile-heading-tables-live"
   },
   {
     "page_text_id": "jsonfile-jump",
@@ -1043,6 +1628,16 @@
     "page_text_id": "jsonfile-raw",
     "text": "Open the plain JSON",
     "name": "jsonfile-raw"
+  },
+  {
+    "page_text_id": "jsonfile-show-live",
+    "text": "Show the rows here, unsaved changes included",
+    "name": "jsonfile-show-live"
+  },
+  {
+    "page_text_id": "jsonfile-show-saved",
+    "text": "Show the file as it is saved",
+    "name": "jsonfile-show-saved"
   },
   {
     "page_text_id": "jsonfile-size",
@@ -1130,6 +1725,376 @@
     "name": "label-subject"
   },
   {
+    "page_text_id": "landing-credit",
+    "text": "Built on Jessica Talisman's ontology explainer, rebuilt on one Effortless rulebook.",
+    "name": "landing-credit"
+  },
+  {
+    "page_text_id": "landing-credit-link",
+    "text": "Her article",
+    "name": "landing-credit-link"
+  },
+  {
+    "page_text_id": "landing-credit-url",
+    "text": "https://jessicatalisman.substack.com/p/what-is-an-ontology",
+    "name": "landing-credit-url"
+  },
+  {
+    "page_text_id": "landing-cta",
+    "text": "Sign in and design a town",
+    "name": "landing-cta"
+  },
+  {
+    "page_text_id": "landing-expert-label",
+    "text": "In ontology terms",
+    "name": "landing-expert-label"
+  },
+  {
+    "page_text_id": "landing-films-lead",
+    "text": "The town explained on film, and the shorts that show one idea each.",
+    "name": "landing-films-lead"
+  },
+  {
+    "page_text_id": "landing-for-1-body",
+    "text": "A small, honest ontology held as data in one rulebook: individuals, classes, object and datatype properties, and eight axiom kinds from OWL 2 RL and RDFS. Conclusions are materialised by forward chaining, each with its justification, and held against HermiT. Export the Turtle, change it, import it back; read the SHACL shapes; take the schema and its data out as LinkML.",
+    "name": "landing-for-1-body"
+  },
+  {
+    "page_text_id": "landing-for-1-title",
+    "text": "For ontologists and knowledge managers",
+    "name": "landing-for-1-title"
+  },
+  {
+    "page_text_id": "landing-for-2-body",
+    "text": "No notation to learn. A town is people, places and how they are connected. Drag one person onto another to say how they are linked, tick a rule to say what should follow, and watch the street change. Every value on the screen can tell you where it came from.",
+    "name": "landing-for-2-body"
+  },
+  {
+    "page_text_id": "landing-for-2-title",
+    "text": "For everyone else",
+    "name": "landing-for-2-title"
+  },
+  {
+    "page_text_id": "landing-forms-expert",
+    "text": "The round trips are tested after every kind of change: the OWL out and back, the LinkML out and back, the workbook out and back, with nothing lost.",
+    "name": "landing-forms-expert"
+  },
+  {
+    "page_text_id": "landing-forms-lead",
+    "text": "Inside a town, a line of ten stops shows the same model in one more form each time, with the town's graph beside it. Change it in any form and every other form has the change.",
+    "name": "landing-forms-lead"
+  },
+  {
+    "page_text_id": "landing-forms-title",
+    "text": "One model, ten forms",
+    "name": "landing-forms-title"
+  },
+  {
+    "page_text_id": "landing-how-lead",
+    "text": "Ten steps, from an empty street to a model you can check against a reasoner. Each says what you do, and then what it is in ontology terms.",
+    "name": "landing-how-lead"
+  },
+  {
+    "page_text_id": "landing-how-title",
+    "text": "How to design a town",
+    "name": "landing-how-title"
+  },
+  {
+    "page_text_id": "landing-lead",
+    "text": "An ontology you can see working. Put people and places in a town, say how they are connected, and switch on the rules that say what follows. The town works out the rest, explains every conclusion down to the facts behind it, and shows the same model as OWL and SHACL, LinkML, tables, a database, a spreadsheet and plain-language docs.",
+    "name": "landing-lead"
+  },
+  {
+    "page_text_id": "landing-limit-1",
+    "text": "Property axioms, subclass and classes defined by a minimum count. No unions, complements or value restrictions yet: the OWL import refuses them by name rather than dropping them.",
+    "name": "landing-limit-1"
+  },
+  {
+    "page_text_id": "landing-limit-2",
+    "text": "Named individuals only. No rule creates an individual, so there are no existentials.",
+    "name": "landing-limit-2"
+  },
+  {
+    "page_text_id": "landing-limit-3",
+    "text": "Rules run a fixed number of rounds (three), and the town says whenever that was not enough.",
+    "name": "landing-limit-3"
+  },
+  {
+    "page_text_id": "landing-limit-4",
+    "text": "No conclusion links a thing to itself, following her explainer. HermiT would conclude such links, and Ask HermiT lists them.",
+    "name": "landing-limit-4"
+  },
+  {
+    "page_text_id": "landing-limit-5",
+    "text": "A property chain has exactly two links.",
+    "name": "landing-limit-5"
+  },
+  {
+    "page_text_id": "landing-limit-6",
+    "text": "Small on purpose: every possible conclusion is a row, so the work grows quickly with the size of the town.",
+    "name": "landing-limit-6"
+  },
+  {
+    "page_text_id": "landing-limits-lead",
+    "text": "A teaching ontology, built to be read and checked, not a triple store. What it does not do yet:",
+    "name": "landing-limits-lead"
+  },
+  {
+    "page_text_id": "landing-limits-title",
+    "text": "Where it stops",
+    "name": "landing-limits-title"
+  },
+  {
+    "page_text_id": "landing-nav-films",
+    "text": "Films",
+    "name": "landing-nav-films"
+  },
+  {
+    "page_text_id": "landing-nav-forms",
+    "text": "Ten forms",
+    "name": "landing-nav-forms"
+  },
+  {
+    "page_text_id": "landing-nav-how",
+    "text": "How it works",
+    "name": "landing-nav-how"
+  },
+  {
+    "page_text_id": "landing-nav-limits",
+    "text": "Where it stops",
+    "name": "landing-nav-limits"
+  },
+  {
+    "page_text_id": "landing-short-1-title",
+    "text": "Shelly's First Day of School",
+    "name": "landing-short-1-title"
+  },
+  {
+    "page_text_id": "landing-short-1-url",
+    "text": "https://youtu.be/cRDlDqvWHgc",
+    "name": "landing-short-1-url"
+  },
+  {
+    "page_text_id": "landing-short-2-title",
+    "text": "Every Version Comes Back",
+    "name": "landing-short-2-title"
+  },
+  {
+    "page_text_id": "landing-short-2-url",
+    "text": "https://youtu.be/ggjto1l6zW8",
+    "name": "landing-short-2-url"
+  },
+  {
+    "page_text_id": "landing-short-3-title",
+    "text": "Same Coffee in Every Cup",
+    "name": "landing-short-3-title"
+  },
+  {
+    "page_text_id": "landing-short-3-url",
+    "text": "https://youtu.be/tMLIRYlTS0s",
+    "name": "landing-short-3-url"
+  },
+  {
+    "page_text_id": "landing-shorts-title",
+    "text": "Shorts",
+    "name": "landing-shorts-title"
+  },
+  {
+    "page_text_id": "landing-sign-in",
+    "text": "Sign in to design a town of your own",
+    "name": "landing-sign-in"
+  },
+  {
+    "page_text_id": "landing-step-1-body",
+    "text": "Sign in and start a town from a template: a full town, a few people, or an empty street. Your towns are yours: nobody else sees them.",
+    "name": "landing-step-1-body"
+  },
+  {
+    "page_text_id": "landing-step-1-expert",
+    "text": "Each town is a knowledge base of its own. Its schema (classes, properties and axioms) and its facts (individuals and their assertions) travel together, and a template is a starting point for both.",
+    "name": "landing-step-1-expert"
+  },
+  {
+    "page_text_id": "landing-step-1-picture",
+    "text": "/v2/landing/towns.jpg",
+    "name": "landing-step-1-picture"
+  },
+  {
+    "page_text_id": "landing-step-1-title",
+    "text": "Start a town",
+    "name": "landing-step-1-title"
+  },
+  {
+    "page_text_id": "landing-step-10-body",
+    "text": "Discuss is a conversation that changes the town for you: \"add a sister for Donny\", \"make friendship go both ways\", \"a school is big at five students\". Whatever it does is undone like any other change.",
+    "name": "landing-step-10-body"
+  },
+  {
+    "page_text_id": "landing-step-10-expert",
+    "text": "Every tool the assistant has is an operation the pages already use (state or unstate a fact, switch a rule, add an individual or a property, set a value), so it can change the model only in ways the model allows.",
+    "name": "landing-step-10-expert"
+  },
+  {
+    "page_text_id": "landing-step-10-title",
+    "text": "Or just ask",
+    "name": "landing-step-10-title"
+  },
+  {
+    "page_text_id": "landing-step-2-body",
+    "text": "Press the + on the town's graph and pick who moves in. Schools and other buildings are places, and the street builds a house for whoever needs one.",
+    "name": "landing-step-2-body"
+  },
+  {
+    "page_text_id": "landing-step-2-expert",
+    "text": "Individuals, each a named IRI in the ontology's own namespace. Nothing merges two of them: there is no owl:sameAs, so two names are two things.",
+    "name": "landing-step-2-expert"
+  },
+  {
+    "page_text_id": "landing-step-2-title",
+    "text": "Add people and places",
+    "name": "landing-step-2-title"
+  },
+  {
+    "page_text_id": "landing-step-3-body",
+    "text": "Drag one person onto another and pick the link: parent, spouse, friend or sibling. Drop a child on a school to enrol them. Give anybody an age, a favourite colour or an address on their card, or add a property of your own.",
+    "name": "landing-step-3-body"
+  },
+  {
+    "page_text_id": "landing-step-3-expert",
+    "text": "Object property assertions (isParentOf, isSpouseOf, isFriendOf, isSiblingOf, attends) and datatype property assertions (hasAge, hasAddress). A property added from a card is a new property of the ontology, for people or for schools.",
+    "name": "landing-step-3-expert"
+  },
+  {
+    "page_text_id": "landing-step-3-picture",
+    "text": "/v2/landing/graph.jpg",
+    "name": "landing-step-3-picture"
+  },
+  {
+    "page_text_id": "landing-step-3-title",
+    "text": "Say how they are connected",
+    "name": "landing-step-3-title"
+  },
+  {
+    "page_text_id": "landing-step-4-body",
+    "text": "Tick the rules that say what follows: a parent's child is their child, friendship goes both ways, a parent's parent is a grandparent, whoever attends a school is a student. Untick one and what it concluded goes away.",
+    "name": "landing-step-4-body"
+  },
+  {
+    "page_text_id": "landing-step-4-expert",
+    "text": "Inverse, Symmetric, Property chain, Domain and range and Disjoint (from Jessica Talisman's explainer), plus Subproperty, Transitive and Subclass. Every rule is applied to everything known, in rounds, and a count proves the fixpoint was reached, or says how many conclusions are still to come.",
+    "name": "landing-step-4-expert"
+  },
+  {
+    "page_text_id": "landing-step-4-title",
+    "text": "Switch on the rules",
+    "name": "landing-step-4-title"
+  },
+  {
+    "page_text_id": "landing-step-5-body",
+    "text": "Say how many students make a school big, and the town marks the big schools, the children who go to one (they ride the bus) and the buildings nobody attends.",
+    "name": "landing-step-5-body"
+  },
+  {
+    "page_text_id": "landing-step-5-expert",
+    "text": "Defined classes by minimum cardinality: a BigSchool is a School with at least N students. The town is read two ways side by side: the open-world reading (OWL 2 RL) and the closed-world checks (SHACL) over the facts in hand. An empty building is closed-world only: OWL alone cannot conclude that nobody attends.",
+    "name": "landing-step-5-expert"
+  },
+  {
+    "page_text_id": "landing-step-5-title",
+    "text": "Define what you want to know",
+    "name": "landing-step-5-title"
+  },
+  {
+    "page_text_id": "landing-step-6-body",
+    "text": "The street is an app drawn from the town's facts: who lives together, who walks to school, who rides the bus, who plays in the park after school. Change a fact anywhere and the street changes within seconds.",
+    "name": "landing-step-6-body"
+  },
+  {
+    "page_text_id": "landing-step-6-expert",
+    "text": "An application that holds no rules of its own: everything it shows is a question asked of the model. It is what competency questions look like when an application answers them.",
+    "name": "landing-step-6-expert"
+  },
+  {
+    "page_text_id": "landing-step-6-picture",
+    "text": "/v2/landing/street.jpg",
+    "name": "landing-step-6-picture"
+  },
+  {
+    "page_text_id": "landing-step-6-title",
+    "text": "Watch the street",
+    "name": "landing-step-6-title"
+  },
+  {
+    "page_text_id": "landing-step-7-body",
+    "text": "Point at any conclusion to see the rule that drew it and the facts it came from, all the way down to what somebody said.",
+    "name": "landing-step-7-body"
+  },
+  {
+    "page_text_id": "landing-step-7-expert",
+    "text": "Every derived value carries its justification: the rule application, its premises, and theirs, down to the asserted facts. Open world throughout: a fact is true or not known, never false because it is missing.",
+    "name": "landing-step-7-expert"
+  },
+  {
+    "page_text_id": "landing-step-7-title",
+    "text": "Ask why",
+    "name": "landing-step-7-title"
+  },
+  {
+    "page_text_id": "landing-step-8-body",
+    "text": "The same model runs on three engines: a Postgres database, TypeScript, and OWL with SHACL rules. Compare checks every value on all three, and Ask HermiT has an independent OWL reasoner answer the same question.",
+    "name": "landing-step-8-body"
+  },
+  {
+    "page_text_id": "landing-step-8-expert",
+    "text": "Three compilations of one set of formulas that must agree value for value, with HermiT (through ROBOT) as the answer key. The one difference found is stated, not hidden: no rule here concludes that a thing is linked to itself.",
+    "name": "landing-step-8-expert"
+  },
+  {
+    "page_text_id": "landing-step-8-title",
+    "text": "Check it",
+    "name": "landing-step-8-title"
+  },
+  {
+    "page_text_id": "landing-step-9-body",
+    "text": "Every save is a house on your town's street. Open any house to go back to it. Drop one house on another to bring its facts into the other's rules, and see what changes. Undo and redo go change by change.",
+    "name": "landing-step-9-body"
+  },
+  {
+    "page_text_id": "landing-step-9-expert",
+    "text": "Versioned knowledge bases in which the schema and the facts can be taken apart: replay yesterday's assertions under today's axioms, or today's assertions under yesterday's.",
+    "name": "landing-step-9-expert"
+  },
+  {
+    "page_text_id": "landing-step-9-title",
+    "text": "Save, go back, mix",
+    "name": "landing-step-9-title"
+  },
+  {
+    "page_text_id": "landing-title",
+    "text": "Design a town, and watch the ontology work out the rest",
+    "name": "landing-title"
+  },
+  {
+    "page_text_id": "landing-video-title",
+    "text": "Build the Town by Asking",
+    "name": "landing-video-title"
+  },
+  {
+    "page_text_id": "landing-video-url",
+    "text": "https://youtu.be/cT7leHvBPu0",
+    "name": "landing-video-url"
+  },
+  {
+    "page_text_id": "landing-watch",
+    "text": "Watch on YouTube",
+    "name": "landing-watch"
+  },
+  {
+    "page_text_id": "line-label",
+    "text": "One model, ten forms:",
+    "name": "line-label"
+  },
+  {
     "page_text_id": "link-article",
     "text": "Read the article",
     "name": "link-article"
@@ -1140,14 +2105,49 @@
     "name": "link-article-url"
   },
   {
-    "page_text_id": "link-original",
-    "text": "Open the original explainer",
-    "name": "link-original"
+    "page_text_id": "linkml-data",
+    "text": "LinkML data",
+    "name": "linkml-data"
   },
   {
-    "page_text_id": "link-original-url",
-    "text": "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/",
-    "name": "link-original-url"
+    "page_text_id": "linkml-export-running",
+    "text": "Writing LinkML… {seconds} s",
+    "name": "linkml-export-running"
+  },
+  {
+    "page_text_id": "linkml-exported",
+    "text": "The LinkML is ready: downloading {file}.",
+    "name": "linkml-exported"
+  },
+  {
+    "page_text_id": "linkml-heading",
+    "text": "{form}: its schema and its rows as LinkML, and LinkML data read back",
+    "name": "linkml-heading"
+  },
+  {
+    "page_text_id": "linkml-import",
+    "text": "Import LinkML data",
+    "name": "linkml-import"
+  },
+  {
+    "page_text_id": "linkml-import-running",
+    "text": "Reading LinkML… {seconds} s",
+    "name": "linkml-import-running"
+  },
+  {
+    "page_text_id": "linkml-import-stale",
+    "text": "The rows changed while the LinkML data was being read (an edit, a click on the explainer, or Discard), so nothing was imported: importing now would undo that change. Import the file again.",
+    "name": "linkml-import-stale"
+  },
+  {
+    "page_text_id": "linkml-imported",
+    "text": "Imported {rows} changed rows from the LinkML data. Review them, then save.",
+    "name": "linkml-imported"
+  },
+  {
+    "page_text_id": "linkml-schema",
+    "text": "LinkML schema",
+    "name": "linkml-schema"
   },
   {
     "page_text_id": "mode-label",
@@ -1221,7 +2221,7 @@
   },
   {
     "page_text_id": "owl-download",
-    "text": "Download as OWL",
+    "text": "Download the ontology as OWL",
     "name": "owl-download"
   },
   {
@@ -1241,7 +2241,7 @@
   },
   {
     "page_text_id": "page-title",
-    "text": "South Park Ontology Explainer, on one rulebook",
+    "text": "Effortless Towns: an ontology explainer, on one rulebook",
     "name": "page-title"
   },
   {
@@ -1270,6 +2270,11 @@
     "name": "peek-title"
   },
   {
+    "page_text_id": "portrait-source",
+    "text": "Where {name}'s picture is from",
+    "name": "portrait-source"
+  },
+  {
     "page_text_id": "reasoner-button",
     "text": "Write this ontology as OWL, hand it to the HermiT reasoner, and hold what it concludes against what this page concludes",
     "name": "reasoner-button"
@@ -1286,23 +2291,43 @@
   },
   {
     "page_text_id": "record-person-no",
-    "text": "Stan’s explicit Person statement is not selected.",
+    "text": "Donny’s explicit Person statement is not selected.",
     "name": "record-person-no"
   },
   {
     "page_text_id": "record-person-yes",
-    "text": "Stan is explicitly recorded as a Person.",
+    "text": "Donny is explicitly recorded as a Person.",
     "name": "record-person-yes"
   },
   {
     "page_text_id": "record-subject",
-    "text": "Stan",
+    "text": "Donny",
     "name": "record-subject"
   },
   {
     "page_text_id": "record-value",
     "text": "His recorded {kind} is {values}.",
     "name": "record-value"
+  },
+  {
+    "page_text_id": "redo-done",
+    "text": "Redone: {what}.",
+    "name": "redo-done"
+  },
+  {
+    "page_text_id": "redo-hint",
+    "text": "Redo: {what}",
+    "name": "redo-hint"
+  },
+  {
+    "page_text_id": "redo-none",
+    "text": "Nothing to redo",
+    "name": "redo-none"
+  },
+  {
+    "page_text_id": "redo-nothing",
+    "text": "There is nothing to redo.",
+    "name": "redo-nothing"
   },
   {
     "page_text_id": "remove",
@@ -1331,13 +2356,18 @@
   },
   {
     "page_text_id": "scenario-heading",
-    "text": "Stan can change while his identity stays the same",
+    "text": "Donny can change while his identity stays the same",
     "name": "scenario-heading"
   },
   {
     "page_text_id": "scenario-hint",
-    "text": "The grade-5 and leaving-school buttons imagine future changes so you can see how the model responds. They do not report events from the show. Stan is allowed to graduate. The database does not get a vote.",
+    "text": "The grade-5 and leaving-school buttons imagine future changes so you can see how the model responds. Donny is allowed to graduate. The database does not get a vote.",
     "name": "scenario-hint"
+  },
+  {
+    "page_text_id": "settings-engine-hint",
+    "text": "The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other.",
+    "name": "settings-engine-hint"
   },
   {
     "page_text_id": "statements-heading",
@@ -1440,13 +2470,163 @@
     "name": "step-label"
   },
   {
+    "page_text_id": "stop-adds",
+    "text": "What you can add here: {adds}",
+    "name": "stop-adds"
+  },
+  {
+    "page_text_id": "stop-discuss-bot",
+    "text": "The town",
+    "name": "stop-discuss-bot"
+  },
+  {
+    "page_text_id": "stop-discuss-changed",
+    "text": "Changed",
+    "name": "stop-discuss-changed"
+  },
+  {
+    "page_text_id": "stop-discuss-clear",
+    "text": "New conversation",
+    "name": "stop-discuss-clear"
+  },
+  {
+    "page_text_id": "stop-discuss-hello",
+    "text": "Tell me what should change in the town, in your own words: a new person, a fact, a rule switched on, a setting, a property schools should have. I change the model and the town editor beside this shows it.",
+    "name": "stop-discuss-hello"
+  },
+  {
+    "page_text_id": "stop-discuss-placeholder",
+    "text": "What should change?",
+    "name": "stop-discuss-placeholder"
+  },
+  {
+    "page_text_id": "stop-discuss-send",
+    "text": "Send",
+    "name": "stop-discuss-send"
+  },
+  {
+    "page_text_id": "stop-discuss-working",
+    "text": "Changing the town…",
+    "name": "stop-discuss-working"
+  },
+  {
+    "page_text_id": "stop-discuss-you",
+    "text": "You",
+    "name": "stop-discuss-you"
+  },
+  {
+    "page_text_id": "stop-drop",
+    "text": "Drop the workbook here, or click to choose it",
+    "name": "stop-drop"
+  },
+  {
+    "page_text_id": "stop-file-hint",
+    "text": "Download the file with the buttons under this stop, change it in a tool of your own and upload it again: the graph beside this page follows.",
+    "name": "stop-file-hint"
+  },
+  {
+    "page_text_id": "stop-graph-engine",
+    "text": "{engine} · {ms} ms",
+    "name": "stop-graph-engine"
+  },
+  {
+    "page_text_id": "stop-graph-label",
+    "text": "The town's graph, always in view",
+    "name": "stop-graph-label"
+  },
+  {
+    "page_text_id": "stop-linkml-data",
+    "text": "The data",
+    "name": "stop-linkml-data"
+  },
+  {
+    "page_text_id": "stop-linkml-hint",
+    "text": "The data is taken the way an uploaded data file is: it is the whole data, laid in place of the rows, and it arrives as unsaved changes. The schema is written from the rulebook.",
+    "name": "stop-linkml-hint"
+  },
+  {
+    "page_text_id": "stop-linkml-refresh",
+    "text": "Write the LinkML again",
+    "name": "stop-linkml-refresh"
+  },
+  {
+    "page_text_id": "stop-linkml-schema",
+    "text": "The schema (read here)",
+    "name": "stop-linkml-schema"
+  },
+  {
+    "page_text_id": "stop-maximize",
+    "text": "Give this side the whole page",
+    "name": "stop-maximize"
+  },
+  {
+    "page_text_id": "stop-next",
+    "text": "Next: {stop}",
+    "name": "stop-next"
+  },
+  {
+    "page_text_id": "stop-next-first",
+    "text": "Back to the {stop}",
+    "name": "stop-next-first"
+  },
+  {
+    "page_text_id": "stop-owl-apply",
+    "text": "Apply the text",
+    "name": "stop-owl-apply"
+  },
+  {
+    "page_text_id": "stop-owl-apply-hint",
+    "text": "The text is taken the way an uploaded file is: it is the whole ontology, and it arrives as unsaved changes. A line that cannot be read is named, and nothing is taken until it is fixed.",
+    "name": "stop-owl-apply-hint"
+  },
+  {
+    "page_text_id": "stop-owl-lines",
+    "text": "{count} lines",
+    "name": "stop-owl-lines"
+  },
+  {
+    "page_text_id": "stop-owl-shacl-hint",
+    "text": "The checks the build writes from the town's model. A shape checks the data in hand; it cannot say what follows, so it is only read.",
+    "name": "stop-owl-shacl-hint"
+  },
+  {
+    "page_text_id": "stop-owl-tab-owl",
+    "text": "OWL",
+    "name": "stop-owl-tab-owl"
+  },
+  {
+    "page_text_id": "stop-owl-tab-shacl",
+    "text": "SHACL (read only)",
+    "name": "stop-owl-tab-shacl"
+  },
+  {
+    "page_text_id": "stop-owl-undo",
+    "text": "Undo my edits",
+    "name": "stop-owl-undo"
+  },
+  {
+    "page_text_id": "stop-page-title",
+    "text": "Effortless Towns: {stop}",
+    "name": "stop-page-title"
+  },
+  {
+    "page_text_id": "stop-resize",
+    "text": "Drag to give one side more room; double-click to put it back",
+    "name": "stop-resize"
+  },
+  {
+    "page_text_id": "stop-restore",
+    "text": "Show both sides again",
+    "name": "stop-restore"
+  },
+  {
     "page_text_id": "sublabel-class",
     "text": "class",
     "name": "sublabel-class"
   },
   {
     "page_text_id": "title",
-    "text": "South Park facts form a knowledge graph",
+    "text": "A town’s facts form a knowledge graph",
     "name": "title"
   },
   {
@@ -1463,6 +2643,411 @@
     "page_text_id": "tool-here",
     "text": "You are on this page.",
     "name": "tool-here"
+  },
+  {
+    "page_text_id": "town-open-kept",
+    "text": "Saved: it is house v{number} at home now.",
+    "name": "town-open-kept"
+  },
+  {
+    "page_text_id": "town-open-opening",
+    "text": "Opening your design…",
+    "name": "town-open-opening"
+  },
+  {
+    "page_text_id": "town-open-title",
+    "text": "Your town design",
+    "name": "town-open-title"
+  },
+  {
+    "page_text_id": "town-reset-done",
+    "text": "The town is {town} again: unsaved, so Undo takes it back.",
+    "name": "town-reset-done"
+  },
+  {
+    "page_text_id": "towns-add",
+    "text": "Design a new town from a template",
+    "name": "towns-add"
+  },
+  {
+    "page_text_id": "towns-ago-days",
+    "text": "{n} days ago",
+    "name": "towns-ago-days"
+  },
+  {
+    "page_text_id": "towns-ago-hours",
+    "text": "{n}h ago",
+    "name": "towns-ago-hours"
+  },
+  {
+    "page_text_id": "towns-ago-minutes",
+    "text": "{n}m ago",
+    "name": "towns-ago-minutes"
+  },
+  {
+    "page_text_id": "towns-ago-now",
+    "text": "just now",
+    "name": "towns-ago-now"
+  },
+  {
+    "page_text_id": "towns-ago-yesterday",
+    "text": "yesterday",
+    "name": "towns-ago-yesterday"
+  },
+  {
+    "page_text_id": "towns-big",
+    "text": "big school: {count}+",
+    "name": "towns-big"
+  },
+  {
+    "page_text_id": "towns-copies-hint",
+    "text": "Your designs open in a town designer of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it.",
+    "name": "towns-copies-hint"
+  },
+  {
+    "page_text_id": "towns-count",
+    "text": "{count} snapshots",
+    "name": "towns-count"
+  },
+  {
+    "page_text_id": "towns-count-one",
+    "text": "1 snapshot",
+    "name": "towns-count-one"
+  },
+  {
+    "page_text_id": "towns-day-start",
+    "text": "Where it started",
+    "name": "towns-day-start"
+  },
+  {
+    "page_text_id": "towns-day-today",
+    "text": "Today",
+    "name": "towns-day-today"
+  },
+  {
+    "page_text_id": "towns-day-yesterday",
+    "text": "Yesterday",
+    "name": "towns-day-yesterday"
+  },
+  {
+    "page_text_id": "towns-empty-window",
+    "text": "Nobody is at this window",
+    "name": "towns-empty-window"
+  },
+  {
+    "page_text_id": "towns-engine",
+    "text": "Runs on",
+    "name": "towns-engine"
+  },
+  {
+    "page_text_id": "towns-engine-hint",
+    "text": "The engine that computes this town when it is opened. A saved version remembers the engine it was saved with; pick another to open it on that one.",
+    "name": "towns-engine-hint"
+  },
+  {
+    "page_text_id": "towns-engine-now",
+    "text": "Computed by",
+    "name": "towns-engine-now"
+  },
+  {
+    "page_text_id": "towns-facts",
+    "text": "{stated} facts stated",
+    "name": "towns-facts"
+  },
+  {
+    "page_text_id": "towns-facts-one",
+    "text": "1 fact stated",
+    "name": "towns-facts-one"
+  },
+  {
+    "page_text_id": "towns-follow",
+    "text": "{count} more follow",
+    "name": "towns-follow"
+  },
+  {
+    "page_text_id": "towns-follow-one",
+    "text": "1 more follows",
+    "name": "towns-follow-one"
+  },
+  {
+    "page_text_id": "towns-here",
+    "text": "You are here",
+    "name": "towns-here"
+  },
+  {
+    "page_text_id": "towns-here-hint",
+    "text": "The town is on this snapshot now.",
+    "name": "towns-here-hint"
+  },
+  {
+    "page_text_id": "towns-intro",
+    "text": "Every Save is a house on this street: the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens.",
+    "name": "towns-intro"
+  },
+  {
+    "page_text_id": "towns-link",
+    "text": "Every snapshot",
+    "name": "towns-link"
+  },
+  {
+    "page_text_id": "towns-locked",
+    "text": "Save or discard the town that is not saved yet. Then any house can be opened or mixed.",
+    "name": "towns-locked"
+  },
+  {
+    "page_text_id": "towns-mix-clear",
+    "text": "Clear",
+    "name": "towns-mix-clear"
+  },
+  {
+    "page_text_id": "towns-mix-done",
+    "text": "The mix is open and not saved yet: name it and save it to keep it, or discard it.",
+    "name": "towns-mix-done"
+  },
+  {
+    "page_text_id": "towns-mix-facts-slot",
+    "text": "Facts from",
+    "name": "towns-mix-facts-slot"
+  },
+  {
+    "page_text_id": "towns-mix-go",
+    "text": "Open this mix",
+    "name": "towns-mix-go"
+  },
+  {
+    "page_text_id": "towns-mix-hint",
+    "text": "Press Rules on one house and Facts on another. The mix opens as a town that is not saved yet: name it and save it, and it is the next house.",
+    "name": "towns-mix-hint"
+  },
+  {
+    "page_text_id": "towns-mix-nothing",
+    "text": "Pick a snapshot's rules, its facts, or both, to mix.",
+    "name": "towns-mix-nothing"
+  },
+  {
+    "page_text_id": "towns-mix-now",
+    "text": "the town as it is now",
+    "name": "towns-mix-now"
+  },
+  {
+    "page_text_id": "towns-mix-of",
+    "text": "The rules of v{rules} with the facts of v{facts}",
+    "name": "towns-mix-of"
+  },
+  {
+    "page_text_id": "towns-mix-of-facts",
+    "text": "The facts of v{facts} under the rules as they were",
+    "name": "towns-mix-of-facts"
+  },
+  {
+    "page_text_id": "towns-mix-of-rules",
+    "text": "The rules of v{rules} with the facts as they were",
+    "name": "towns-mix-of-rules"
+  },
+  {
+    "page_text_id": "towns-mix-rules-slot",
+    "text": "Rules from",
+    "name": "towns-mix-rules-slot"
+  },
+  {
+    "page_text_id": "towns-mix-same",
+    "text": "Nothing changes: the town already says exactly that.",
+    "name": "towns-mix-same"
+  },
+  {
+    "page_text_id": "towns-mix-title",
+    "text": "Mix two snapshots",
+    "name": "towns-mix-title"
+  },
+  {
+    "page_text_id": "towns-model-go",
+    "text": "Start from this",
+    "name": "towns-model-go"
+  },
+  {
+    "page_text_id": "towns-models-hint",
+    "text": "A template replaces the people, the facts and the rules with its own. It is not saved until you save it, so Undo takes it back.",
+    "name": "towns-models-hint"
+  },
+  {
+    "page_text_id": "towns-models-title",
+    "text": "A new town, from a template",
+    "name": "towns-models-title"
+  },
+  {
+    "page_text_id": "towns-more",
+    "text": "More",
+    "name": "towns-more"
+  },
+  {
+    "page_text_id": "towns-more-people",
+    "text": "and {count} more",
+    "name": "towns-more-people"
+  },
+  {
+    "page_text_id": "towns-open",
+    "text": "Open",
+    "name": "towns-open"
+  },
+  {
+    "page_text_id": "towns-open-hint",
+    "text": "Open the town exactly as it was here: its people, facts, rules and settings.",
+    "name": "towns-open-hint"
+  },
+  {
+    "page_text_id": "towns-opening",
+    "text": "Opening v{number}…",
+    "name": "towns-opening"
+  },
+  {
+    "page_text_id": "towns-opening-mix",
+    "text": "Opening the mix…",
+    "name": "towns-opening-mix"
+  },
+  {
+    "page_text_id": "towns-opening-template",
+    "text": "Starting from {label}…",
+    "name": "towns-opening-template"
+  },
+  {
+    "page_text_id": "towns-original",
+    "text": "The starting point",
+    "name": "towns-original"
+  },
+  {
+    "page_text_id": "towns-pending-hint",
+    "text": "{count} changes since v{number}. Name this town and save it: it becomes the next house.",
+    "name": "towns-pending-hint"
+  },
+  {
+    "page_text_id": "towns-pending-title",
+    "text": "Not saved yet",
+    "name": "towns-pending-title"
+  },
+  {
+    "page_text_id": "towns-people",
+    "text": "{count} in town",
+    "name": "towns-people"
+  },
+  {
+    "page_text_id": "towns-people-none",
+    "text": "Nobody in town",
+    "name": "towns-people-none"
+  },
+  {
+    "page_text_id": "towns-people-one",
+    "text": "1 in town",
+    "name": "towns-people-one"
+  },
+  {
+    "page_text_id": "towns-rules",
+    "text": "{on} of {count} rules on",
+    "name": "towns-rules"
+  },
+  {
+    "page_text_id": "towns-saved",
+    "text": "saved {ago}",
+    "name": "towns-saved"
+  },
+  {
+    "page_text_id": "towns-see-town",
+    "text": "Back to the town",
+    "name": "towns-see-town"
+  },
+  {
+    "page_text_id": "towns-since",
+    "text": "Since v{number}:",
+    "name": "towns-since"
+  },
+  {
+    "page_text_id": "towns-since-big",
+    "text": "big school now {count}+",
+    "name": "towns-since-big"
+  },
+  {
+    "page_text_id": "towns-since-came",
+    "text": "{names} came",
+    "name": "towns-since-came"
+  },
+  {
+    "page_text_id": "towns-since-facts-fewer",
+    "text": "{count} fewer facts",
+    "name": "towns-since-facts-fewer"
+  },
+  {
+    "page_text_id": "towns-since-facts-more",
+    "text": "{count} more facts",
+    "name": "towns-since-facts-more"
+  },
+  {
+    "page_text_id": "towns-since-left",
+    "text": "{names} left",
+    "name": "towns-since-left"
+  },
+  {
+    "page_text_id": "towns-since-quiet",
+    "text": "the same people, rules and number of facts",
+    "name": "towns-since-quiet"
+  },
+  {
+    "page_text_id": "towns-since-rules-off",
+    "text": "{names} switched off",
+    "name": "towns-since-rules-off"
+  },
+  {
+    "page_text_id": "towns-since-rules-on",
+    "text": "{names} switched on",
+    "name": "towns-since-rules-on"
+  },
+  {
+    "page_text_id": "towns-take-facts",
+    "text": "Facts",
+    "name": "towns-take-facts"
+  },
+  {
+    "page_text_id": "towns-take-facts-hint",
+    "text": "Put this snapshot's facts in the mix: who is in town and what is stated about them.",
+    "name": "towns-take-facts-hint"
+  },
+  {
+    "page_text_id": "towns-take-rules",
+    "text": "Rules",
+    "name": "towns-take-rules"
+  },
+  {
+    "page_text_id": "towns-take-rules-hint",
+    "text": "Put this snapshot's rules in the mix: which rules are on, the relationships and the settings.",
+    "name": "towns-take-rules-hint"
+  },
+  {
+    "page_text_id": "towns-title",
+    "text": "{town}: your town through time",
+    "name": "towns-title"
+  },
+  {
+    "page_text_id": "towns-unnamed",
+    "text": "No name",
+    "name": "towns-unnamed"
+  },
+  {
+    "page_text_id": "undo-done",
+    "text": "Undone: {what}.",
+    "name": "undo-done"
+  },
+  {
+    "page_text_id": "undo-hint",
+    "text": "Undo: {what}",
+    "name": "undo-hint"
+  },
+  {
+    "page_text_id": "undo-none",
+    "text": "Nothing to undo",
+    "name": "undo-none"
+  },
+  {
+    "page_text_id": "undo-nothing",
+    "text": "There is nothing to undo.",
+    "name": "undo-nothing"
   },
   {
     "page_text_id": "version-hint",
@@ -1485,6 +3070,16 @@
     "name": "version-label-unsaved"
   },
   {
+    "page_text_id": "versions-col-data",
+    "text": "Data",
+    "name": "versions-col-data"
+  },
+  {
+    "page_text_id": "versions-col-data-hint",
+    "text": "Each school somebody attends in this version, and how many attend it: its facts. Just Data takes them, with the rest of the facts.",
+    "name": "versions-col-data-hint"
+  },
+  {
     "page_text_id": "versions-col-hash",
     "text": "Hash",
     "name": "versions-col-hash"
@@ -1500,6 +3095,16 @@
     "name": "versions-col-number"
   },
   {
+    "page_text_id": "versions-col-rules",
+    "text": "Rules",
+    "name": "versions-col-rules"
+  },
+  {
+    "page_text_id": "versions-col-rules-hint",
+    "text": "What this version's rules say makes a school big. Just Rules takes it, with the rest of the rules.",
+    "name": "versions-col-rules-hint"
+  },
+  {
     "page_text_id": "versions-col-saved",
     "text": "Saved",
     "name": "versions-col-saved"
@@ -1510,6 +3115,21 @@
     "name": "versions-current"
   },
   {
+    "page_text_id": "versions-data-none",
+    "text": "Nobody attends a school",
+    "name": "versions-data-none"
+  },
+  {
+    "page_text_id": "versions-data-school",
+    "text": "{name}: {count} students",
+    "name": "versions-data-school"
+  },
+  {
+    "page_text_id": "versions-data-school-one",
+    "text": "{name}: 1 student",
+    "name": "versions-data-school-one"
+  },
+  {
     "page_text_id": "versions-here",
     "text": "current",
     "name": "versions-here"
@@ -1518,6 +3138,11 @@
     "page_text_id": "versions-intro",
     "text": "Version 1 is the rulebook file, what the platform builds. Every Save is the next version, kept in this app's database and named by a hash of what it says: two versions that say the same have the same hash. A database loaded again from the rulebook file has only version 1, so on this machine the later versions go with it; a published site keeps its own. Make v1 writes a version into the rulebook file as the new version 1, and the platform builds it. Switch to any version and every view of the town shows it.",
     "name": "versions-intro"
+  },
+  {
+    "page_text_id": "versions-locked",
+    "text": "Save these changes as v{number}, or discard them, before anything else here: switching, making v1 and resetting wait until you do.",
+    "name": "versions-locked"
   },
   {
     "page_text_id": "versions-make-first",
@@ -1540,14 +3165,89 @@
     "name": "versions-make-first-done"
   },
   {
+    "page_text_id": "versions-name-conflict",
+    "text": "Kept over the changed {file}",
+    "name": "versions-name-conflict"
+  },
+  {
+    "page_text_id": "versions-name-from-file",
+    "text": "Taken in from {file}",
+    "name": "versions-name-from-file"
+  },
+  {
     "page_text_id": "versions-name-label",
     "text": "Name for the new version (optional):",
     "name": "versions-name-label"
   },
   {
+    "page_text_id": "versions-name-placeholder",
+    "text": "Name this version",
+    "name": "versions-name-placeholder"
+  },
+  {
+    "page_text_id": "versions-name-required",
+    "text": "A version needs a name: say what this one is.",
+    "name": "versions-name-required"
+  },
+  {
     "page_text_id": "versions-original",
     "text": "the rulebook file",
     "name": "versions-original"
+  },
+  {
+    "page_text_id": "versions-part-data",
+    "text": "facts",
+    "name": "versions-part-data"
+  },
+  {
+    "page_text_id": "versions-part-rules",
+    "text": "rules",
+    "name": "versions-part-rules"
+  },
+  {
+    "page_text_id": "versions-pending",
+    "text": "{count} changes, not saved yet",
+    "name": "versions-pending"
+  },
+  {
+    "page_text_id": "versions-pull",
+    "text": "Pull facts…",
+    "name": "versions-pull"
+  },
+  {
+    "page_text_id": "versions-pull-done",
+    "text": "Pulled {count} kinds of facts from v{number}: unsaved, so Undo takes it back.",
+    "name": "versions-pull-done"
+  },
+  {
+    "page_text_id": "versions-pull-go",
+    "text": "Pull",
+    "name": "versions-pull-go"
+  },
+  {
+    "page_text_id": "versions-pull-hint",
+    "text": "Take only some kinds of facts from this version (its attendance, its parents...), leaving the rest of today's town as it is. The result is unsaved.",
+    "name": "versions-pull-hint"
+  },
+  {
+    "page_text_id": "versions-pull-kinds-hint",
+    "text": "Only the kinds ticked are taken: those facts of v{number} replace today's facts of the same kind; everything else stays. The ticks are remembered.",
+    "name": "versions-pull-kinds-hint"
+  },
+  {
+    "page_text_id": "versions-pull-none",
+    "text": "Tick at least one kind of fact, or the people.",
+    "name": "versions-pull-none"
+  },
+  {
+    "page_text_id": "versions-pull-people",
+    "text": "People: whoever v{number} has in the town joins",
+    "name": "versions-pull-people"
+  },
+  {
+    "page_text_id": "versions-pull-title",
+    "text": "Pull facts from v{number}",
+    "name": "versions-pull-title"
   },
   {
     "page_text_id": "versions-reset",
@@ -1570,9 +3270,19 @@
     "name": "versions-reset-hint"
   },
   {
+    "page_text_id": "versions-rules-big",
+    "text": "Big school: {count}+ students",
+    "name": "versions-rules-big"
+  },
+  {
     "page_text_id": "versions-same-as",
     "text": "says the same as v{number}",
     "name": "versions-same-as"
+  },
+  {
+    "page_text_id": "versions-save-new",
+    "text": "Save v{number}",
+    "name": "versions-save-new"
   },
   {
     "page_text_id": "versions-switch",
@@ -1580,14 +3290,64 @@
     "name": "versions-switch"
   },
   {
+    "page_text_id": "versions-switch-hint",
+    "text": "Switch to exactly this version, with all of its settings: its people, facts, rules, relationships, classes and what the street draws.",
+    "name": "versions-switch-hint"
+  },
+  {
     "page_text_id": "versions-switched",
     "text": "Switched to version {number}. Every view of the town shows it now.",
     "name": "versions-switched"
   },
   {
+    "page_text_id": "versions-take-data",
+    "text": "Just Data",
+    "name": "versions-take-data"
+  },
+  {
+    "page_text_id": "versions-take-data-hint",
+    "text": "Keep the rules as they are now and make the facts (who is in the town, and what is stated about them) those of this version. Not saved yet: saved, it is a version of its own.",
+    "name": "versions-take-data-hint"
+  },
+  {
+    "page_text_id": "versions-take-lost",
+    "text": "The {part} of version {number} cannot be taken: {count} stated facts would have no property or person to stand on ({facts}). Switch to the version instead, or take both.",
+    "name": "versions-take-lost"
+  },
+  {
+    "page_text_id": "versions-take-rules",
+    "text": "Just Rules",
+    "name": "versions-take-rules"
+  },
+  {
+    "page_text_id": "versions-take-rules-hint",
+    "text": "Keep the facts as they are now and make the rules (which are on, the properties and their axioms, the vocabularies) those of this version. Not saved yet: saved, it is a version of its own.",
+    "name": "versions-take-rules-hint"
+  },
+  {
     "page_text_id": "versions-title",
     "text": "Versions of the rulebook",
     "name": "versions-title"
+  },
+  {
+    "page_text_id": "versions-took-data",
+    "text": "The facts are now those of version {number}; the rules are as they were. This combination is not saved yet: name it and save it, or discard it.",
+    "name": "versions-took-data"
+  },
+  {
+    "page_text_id": "versions-took-nothing",
+    "text": "Nothing changes: the {part} are already those of version {number}.",
+    "name": "versions-took-nothing"
+  },
+  {
+    "page_text_id": "versions-took-rules",
+    "text": "The rules are now those of version {number}; the facts are as they were. This combination is not saved yet: name it and save it, or discard it.",
+    "name": "versions-took-rules"
+  },
+  {
+    "page_text_id": "versions-twin-pending",
+    "text": "These say the same as v{number}: saving goes back to it, under its name.",
+    "name": "versions-twin-pending"
   },
   {
     "page_text_id": "versions-unsaved",
@@ -1596,7 +3356,7 @@
   },
   {
     "page_text_id": "workbook-url",
-    "text": "/effortless-xlsx/talisman-s-south-park-ontology-explainer.xlsx",
+    "text": "/effortless-xlsx/effortless-towns.xlsx",
     "name": "workbook-url"
   }
 ]

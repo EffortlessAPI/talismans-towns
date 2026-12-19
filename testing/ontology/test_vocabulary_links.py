@@ -14,8 +14,7 @@ import sys
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[2]
-RULEBOOKS = [PROJECT / "talismans-southpark-sdlaf" / "effortless-rulebook" / "talismans-southpark-sdlaf-rulebook.json",
-             PROJECT / "effortless-rulebook" / "effortless-rulebook.json"]
+RULEBOOKS = [PROJECT / "effortless-rulebook" / "effortless-rulebook.json"]
 UNSETTLED = {"parentOf", "childOf", "grandparentOf", "grandchildOf", "ancestorOf", "descendantOf"}
 
 

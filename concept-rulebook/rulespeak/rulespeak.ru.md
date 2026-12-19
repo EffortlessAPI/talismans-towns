@@ -1,4 +1,4 @@
-# 📘 Talisman's South Park ontology explainer: the concept form — Документация
+# 📘 Effortless Towns: the concept form — Документация
 
 _This ontology in the concept form: a table of individuals, a table per class, a table or a column per property, and ERBTables and ERBFields for what the structure cannot say. orchestration/ontology_form.py wrote it; injecting it over the ontology brings the ontology's things, properties, axioms and facts in line with these tables._
 
@@ -17,15 +17,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Portrait | Определённый атрибут. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Определённый атрибут. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Is Carried | Истинно, когда пустая строка. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
+| Badge | Определённый атрибут. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Sort Order | Sub Class of | Is Carried |
-|---|---|---|---|
-| Otto | 1 | — | false |
-| Martin | 2 | — | false |
-| Clara | 3 | — | false |
+| Label | Sort Order | Sub Class of | Is Carried | Badge |
+|---|---|---|---|---|
+| Otto | 1 | — | false | — |
+| Martin | 2 | — | false | — |
+| Clara | 3 | — | false | — |
 
 </details>
 
@@ -48,6 +49,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | — | 12 Old Mill Rd | — |
 
 </details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Определённый атрибут. | _The individual's row in Things._ |
+| Is Asserted | Истинно, когда пустая строка. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -145,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Определённый атрибут. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Определённый атрибут. | _The value._ |
-
-| Термин | Описание | Пояснение |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Определённый атрибут. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Определённый атрибут. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -187,10 +188,10 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
-| **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
-| Display Name | Определённый атрибут. | _The name on the portrait's Fandom page._ |
-| Page | Определённый атрибут. | _The Fandom page credited for the portrait._ |
-| Image | Определённый атрибут. | _The original Fandom image._ |
+| **Portrait** | The pictures of the town's people and places, including those of people a reader may add. | — |
+| Display Name | Определённый атрибут. | _The name the portrait goes by._ |
+| Page | Определённый атрибут. | _Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it._ |
+| Image | Определённый атрибут. | _The picture itself: the drawing the app made from the town's description of it, or an image's address._ |
 | Sort Order | Определённый атрибут. | _Position in the credits._ |
 | Name | Совпадает с display name. | _Order 1. The portrait's name._ |
 
@@ -221,13 +222,16 @@ _ƒ обозначает вычисляемый столбец._
 | Portrait | Определённый атрибут. | _For a class: The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Определённый атрибут. | _For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Is Carried | Истинно, когда пустая строка. | _For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has._ |
+| Badge | Определённый атрибут. | _For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 | Is User Addable | Истинно, когда пустая строка. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | Истинно, когда пустая строка. | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Истинно, когда пустая строка. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Is Out of Ontology | Истинно, когда пустая строка. | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Pick Group | Определённый атрибут. | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
+| Inverse Wording | Определённый атрибут. | _For a property: How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
+| Lineage | Определённый атрибут. | _For a property: For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
 | Value Node Label | Определённый атрибут. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | Определённый атрибут. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | Определённый атрибут. | _For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | Определённый атрибут. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | Определённый атрибут. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Определённый атрибут. | _For a property: Position of this property in the current-record summary._ |
@@ -240,11 +244,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is Carried | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is Carried | Badge | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -264,9 +268,11 @@ _ƒ обозначает вычисляемый столбец._
 | Is Out of Ontology | Истинно, когда пустая строка. | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Is Carried | Истинно, когда пустая строка. | _For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has._ |
 | Pick Group | Определённый атрибут. | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
+| Inverse Wording | Определённый атрибут. | _For a property: How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
+| Lineage | Определённый атрибут. | _For a property: For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
 | Sort Order | Определённый атрибут. | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | Определённый атрибут. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | Определённый атрибут. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | Определённый атрибут. | _For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | Определённый атрибут. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | Определённый атрибут. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Определённый атрибут. | _For a property: Position of this property in the current-record summary._ |
@@ -279,11 +285,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -291,6 +297,7 @@ _ƒ обозначает вычисляемый столбец._
 
 - **thing** может ссылаться на один **portrait**
 - **person** ссылается ровно на один **thing**
+- **building** ссылается ровно на один **thing**
 - **school** ссылается ровно на один **thing**
 - **student** ссылается ровно на один **thing**
 - **teacher** ссылается ровно на один **thing**
@@ -301,7 +308,6 @@ _ƒ обозначает вычисляемый столбец._
 - **is friend of** ссылается ровно на один **thing**
 - **attend** ссылается ровно на один **student**
 - **attend** ссылается ровно на один **school**
-- **has age** ссылается ровно на один **thing**
 - **is grandparent of** ссылается ровно на один **thing**
 - **is ancestor of** ссылается ровно на один **thing**
 - **is sibling of** ссылается ровно на один **person**
@@ -325,6 +331,8 @@ _Оперативные правила формулируют, что бизне
 - Thing **обязан** иметь label и sort order.
 - Person **обязан** ссылаться ровно на один «thing».
 - Person **обязан** фиксировать то, он является «asserted» ли.
+- Building **обязан** ссылаться ровно на один «thing».
+- Building **обязан** фиксировать то, он является «asserted» ли.
 - School **обязан** ссылаться ровно на один «thing».
 - School **обязан** фиксировать то, он является «asserted» ли.
 - Student **обязан** ссылаться ровно на один «thing».
@@ -343,8 +351,6 @@ _Оперативные правила формулируют, что бизне
 - Is friend of **обязан** ссылаться ровно на один «thing» в роли «object».
 - Attend **обязан** ссылаться ровно на один «student» в роли «subject».
 - Attend **обязан** ссылаться ровно на один «school» в роли «object».
-- Has age **обязан** ссылаться ровно на один «thing» в роли «subject».
-- Has age **обязан** иметь value.
 - Is grandparent of **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Is grandparent of **обязан** ссылаться ровно на один «thing» в роли «object».
 - Is ancestor of **обязан** ссылаться ровно на один «thing» в роли «subject».

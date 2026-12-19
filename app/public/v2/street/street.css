@@ -1,0 +1,347 @@
+:root { color-scheme: light; --ink: #1c2a3a; --quiet: #5b6b7d; --line: #cdd8e3; --panel: #fff; --accent: #4b32c3; font: 15px/1.45 Figtree, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px 16px 24px; background: #eef3f8; color: var(--ink); }
+h1 { margin: 0; font-size: 1.35rem; }
+h2 { margin: 0 0 6px; font-size: 0.95rem; }
+.lede { margin: 4px 0 10px; color: var(--quiet); max-width: 70ch; }
+#message { min-height: 1.3em; margin: 0; color: #a8201a; }
+.hint { min-height: 0; margin: 0 0 8px; color: var(--quiet); font-size: 0.9rem; }
+.hint:empty { display: none; }
+#trees { width: 100%; height: 64px; display: block; margin-top: 10px; border-radius: 12px; }
+#street { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+.notes section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.notes ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.notes li { padding: 4px 6px; border-radius: 8px; }
+.notes li.lit { background: #ece8ff; }
+.notes li small { display: block; color: var(--quiet); }
+.notes b { font-weight: 600; }
+.tag { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #fff3c4; color: #6b4e00; margin-left: 6px; }
+.tag.empty { background: #e6e9ef; color: #4a5562; }
+.tag.walk { background: #dff3e6; color: #17603a; }
+.person { cursor: default; }
+.person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.35)); }
+#street.dragging { cursor: grabbing; touch-action: none; }
+.school.drop > rect:first-of-type, .building.drop > rect:first-of-type, .house.drop > rect:first-of-type { stroke: #4b32c3; stroke-width: 5; }
+.person { cursor: grab; }
+.person .pencil { opacity: 0; transition: opacity .12s; cursor: pointer; }
+.person:hover .pencil, .person .pencil:hover { opacity: 1; }
+.scene { position: relative; }
+.setting.in-scene { position: absolute; top: 10px; left: 10px; transform: translateX(-100%); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.82); color: #1c2a3a; font-size: 0.85rem; font-weight: 600; box-shadow: 0 1px 6px rgb(0 0 0 / 0.18); backdrop-filter: blur(2px); }
+.setting.in-scene input { width: 4.2ch; font: inherit; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--ink); background: var(--panel); color: var(--ink); }
+.person text { font: 600 9px Figtree, system-ui, sans-serif; fill: #1c2a3a; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; text-anchor: middle; }
+.person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
+.person .fav, .person .fav-edge { display: none; fill: none; pointer-events: none; }
+.person.has-color .fav { display: inline; stroke: var(--fav); stroke-width: 4; }
+.person.has-color .fav-edge { display: inline; stroke: #1c2a3a; stroke-width: 1; }
+.person.lit .ring { stroke: var(--accent); stroke-width: 4; }
+.address-plate { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 1.2; }
+text.address { font: 700 9.5px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; stroke: none; text-anchor: middle; }
+.sign { font: 700 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.lot-sign { font: 700 9px Figtree, system-ui, sans-serif; fill: #f4f8fb; text-anchor: middle; letter-spacing: 2px; }
+.building .sign { fill: #1c2a3a; font-size: 13px; }
+.building.empty .window { fill: #6b5a48; }
+.building.empty .sign { opacity: 1; }
+.school .school-name { font: 800 13px Figtree, system-ui, sans-serif; fill: #fff; }
+.window { fill: #cfe8ff; stroke: #1c2a3a; stroke-width: 1.5; }
+.empty .window { fill: #6b5a48; }
+.empty .sign { opacity: .6; }
+.night .window.occupied { fill: #ffd86b; }
+.bus .label { font: 700 9px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+/* The BIG neon sign in the middle of a big school: a dark plate, a tube and the word, glowing; brighter at night. */
+.neon .plate { fill: #1b1530; stroke: #1c2a3a; stroke-width: 1.5; }
+.neon .tube { fill: none; stroke: #ff4fd8; stroke-width: 1.6; filter: drop-shadow(0 0 3px #ff2bd0); }
+.neon text { font: 800 19px Figtree, system-ui, sans-serif; letter-spacing: 1px; fill: #ffe9fb; text-anchor: middle; filter: drop-shadow(0 0 2px #ff4fd8) drop-shadow(0 0 6px #ff2bd0); }
+.night .neon .tube, .night .neon text { filter: drop-shadow(0 0 3px #ff4fd8) drop-shadow(0 0 9px #ff2bd0) drop-shadow(0 0 18px #ff2bd0); }
+.neon.flicker-on { animation: neon-on 1500ms steps(1, end) both; }
+.neon.flicker-off { animation: neon-off 1500ms steps(1, end) forwards; }
+/* A flicker: the tube catches and drops out many times over the 1500 ms, quickly (about 45 ms a step), never one slow blink. */
+@keyframes neon-on { 0% { opacity: 0; } 5% { opacity: 1; } 8% { opacity: 0.1; } 12% { opacity: 0.9; } 14% { opacity: 0; } 20% { opacity: 1; } 23% { opacity: 0.15; } 28% { opacity: 0; } 31% { opacity: 0.85; } 34% { opacity: 0.05; } 40% { opacity: 1; } 43% { opacity: 0.3; } 47% { opacity: 1; } 52% { opacity: 0; } 55% { opacity: 0.7; } 58% { opacity: 0.1; } 64% { opacity: 1; } 68% { opacity: 0.4; } 72% { opacity: 1; } 78% { opacity: 0.6; } 82%, 100% { opacity: 1; } }
+@keyframes neon-off { 0% { opacity: 1; } 6% { opacity: 0.2; } 9% { opacity: 1; } 15% { opacity: 0.1; } 19% { opacity: 0.8; } 24% { opacity: 0; } 28% { opacity: 0.6; } 33% { opacity: 0; } 38% { opacity: 0.9; } 41% { opacity: 0.1; } 47% { opacity: 0.7; } 51% { opacity: 0; } 57% { opacity: 0.4; } 60% { opacity: 0; } 66% { opacity: 0.3; } 70%, 100% { opacity: 0; } }
+/* The EMPTY neon sign across the front of a school nobody attends: the same sign in a cold blue, flickering the same way. */
+.empty-neon .plate { fill: #0e1f2a; stroke: #1c2a3a; stroke-width: 1.5; }
+.empty-neon .tube { fill: none; stroke: #38d4ff; stroke-width: 1.6; filter: drop-shadow(0 0 3px #12b8f0); }
+.empty-neon text { font: 800 18px Figtree, system-ui, sans-serif; letter-spacing: 1px; fill: #e2f8ff; text-anchor: middle; filter: drop-shadow(0 0 2px #38d4ff) drop-shadow(0 0 6px #12b8f0); }
+.night .empty-neon .tube, .night .empty-neon text { filter: drop-shadow(0 0 3px #38d4ff) drop-shadow(0 0 9px #12b8f0) drop-shadow(0 0 18px #12b8f0); }
+.empty-neon.flicker-on { animation: neon-on 1500ms steps(1, end) both; }
+.empty-neon.flicker-off { animation: neon-off 1500ms steps(1, end) forwards; }
+@media (prefers-reduced-motion: reduce) { .neon.flicker-on, .neon.flicker-off, .empty-neon.flicker-on, .empty-neon.flicker-off { animation-duration: 0.01s; animation-delay: 0s !important; } }
+@media (max-width: 560px) { .setting.in-scene { font-size: 0.75rem; padding: 3px 8px; } }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --ink: #e8eef6; --quiet: #9fb0c3; --line: #33465a; --panel: #162231; }
+  body { background: #0e1722; }
+  .tag { background: #4d3d00; color: #ffe08a; } .tag.walk { background: #17402a; color: #9be3b4; }
+  .notes li.lit { background: #2a2a55; }
+}
+
+.person .name-in { font: 700 13.5px Figtree, system-ui, sans-serif; fill: #fff; stroke: #1c2a3a; stroke-width: 4px; paint-order: stroke; text-anchor: middle; stroke-linejoin: round; }
+
+/* A school that has just become big grows into it, from the ground, before the neon sign comes on. */
+.school.grow { transform-box: fill-box; transform-origin: 50% 100%; animation: school-grow 700ms ease-out both; }
+@keyframes school-grow { from { transform: scale(0.8, 0.62); } to { transform: scale(1, 1); } }
+@media (prefers-reduced-motion: reduce) { .school.grow { animation-duration: 0.01s; } }
+
+/* One individual's card, beside the avatar it is of (the town page in a frame). */
+#card-pop { position: fixed; z-index: 50; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: 0 12px 36px rgba(0,0,0,.28); }
+#card-pop[hidden] { display: none; }
+#card-pop iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--panel); }
+
+/* At night the dark bar and flagpole of a school keep their edge against the dark lawn. */
+#street.night .school > rect:nth-of-type(2) { stroke: #7088b4; }
+#street.night .school > line { stroke: #9fb3d6; }
+#street.night .school .student-count { fill: #fff; }       /* the count over a school is dark ink: white on the dark sky */
+/* The links the town's graph beside the street asks for (a name or a predicate pointed at there, or lines marked with Ctrl-click),
+   drawn as the graph draws them (style.css and sdlaf.css, the graph's own: .edge): a stated link a thin solid line, a concluded one dashed, a
+   contradiction red, the words beside it in small type with a halo. A faint white halo keeps a line seen over the houses. */
+#layer-links, #layer-link-words { pointer-events: none; }
+.relation .halo { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: 0.55; }
+.relation .line { fill: none; stroke: #1c2a3a; stroke-width: 1.4; }
+.relation.concluded .line { stroke: #0d7d6c; stroke-width: 1.9; stroke-dasharray: 6 4; }
+.relation.bad .line { stroke: #a8201a; stroke-width: 2.6; }
+.rel-arrow.stated path { fill: #1c2a3a; } .rel-arrow.concluded path { fill: #0d7d6c; } .rel-arrow.bad path { fill: #a8201a; }
+.relation.tag { font: 9.5px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #5b6b7d; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.relation.tag.concluded { fill: #0d7d6c; font-weight: 600; }
+.relation.tag.bad { fill: #a8201a; font-weight: 600; }
+.person.related .ring { stroke: var(--accent); stroke-width: 4; }
+
+/* Framed beside a stop (owner, 2026-12-12: the street fills the whole left side): the title and its lede are the stop's own words, which stand in the row of houses as one more house (the stop's page leaves them out of its own line), so the day's controls are one line over the street and the street takes the rest of the frame.
+   Standing alone the page is as it was. */
+html.in-frame body { padding: 0; }
+html.in-frame header { padding: 0 12px; }       /* nothing in it but a message when there is one: no line of controls over the street any more */
+html.in-frame header h1, html.in-frame header .lede { display: none; }
+html.in-frame #message, html.in-frame .hint { margin: 0; min-height: 0; }
+/* The street is as wide as the frame and as tall as that makes it (no empty band under it: the lists follow at once), and never taller than the frame under the controls. */
+html.in-frame .scene { background: #fff; }
+html.in-frame #street { height: auto; max-height: calc(100vh - 46px); border: 0; border-radius: 0; }
+html.in-frame .notes { margin: 12px; }
+html.in-frame #trees { margin: 10px 12px; width: calc(100% - 24px); }
+.stop-words { pointer-events: none; }
+.stop-words button { pointer-events: auto; }
+.stop-words-text { position: relative; box-sizing: border-box; height: 100%; padding: 8px 26px 8px 10px; overflow: hidden; border-radius: 12px; background: #fff3a8; border: 1.5px solid #e0b92e; box-shadow: 0 2px 6px rgb(0 0 0 / 0.18); font: 12px/1.3 Figtree, system-ui, sans-serif; color: #4a4320; }
+.words-toggle { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; padding: 0; line-height: 18px; border: 0; border-radius: 50%; background: #e0b92e33; color: #4a4320; font: 700 14px/18px Figtree, system-ui, sans-serif; cursor: pointer; }
+.words-toggle:hover { background: #e0b92e88; }
+.words-open { flex: none; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: #ffe066; border: 1.5px solid #e0b92e; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); color: #4a4320; font: 700 18px/32px Figtree, system-ui, sans-serif; cursor: pointer; }
+.words-open[hidden] { display: none; }
+.words-open:hover { background: #ffd633; }
+.stop-words-text b { display: block; font-size: 14px; color: #3a3210; margin-bottom: 2px; }
+
+/* The day's clock: a small physical one in the top right corner of the scene (beside the stop's own full-screen button, which floats over the corner of the frame). */
+.scene { position: relative; }
+.wall-clock { flex: none; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3)); }
+.wall-clock:hover svg { transform: scale(1.06); }
+.wall-clock svg { display: block; margin: 2px; transition: transform .12s; }
+.school .pencil, .building .pencil { opacity: 0; transition: opacity .12s; cursor: pointer; }
+.school:hover .pencil, .building:hover .pencil, .school .pencil:hover, .building .pencil:hover { opacity: 1; }
+.fight { pointer-events: all; cursor: help; }
+.why-target, .address-indicator, .neon, .empty-neon, .person .clown, .person .balls, .person .badge, .person .juggle-badge, .person .student-badge { pointer-events: all; cursor: help; }
+
+/* The rules, as chips under the street (the same switches as under the town's graph). */
+.rules-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+html.in-frame .rules-row { margin: 8px 12px 0; }
+.rules-row label { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.rules-row label.on { border-color: #17635a; background: #e3f3ef; color: #0f4f46; }
+.rules-row label.added { border-style: dashed; }
+.rules-row input { margin: 0; accent-color: #17635a; }
+
+/* The scene's tools, top right: the gear, the ? (while the note is closed) and the clock. The clock keeps its place; the others take the room to its left. */
+.town-name { max-width: 40%; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .88); color: #1c2a3a; font: 700 15px/1.3 system-ui, sans-serif; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+.scene-tools { position: absolute; top: 8px; right: 10px; z-index: 5; display: flex; align-items: center; gap: 8px; }
+html.in-frame .scene-tools { right: 54px; }
+.gear { position: relative; flex: none; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1.5px solid #1c2a3a; color: #1c2a3a; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); cursor: pointer; }
+.gear[hidden] { display: none; }
+.gear:hover, .gear[aria-expanded="true"] { background: #1c2a3a; color: #fff; }
+.gear-count { position: absolute; top: -6px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #c2410c; color: #fff; border: 1.5px solid #fff; font: 700 11px/14px Figtree, system-ui, sans-serif; font-style: normal; text-align: center; }
+.gear-count[hidden] { display: none; }
+.street-settings .ss-off { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -2px 0 8px; padding: 7px 9px; border-radius: 10px; background: #fff1e6; border: 1px solid #f0b48a; color: #7c2d12; font-size: 12px; }
+.street-settings .ss-on { flex: none; padding: 5px 10px; border-radius: 999px; border: 0; background: #c2410c; color: #fff; font: 700 12px/1 Figtree, system-ui, sans-serif; cursor: pointer; }
+.street-settings .ss-on:hover { background: #9a3412; }
+.street-settings { position: absolute; z-index: 6; top: 52px; right: 54px; width: min(320px, calc(100% - 64px)); max-height: calc(100% - 64px); overflow: auto; padding: 10px 12px 10px; border-radius: 14px; background: #fff; color: #1c2a3a; border: 1px solid #c9d3dc; box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.45); font: 13px/1.35 Figtree, system-ui, sans-serif; }
+html:not(.in-frame) .street-settings { right: 10px; }
+.street-settings[hidden] { display: none; }
+.street-settings .ss-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
+.street-settings .ss-head b { font-size: 14px; }
+.street-settings .ss-count { color: #62707d; font-size: 12px; }
+.street-settings .ss-bulk { display: inline-flex; gap: 8px; }
+.street-settings button.linkish { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: #62707d; text-decoration: underline; cursor: pointer; }
+.street-settings button.linkish:hover { color: #0f4f46; }
+.street-settings section { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid #e3e9ee; }
+.street-settings section .ss-group { display: flex; align-items: center; gap: 6px; }
+.street-settings section .ss-group label { flex: 1; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.street-settings section .ss-group .ss-count { font-weight: 400; }
+.street-settings ul { list-style: none; margin: 2px 0 0 22px; padding: 0; }
+.street-settings li label { display: flex; align-items: center; gap: 6px; padding: 2px 0; cursor: pointer; }
+.street-settings input[type="checkbox"] { accent-color: #17635a; width: 16px; height: 16px; margin: 0; }
+.street-settings .ss-size { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; padding-top: 8px; border-top: 1px solid var(--line, #d5dde5); font-size: .85rem; }
+.street-settings .ss-size b { min-width: 1.4em; text-align: center; font-size: 1rem; }
+.street-settings .ss-size .step { width: 26px; height: 26px; padding: 0; border: 1px solid var(--line, #d5dde5); border-radius: 50%; background: #fff; font-weight: 700; cursor: pointer; }
+.street-settings .ss-size .step:disabled { opacity: .4; cursor: default; }
+.street-settings .ss-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 6px; border-top: 1px solid #e3e9ee; color: #62707d; font-size: 11px; }
+.street-settings.locked ul label, .street-settings.locked .ss-group label { opacity: 0.6; cursor: not-allowed; }
+@media (max-width: 480px) { .street-settings { left: 10px; right: 10px; width: auto; } }
+
+/* The day's pace, beside the clock only while it is faster than 1x. */
+.wall-clock { position: relative; }
+.clock-speed { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); padding: 0 6px; border-radius: 999px; background: #4b32c3; color: #fff; border: 1.5px solid #fff; font: 700 11px/15px Figtree, system-ui, sans-serif; white-space: nowrap; }
+.clock-speed[hidden] { display: none; }
+
+/* The graph steps back whoever is not the one picked or linked to them; the street does the same. */
+.person.stepback, .school.stepback, .building.stepback { opacity: 0.3; }
+
+/* Whoever nothing is known about: a list at the right side of the street, under its tools (plan.unknowns). */
+.unknowns { position: absolute; z-index: 4; top: 56px; right: 10px; width: 112px; max-height: calc(100% - 66px); overflow: auto; padding: 6px; border-radius: 12px; background: rgb(255 255 255 / 0.92); border: 1px dashed #8a96a3; box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.4); font: 12px/1.25 Figtree, system-ui, sans-serif; color: #1c2a3a; }
+.unknowns h3 { margin: 0 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #5b6774; text-align: center; }
+.unknowns .unknown { display: flex; align-items: center; gap: 6px; width: 100%; padding: 3px 4px; border: 0; border-radius: 8px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.unknowns .unknown:hover, .unknowns .unknown:focus-visible { background: #eef2f6; }
+.unknowns .unknown img, .unknowns .unknown .face { flex: none; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid #8a96a3; filter: grayscale(0.6); }
+.unknowns .unknown .face { display: grid; place-items: center; background: #dde3e9; font-weight: 700; color: #5b6774; }
+html.in-frame .unknowns { right: 54px; }
+/* What is in town and is of a kind the street has no drawing for (plan.others): listed under the unknowns, with what each one is. */
+.unknowns h3.not-drawn { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #b9c2cc; }
+.unknowns h3:first-child.not-drawn { margin-top: 0; padding-top: 0; border-top: 0; }
+.unknowns .unknown.other { touch-action: auto; cursor: pointer; }
+.unknowns .unknown.other img, .unknowns .unknown.other .face { border-radius: 6px; border-style: dashed; }
+.unknowns .unknown.other span { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.unknowns .unknown.other small { font-size: 10px; color: #6b7785; }
+.unknowns .unknown { touch-action: none; }
+.unknown.ghost { position: fixed; z-index: 50; width: auto; display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 4px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.5); font: 12px Figtree, system-ui, sans-serif; pointer-events: none; }
+.unknown.ghost img, .unknown.ghost .face { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; }
+
+/* Picked, as on the town's graph: the one thing a click chose stands out; a second click lets it go. */
+.person.picked .ring { stroke: var(--accent); stroke-width: 4; }
+.person.picked { filter: drop-shadow(0 0 5px var(--accent)); }
+.school.picked > rect:first-of-type, .building.picked > rect:first-of-type { stroke: var(--accent); stroke-width: 5; }
+.school, .building { cursor: pointer; }
+
+/* The popup that says why an indicator is there: a card with an arrow to the thing, like the account popup but on hover. */
+.why-pop { position: absolute; z-index: 20; width: 280px; padding: 10px 12px 11px; border-radius: 10px; background: #fff; color: #1c2a3a; border: 1.5px solid #1c2a3a; box-shadow: 0 8px 22px rgb(0 0 0 / 0.28); font: 500 12.5px/1.4 Figtree, system-ui, sans-serif; }
+.why-pop[hidden] { display: none; }
+.why-pop::after { content: ''; position: absolute; left: var(--arrow-x, 50%); bottom: -8px; width: 13px; height: 13px; background: #fff; border-right: 1.5px solid #1c2a3a; border-bottom: 1.5px solid #1c2a3a; transform: translateX(-50%) rotate(45deg); }
+.why-pop.below::after { bottom: auto; top: -8px; transform: translateX(-50%) rotate(225deg); }
+.why-head { display: block; font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+.why-lead { margin: 0; }
+.why-facts, .why-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.why-facts:empty { display: none; }
+.why-facts i, .why-chips i { font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #eef3f8; border: 1px solid #cdd8e3; color: #33475b; }
+.why-rows:empty { display: none; }
+.why-rows { margin-top: 8px; display: grid; gap: 7px; }
+.why-who { display: flex; align-items: flex-start; gap: 8px; }
+.why-who b { font-size: 12.5px; }
+.why-who .why-chips { margin-top: 3px; }
+.why-av { flex: none; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; display: grid; place-items: center; color: #fff; font: 800 13px/1 Figtree, system-ui, sans-serif; border: 1.5px solid #1c2a3a; background: #eef3f8; }
+.why-extra:empty { display: none; }
+.why-size { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.why-size button { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1.5px solid #1c2a3a; background: #fff; font: 800 14px/1 Figtree, system-ui, sans-serif; cursor: pointer; }
+.why-size button:disabled { opacity: 0.35; cursor: default; }
+.why-size b { min-width: 14px; text-align: center; }
+
+/* The town, from the street (owner, 2026-12-18): its name and three counts (stated, concluded, defined) top left, each opening its list; the plus beside the
+   gear, top right; the town's picks inside the gear's box; and the menu that asks what one person dropped on another is to them. */
+.scene-head { position: absolute; top: 8px; left: 12px; z-index: 5; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; max-width: calc(100% - 250px); }
+.scene-head .town-name { flex: none; max-width: 100%; }
+.town-facts { display: flex; gap: 5px; }
+.town-facts[hidden] { display: none; }
+.fact-count { padding: 3px 9px; border-radius: 999px; border: 1.5px solid #1c2a3a; background: rgb(255 255 255 / 0.92); color: #1c2a3a; font: 500 12px/1.35 Figtree, system-ui, sans-serif; box-shadow: 0 1px 4px rgb(0 0 0 / 0.22); cursor: pointer; white-space: nowrap; }
+.fact-count b { font-weight: 800; }
+.fact-count.follows { border-color: #0d7d6c; color: #0a5c50; border-style: dashed; }
+.fact-count.defined { border-color: #6b4fd8; color: #4b32c3; border-style: dotted; }
+.fact-count:hover, .fact-count.open { background: #1c2a3a; color: #fff; border-style: solid; }
+.fact-count.follows:hover, .fact-count.follows.open { background: #0d7d6c; }
+.fact-count.defined:hover, .fact-count.defined.open { background: #4b32c3; }
+.facts-pop { position: absolute; z-index: 7; top: 44px; left: 12px; width: min(300px, calc(100% - 24px)); max-height: calc(100% - 56px); overflow: auto; padding: 8px 10px 10px; border-radius: 14px; background: #fff; color: #1c2a3a; border: 1px solid #c9d3dc; box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.45); font: 12.5px/1.35 Figtree, system-ui, sans-serif; }
+.facts-pop[hidden] { display: none; }
+.facts-head { position: sticky; top: -8px; display: flex; align-items: baseline; gap: 8px; margin: -8px -10px 4px; padding: 8px 10px 6px; background: #fff; border-bottom: 1px solid #e3e9ee; }
+.facts-head b { font-size: 14px; }
+.facts-head .ss-count { flex: 1; color: #62707d; font-size: 12px; }
+.facts-head .rule-chips { display: flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; }
+.facts-pop .rule-chip { min-width: 21px; height: 21px; padding: 0 5px; border: 1px solid #b6d4f2; border-radius: 6px; background: #eaf3fc; color: #1d4f82; font: 700 11px/1 Figtree, system-ui, sans-serif; cursor: pointer; }
+.facts-pop .rule-chip:hover { border-color: #6aa6de; }
+.facts-pop .rule-chip.on { border-color: #6aa6de; background: #d6e8fa; color: #123f6e; box-shadow: inset 0 0 0 1px #6aa6de; }
+.facts-pop.lighting .fact { opacity: 0.4; }
+.facts-pop.lighting .fact.lit { opacity: 1; background: #e6f1fc; box-shadow: inset 0 0 0 1.5px #6aa6de; }
+.facts-pop .x { flex: none; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: none; color: #62707d; font: 700 15px/18px Figtree, system-ui, sans-serif; cursor: pointer; }
+.facts-pop .x:hover { background: #fbe4e0; color: #a8201a; }
+.facts-pop ul { list-style: none; margin: 0; padding: 0; }
+.facts-pop .fact { padding: 3px 6px; border-radius: 7px; cursor: pointer; }
+.facts-pop .fact:hover { background: #eef2f6; }
+.facts-pop .fact.pinned { background: #e3f3ef; box-shadow: inset 0 0 0 1.5px #0d7d6c; }
+.facts-pop .f-line { display: flex; align-items: center; gap: 6px; }
+.facts-pop .f-text { flex: 1; min-width: 0; }
+.facts-pop .fact.follows .f-text, .facts-pop .fact.defined .f-text { color: #0a5c50; }
+.facts-pop .fact.defined .f-text { color: #4b32c3; }
+.facts-pop .fact.follows .f-text b, .facts-pop .fact.defined .f-text b { color: #1c2a3a; }
+.facts-pop .by { flex: none; min-width: 9px; text-align: center; padding: 0 5px; font-weight: 700; border-radius: 6px; background: #e3f3ef; color: #0a5c50; font-style: normal; font-size: 11px; white-space: nowrap; }
+.facts-pop .fact.defined .by { background: #ece8fb; color: #4b32c3; }
+.facts-pop .fact .x { visibility: hidden; }
+.facts-pop .fact:hover .x, .facts-pop .fact .x:focus-visible { visibility: visible; }
+.facts-pop .f-why { display: none; margin: 2px 0 1px; color: #5b6774; font-size: 11.5px; line-height: 1.3; }
+.facts-pop .fact.pinned .f-why { display: block; }   /* only a clicked line opens: a line that grew when pointed at moved every line under the pointer */
+.facts-pop .none { margin: 6px 4px; color: #62707d; }
+.gear.plus { font: 700 22px/30px Figtree, system-ui, sans-serif; }
+.street-join-pop { position: absolute; z-index: 6; top: 52px; right: 54px; width: min(330px, calc(100% - 24px)); max-height: calc(100% - 64px); overflow: auto; padding: 10px 12px; border-radius: 14px; background: #fff; color: #1c2a3a; border: 1px solid #c9d3dc; box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.45); font: 13px/1.35 Figtree, system-ui, sans-serif; }
+html:not(.in-frame) .street-join-pop { right: 10px; }
+.street-join-pop[hidden] { display: none; }
+.street-join-pop h3 { margin: 0 0 8px; font-size: 13.5px; }
+.join-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 6px; }
+.join-item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border: 1.5px solid transparent; border-radius: 10px; background: none; color: inherit; font: 600 11.5px/1.2 Figtree, system-ui, sans-serif; text-align: center; cursor: pointer; }
+.join-item:hover, .join-item:focus-visible { border-color: #17635a; background: #e3f3ef; }
+.join-item img, .join-item .join-blank { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid #1c2a3a; background: #dde3e9; }
+.join-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; padding-top: 7px; border-top: 1px solid #e3e9ee; font-size: 12px; }
+.join-foot.armed span { flex: 1; color: #7c2d12; }
+.join-foot button { padding: 4px 10px; border-radius: 999px; border: 1px solid #c9d3dc; background: #fff; font: 600 12px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
+.join-foot button.danger { border-color: #a8201a; background: #a8201a; color: #fff; }
+.join-foot button.linkish { border: 0; padding: 0; background: none; color: #62707d; text-decoration: underline; font-weight: 400; }
+.join-foot button.linkish:hover { color: #a8201a; }
+.street-settings .ss-picks { margin: 10px 0 0; padding-top: 8px; border-top: 2px solid #1c2a3a; }
+.street-settings .pk-group { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid #e3e9ee; }
+.street-settings .pk-name { display: block; margin: 0 0 6px; font-size: 13px; }
+/* Pills in rows that all start at the same left edge. A link is a round teal pill; a rule is 80% of its size, light blue, on a blue rail; a class the town works out is the same
+   size, dashed lavender, on a violet rail. The colour and the rail say what each is, so no row needs a label. */
+.street-settings .pk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; }
+.street-settings .pk-row-rules, .street-settings .pk-row-classes { gap: 5px; padding: 4px 0 4px 8px; border-left: 3px solid #9cc4ea; }
+.street-settings .pk-row-classes { border-left-color: #c4b3ee; }
+.street-settings .pk { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 7px; box-sizing: border-box; border: 1px solid #c9d3dc; border-radius: 999px; background: #fff; font-size: 12.5px; line-height: 1; cursor: pointer; white-space: nowrap; }
+.street-settings .pk input { width: 13px; height: 13px; margin: 0; }
+.street-settings .pk i { font-style: normal; font-weight: 700; }
+.street-settings .pk.on { border-color: #17635a; background: #e3f3ef; color: #0f4f46; }
+.street-settings .pk-rule, .street-settings .pk-class { height: 21px; padding: 0 8px 0 6px; gap: 4px; font-size: 10px; border-radius: 6px; }
+.street-settings .pk-rule input, .street-settings .pk-class input { width: 10.5px; height: 10.5px; }
+.street-settings .pk-rule { border-color: #b6d4f2; background: #eaf3fc; color: #1d4f82; }
+.street-settings .pk-rule.on { border-color: #6aa6de; background: #d6e8fa; color: #123f6e; }
+.street-settings .pk-class { border-style: dashed; border-color: #c4b3ee; background: #f5f1fd; color: #4b32a3; }
+.street-settings .pk-class.on { border-color: #8f74dc; background: #e7defa; color: #3a2688; }
+/* Simple or advanced: a small two-part switch in the head of the relationships. */
+.street-settings .ss-mode { display: flex; margin: 2px 0 4px; border: 1px solid #c9d3dc; border-radius: 999px; overflow: hidden; }
+.street-settings .ss-mode button { flex: 1; padding: 4px 11px; border: 0; background: #fff; color: #33475b; font: 700 11.5px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
+.street-settings .ss-mode button[aria-pressed="true"] { background: #1c2a3a; color: #fff; }
+.street-settings .pk.held { cursor: not-allowed; opacity: 0.75; }
+.link-menu { position: absolute; z-index: 30; display: flex; flex-direction: column; gap: 4px; width: max-content; max-width: min(300px, calc(100% - 12px)); padding: 9px 10px; border-radius: 12px; background: #fff; color: #1c2a3a; border: 1.5px solid #1c2a3a; box-shadow: 0 10px 26px rgb(0 0 0 / 0.32); font: 12.5px/1.3 Figtree, system-ui, sans-serif; }
+.link-menu[hidden] { display: none; }
+.link-menu b { margin-bottom: 2px; font-size: 13px; }
+.link-menu button { padding: 5px 9px; border: 1px solid #c9d3dc; border-radius: 8px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.link-menu button i { font-style: normal; font-weight: 700; color: #0f4f46; }
+.link-menu button:hover, .link-menu button:focus-visible { border-color: #17635a; background: #e3f3ef; }
+.link-menu button.linkish { align-self: flex-end; border: 0; padding: 0; background: none; color: #62707d; text-decoration: underline; }
+@media (max-width: 480px) { .street-join-pop { left: 10px; right: 10px; width: auto; } .scene-head { max-width: calc(100% - 24px); top: 50px; } }
+
+/* The gear's two halves: what the street draws (UI/UX) and what the town keeps (Ontology). */
+.street-settings .ss-tabs { display: flex; margin: 0 0 8px; padding: 3px; gap: 3px; border-radius: 999px; background: #eef3f8; }
+.street-settings .ss-tabs button { flex: 1; padding: 5px 10px; border: 0; border-radius: 999px; background: none; color: #33475b; font: 700 12.5px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
+.street-settings .ss-tabs button[aria-selected="true"] { background: #1c2a3a; color: #fff; }
+.street-settings .ss-leave { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #e3e9ee; font-size: 12px; }
+.street-settings .ss-leave.armed span { flex: 1; color: #7c2d12; }
+.street-settings .ss-leave button { padding: 4px 10px; border-radius: 999px; border: 1px solid #c9d3dc; background: #fff; font: 600 12px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
+.street-settings .ss-leave button.danger { border-color: #a8201a; background: #a8201a; color: #fff; }
+.street-settings .ss-leave button.linkish { border: 0; padding: 0; background: none; color: #62707d; text-decoration: underline; font-weight: 400; }
+.street-settings .ss-leave button.linkish:hover { color: #a8201a; }
+
+/* the stated list: a small trash can takes a fact back at once, and a slim form at the foot states a new link (who, how, whom) */
+.facts-pop .trash { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 7px; background: none; color: #8895a2; cursor: pointer; transition: background 0.12s, color 0.12s; }
+.facts-pop .trash:hover { background: #fbe4e0; color: #b3261e; }
+.facts-pop .add-fact { display: grid; gap: 5px; margin: 8px -2px 0; padding: 8px 8px 7px; border-radius: 11px; background: linear-gradient(180deg, #f3f7fb, #eaf0f6); border: 1px solid #d3dde7; }
+.facts-pop .add-fact > b { font: 700 10.5px/1 Figtree, system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #5a6a7a; }
+.facts-pop .add-row { display: grid; grid-template-columns: 1fr 1.1fr 1fr 24px; gap: 4px; align-items: center; }
+.facts-pop .add-row select { min-width: 0; height: 24px; padding: 0 4px; border: 1px solid #c4d0dc; border-radius: 7px; background: #fff; color: #1c2a3a; font: 600 11.5px/1 Figtree, system-ui, sans-serif; }
+.facts-pop .add-row select:focus { outline: 2px solid #6aa6de; outline-offset: 0; }
+.facts-pop .add-go { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 8px; background: #17635a; color: #fff; font: 700 16px/22px Figtree, system-ui, sans-serif; cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); }
+.facts-pop .add-go:hover { background: #1d7a6f; }

@@ -87,9 +87,7 @@ cd talismans-towns
 unset DATABASE_URL    # the reset script below would use it in place of the address it is given
 
 createdb -h localhost -U postgres erb_talismans_towns
-createdb -h localhost -U postgres erb_talismans_southpark_sdlaf
 bash postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:5432/erb_talismans_towns
-bash talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf
 
 ./start.sh            # http://localhost:43210/  (stays in the foreground; Ctrl-C stops it)
 ```

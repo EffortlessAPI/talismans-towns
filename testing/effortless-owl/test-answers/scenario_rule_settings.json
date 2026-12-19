@@ -110,5 +110,61 @@
     "scenario": "grade-example",
     "rule": "subclass",
     "name": "grade-example:subclass"
+  },
+  {
+    "scenario_rule_setting_id": "blank:inverse",
+    "is_enabled": false,
+    "scenario": "blank",
+    "rule": "inverse",
+    "name": "blank:inverse"
+  },
+  {
+    "scenario_rule_setting_id": "blank:symmetric",
+    "is_enabled": false,
+    "scenario": "blank",
+    "rule": "symmetric",
+    "name": "blank:symmetric"
+  },
+  {
+    "scenario_rule_setting_id": "blank:chain",
+    "is_enabled": false,
+    "scenario": "blank",
+    "rule": "chain",
+    "name": "blank:chain"
+  },
+  {
+    "scenario_rule_setting_id": "blank:domain",
+    "is_enabled": false,
+    "scenario": "blank",
+    "rule": "domain",
+    "name": "blank:domain"
+  },
+  {
+    "scenario_rule_setting_id": "blank:disjoint",
+    "is_enabled": false,
+    "scenario": "blank",
+    "rule": "disjoint",
+    "name": "blank:disjoint"
+  },
+  {
+    "scenario_rule_setting_id": "blank:subproperty",
+    "is_enabled": false,
+    "scenario": "blank",
+    "rule": "subproperty",
+    "name": "blank:subproperty"
+  },
+  {
+    "scenario_rule_setting_id": "blank:transitive",
+    "is_enabled": false,
+    "scenario": "blank",
+    "rule": "transitive",
+    "name": "blank:transitive"
+  },
+  {
+    "scenario_rule_setting_id": "blank:subclass",
+    "is_enabled": false,
+    "scenario": "blank",
+    "rule": "subclass",
+    "name": "blank:subclass"
   }
 ]

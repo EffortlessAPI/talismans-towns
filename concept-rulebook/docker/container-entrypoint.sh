@@ -1394,7 +1394,7 @@ watch_project_files() {
 # A project says how its Postgres is built on its own rulebook-to-postgres step
 # (memo_fields, optimize_reads, ...). This container builds its own pipeline, and
 # until 2026-12-03 that pipeline's Postgres step carried only mode=check-add: the
-# South Park town model asks for memo_fields (opt-in memo tables), the editor's
+# town model of the towns project asks for memo_fields (opt-in memo tables), the editor's
 # database had none, and a view that answers in 5 ms in the project's own
 # database took minutes in the editor's, built from the same rulebook.
 #

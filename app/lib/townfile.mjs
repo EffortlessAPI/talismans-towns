@@ -26,7 +26,7 @@ const fromXsd = Object.fromEntries(Object.entries(XSD).map(([k, v]) => [v, k]));
 // The fields of the world row that are the page's own wording, the number of rounds the build was made with, and the
 // town's name and file: every other stored field of it is a setting a town may say.
 const NOT_SETTINGS = ['Label', 'TownId', 'TownDescription', 'TownSource', 'LiteralQuote', 'LiteralTypeMarker', 'BuiltInSourceText', 'UserSourceText', 'NoConclusionsText', 'Rounds'];
-const KNOWN = ['format', 'id', 'name', 'description', 'source', 'classes', 'properties', 'individuals', 'portraits', 'facts', 'rules', 'uses', 'settings', 'questions', 'random'];
+const KNOWN = ['format', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'rules', 'uses', 'settings', 'questions', 'random'];
 
 const fail = (what) => { throw new Error(`The town file ${what}`); };
 const list = (v, name) => { if (v === undefined) return []; if (!Array.isArray(v)) fail(`says "${name}" is something other than a list`); return v; };
@@ -57,6 +57,8 @@ export function readTownFile(given) {
   for (const i of list(file.individuals, 'individuals')) { once(i?.id, 'an individual'); if (typeof i.label !== 'string' || !i.label.trim()) fail(`has no "label" for ${i.id}`); }
   for (const p of list(file.portraits, 'portraits')) once(p?.id, 'a spare portrait');
   for (const f of list(file.facts, 'facts')) if (!Array.isArray(f) || f.length !== 3) fail(`has a fact that is not [subject, property, object]: ${JSON.stringify(f)}`);
+  for (const a of list(file.axioms, 'axioms')) if (!a || typeof a !== 'object' || typeof a.kind !== 'string' || typeof a.property !== 'string' || typeof a.first !== 'string') fail(`has an axiom that is not { kind, property, first }: ${JSON.stringify(a)}`);
+  for (const d of list(file.definitions, 'definitions')) if (!d || typeof d !== 'object' || !ID.test(String(d.ClassDefinitionId ?? ''))) fail(`has a definition with no ClassDefinitionId of letters and digits: ${JSON.stringify(d)}`);
   map(file.rules, 'rules'); map(file.uses, 'uses'); map(file.settings, 'settings'); list(file.questions, 'questions');
   return file;
 }
@@ -141,14 +143,34 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   const known = new Set([...platformProperties.map((p) => p.PropertyId), ...their.properties.map((p) => p.id)]);
   for (const id of Object.keys(uses)) if (!known.has(id)) fail(`says whether it uses ${id}, which is no kind of fact of the platform's or of the town's`);
   const last = Math.max(0, ...platformProperties.map((p) => p.SortOrder ?? 0));
+  // (what a kind of fact is said of, and what its other end is: a class of the platform's or of the town's)
+  const classOf = (p, end) => { if (p[end] == null) return null; if (!classIds.has(p[end])) fail(`says the ${end} of ${p.id} is ${p[end]}, which is no class of the platform's or of the town's`); return p[end]; };
   const blankRow = Object.fromEntries(ws.table('Properties').stored.map((f) => [f, null]));
   town.Properties = [
     ...platformProperties.map((p) => ({ ...p, IsOutOfOntology: uses[p.PropertyId] === false, IsCarried: false })),
     ...their.properties.map((p, n) => ({ ...blankRow, PropertyId: p.id, Label: p.label ?? p.id, PropertyKind: p.kind === 'link' ? 'object' : 'datatype', Datatype: p.kind === 'link' ? null : XSD[p.datatype],
-      IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: p.symmetric === true, IsTransitive: false, IsOutOfOntology: uses[p.id] !== true, IsCarried: true, SortOrder: last + n + 1 })),
+      IsUserAddable: true, HasOneCurrentValue: p.single === true, IsSymmetric: p.symmetric === true, IsTransitive: p.transitive === true, DomainClass: classOf(p, 'domain'), RangeClass: classOf(p, 'range'),
+      IsOutOfOntology: uses[p.id] !== true, IsCarried: true, SortOrder: last + n + 1 })),
   ];
   const property = new Map(town.Properties.map((p) => [p.PropertyId, p]));
-  town.PropertyAxioms = ws.rows('PropertyAxioms').filter((x) => [x.Property, x.First, x.Second].every((id) => id == null || property.has(id)));
+  // The axioms: the platform's own (this build's rows no town wrote) between kinds of fact the town has, and the town's own, each a row marked so.
+  const axiomKinds = new Set(ws.rows('PropertyAxioms').map((x) => x.Kind));
+  const axiomRow = Object.fromEntries(ws.table('PropertyAxioms').stored.map((f) => [f, null]));
+  town.PropertyAxioms = [
+    ...ws.rows('PropertyAxioms').filter((x) => x.IsCarried !== true && [x.Property, x.First, x.Second].every((id) => id == null || property.has(id))),
+    ...list(file.axioms).map((a) => {
+      if (!axiomKinds.has(a.kind)) fail(`has an axiom of kind ${JSON.stringify(a.kind)}: an axiom is ${[...axiomKinds].join(', ')}`);
+      for (const id of [a.property, a.first, a.second]) if (id != null && !property.has(id)) fail(`has an axiom about ${id}, which is no kind of fact of the platform's or of the town's`);
+      return { ...axiomRow, PropertyAxiomId: a.id ?? `${a.kind}:${a.property}~${a.first}${a.second != null ? `~${a.second}` : ''}`, Kind: a.kind, Property: a.property, First: a.first, Second: a.second ?? null, IsCarried: true };
+    }),
+  ];
+  // The classes the town works out for itself (its own definitions, or its own wording of one of the platform's): rows as the rulebook holds them.
+  const definitionFields = ws.table('ClassDefinitions').stored;
+  town.ClassDefinitions = list(file.definitions).map((d) => {
+    const extra = Object.keys(d).filter((k) => !definitionFields.includes(k) || k === 'IsCarried');
+    if (extra.length) fail(`has a definition of ${d.ClassDefinitionId} that says ${extra.join(', ')}, which a definition does not have (it has ${definitionFields.filter((f) => f !== 'IsCarried').join(', ')})`);
+    return { ...Object.fromEntries(definitionFields.map((f) => [f, d[f] ?? null])), IsCarried: true };
+  });
   town.Vocabularies = ws.rows('Vocabularies');
   town.VocabularyLinks = ws.rows('VocabularyLinks').filter((l) => (l.Thing == null || classIds.has(l.Thing)) && (l.Property == null || platformProperties.some((p) => p.PropertyId === l.Property)));
 
@@ -189,7 +211,7 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   const tables = townTables(ws);
   const missing = tables.filter((name) => !town[name]);
   if (missing.length) throw new Error(`townfile.mjs makes no rows for ${missing.join(', ')}, which this build says are part of a town (__meta__ version-fact-tables, version-rule-tables)`);
-  layTownInto(ws, Object.fromEntries(tables.map((name) => [name, { data: town[name] }])));
+  layTownInto(ws, { ...Object.fromEntries(tables.map((name) => [name, { data: town[name] }])), ClassDefinitions: { data: town.ClassDefinitions } });
   return structuredClone(ws.data);
 }
 
@@ -209,6 +231,11 @@ export function townFile(ws, as = {}) {
     return datatype === 'integer' && /^-?\d+$/.test(row.ObjectValue) ? Number(row.ObjectValue) : datatype === 'boolean' && /^(true|false)$/.test(row.ObjectValue) ? row.ObjectValue === 'true' : row.ObjectValue;
   };
   const fields = ws.table('Graphs');
+  // A kind of fact is the town's own when a town file brought it (IsCarried) or somebody added it while the town ran (a row the platform's
+  // own, marked IsCarried false in every build, is not): both go out in the file, so a property the conversation added is not lost with it.
+  // (a town saved before kinds of fact were marked has no mark on the platform's own: those are known by the build's file)
+  const platforms = new Set((ws.hub.doc.Properties?.data || []).filter((p) => p.IsCarried === false).map((p) => p.PropertyId));
+  const own = (p) => p.IsCarried === true || (p.IsCarried !== false && !platforms.has(p.PropertyId) && p.PropertyKind !== 'type');
   const file = {
     format: FORMAT,
     id: as.id ?? world.TownId ?? (String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'town'),
@@ -216,9 +243,13 @@ export function townFile(ws, as = {}) {
     description: as.description ?? world.TownDescription ?? undefined,
     source: as.source ?? world.TownSource ?? undefined,
     classes: things.filter((t) => t.Kind === 'class' && t.IsCarried === true).sort(bySort).map((t) => ({ id: t.ThingId, label: t.Label, ...(t.SubClassOf ? { subClassOf: t.SubClassOf } : {}) })),
-    properties: properties.filter((p) => p.IsCarried === true).sort(bySort).map((p) => (p.PropertyKind === 'object'
-      ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.IsSymmetric ? { symmetric: true } : {}) }
-      : { id: p.PropertyId, label: p.Label, kind: 'value', datatype: fromXsd[p.Datatype] ?? 'string' })),
+    properties: properties.filter(own).sort(bySort).map((p) => ({ ...(p.PropertyKind === 'object'
+      ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.IsSymmetric ? { symmetric: true } : {}), ...(p.IsTransitive ? { transitive: true } : {}) }
+      : { id: p.PropertyId, label: p.Label, kind: 'value', datatype: fromXsd[p.Datatype] ?? 'string', ...(p.HasOneCurrentValue ? { single: true } : {}) }),
+      ...(p.DomainClass ? { domain: p.DomainClass } : {}), ...(p.RangeClass ? { range: p.RangeClass } : {}) })),
+    axioms: ws.rows('PropertyAxioms').filter((x) => x.IsCarried === true).map((x) => ({ id: x.PropertyAxiomId, kind: x.Kind, property: x.Property, first: x.First, ...(x.Second != null ? { second: x.Second } : {}) })),
+    definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).filter((d) => d.IsCarried === true).sort(bySort)
+      .map((d) => Object.fromEntries(ws.table('ClassDefinitions').stored.filter((f) => f !== 'IsCarried' && d[f] !== null && d[f] !== undefined).map((f) => [f, d[f]]))),
     individuals: individuals.map((t) => {
       const p = t.Portrait ? portraits.get(t.Portrait) : null;
       return { id: t.ThingId, label: t.Label, ...(p && p.DisplayName !== t.Label ? { name: p.DisplayName } : {}), ...(p ? { portrait: pictureOf(p) } : {}) };
@@ -226,12 +257,12 @@ export function townFile(ws, as = {}) {
     portraits: [...portraits.values()].filter((p) => !worn.has(p.PortraitId)).sort(bySort).map((p) => ({ id: p.PortraitId, name: p.DisplayName, portrait: pictureOf(p) })),
     facts: ws.rows('Statements').filter((r) => r.IsStated).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || bySort(a, b)).map((r) => [r.Subject, r.Property, valueOf(r)]),
     rules: Object.fromEntries(ws.rows('Rules').sort(bySort).map((r) => [r.RuleId, !!r.IsEnabled])),
-    uses: Object.fromEntries(properties.sort(bySort).filter((p) => (p.IsCarried === true ? p.IsOutOfOntology !== true : true)).map((p) => [p.PropertyId, p.IsOutOfOntology !== true])),
+    uses: Object.fromEntries(properties.sort(bySort).filter((p) => (own(p) ? p.IsOutOfOntology !== true : true)).map((p) => [p.PropertyId, p.IsOutOfOntology !== true])),
     settings: Object.fromEntries(fields.stored.filter((f) => f !== fields.key && !NOT_SETTINGS.includes(f) && world[f] !== null && world[f] !== undefined).map((f) => [f, world[f]])),
     questions: ws.rows('CompetencyQuestions').sort(bySort).map((q) => ({ question: q.Question, subject: q.Subject, property: q.Property, object: q.Object, expected: q.Expected, ...(q.RulesOn ? { rulesOn: q.RulesOn } : {}), ...(q.Source ? { source: q.Source } : {}) })),
   };
   for (const k of ['description', 'source']) if (file[k] === undefined) delete file[k];
-  for (const k of ['classes', 'properties', 'portraits', 'questions']) if (!file[k].length) delete file[k];
+  for (const k of ['classes', 'properties', 'axioms', 'definitions', 'portraits', 'questions']) if (!file[k].length) delete file[k];
   return file;
 }
 

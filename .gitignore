@@ -12,9 +12,12 @@ effortless.env
 node_modules/
 loops.json
 
-# The campaign's videos and their sources (downloads from a chat). They belong to effortless-videos,
-# series/27-one-model-ten-forms, never to this repo (owner, 2026-12-09).
-bootstrap/Same Coffee Every Cup*
+# The first chat session's output (a rulebook read off a screenshot of somebody else's page) and the
+# campaign's videos: on this machine only since 2026-12-17. They show another town's people, which this
+# repository never names.
+bootstrap/
+# A leftover of a grading run.
+testing/_recompute_failures.json
 app/public/town-docs/documentation.html
 # What rulebook-to-documentation writes when a run of the step fails ("No input provided..."): a run's
 # error, not a page of the app.

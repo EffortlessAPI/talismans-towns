@@ -1,11 +1,6 @@
 # For ontologists
 
-> This page came out of the README on 2026-12-17. It was written while the project was a rebuild of one explainer
-> with a four-tab app. That app's addresses now open the line of stops ([the tour](tour.md)), and the examples here
-> name the people of the tests' town, not of the default town. It is reworded as
-> [TOWNS-PLAN.md](../TOWNS-PLAN.md) step 6 lands.
-
-This is a small ontology (ten individuals, five classes, 18 properties) held as data in one rulebook. Every
+This is a small ontology (ten individuals, six classes, 17 properties) held as data in one rulebook. Every
 conclusion is computed by formulas over those rows, and the ontology itself is also written as OWL 2 by a tool, so
 that a reasoner you already trust can be asked the same questions. It is offered for review: this section says how it
 maps to OWL and RDF, how it reasons, how that was checked against HermiT, and where it stops.
@@ -15,12 +10,12 @@ maps to OWL and RDF, how it reasons, how that was checked against HermiT, and wh
 [`ontology/effortless-rulebook.ttl`](../ontology/effortless-rulebook.ttl) is the ontology in Turtle: a TBox and an ABox, written
 from the rulebook's rows by [`orchestration/ontology_owl.py`](../../../orchestration/ontology_owl.py) (the build step
 `ontologytoowl`, the local tool `oss-ontology-rulebook-to-owl`). The same file answers at the ontology's namespace,
-<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark>, and the running app writes it from the rows as
+<https://effortlessapi.github.io/effortless-rulebooks/ns/towns>, and the running app writes it from the rows as
 they are at that moment (More, **Download the ontology as OWL**). It is OWL 2 DL and opens in Protégé.
 
 | In the file | Is, in [`effortless-rulebook.json`](../effortless-rulebook/effortless-rulebook.json) |
 |---|---|
-| `owl:NamedIndividual` | A row of `Things` with `Kind` `individual` (Randy, Stan, South Park Elementary) |
+| `owl:NamedIndividual` | A row of `Things` with `Kind` `individual` (Martin, Donny, Bremen Elementary) |
 | `owl:Class` | A row of `Things` with `Kind` `class` (Person, School, Student). Membership is a statement whose property is `isA`, written `rdf:type` |
 | `owl:ObjectProperty`, `owl:DatatypeProperty` | A row of `Properties` (`PropertyKind`; a datatype property's `rdfs:range` is its `Datatype`, `xsd:integer` or `xsd:string`) |
 | A triple | A row of `Statements` that is in effect: `Subject`, `Property`, and `ObjectThing` or `ObjectValue` |
@@ -31,24 +26,22 @@ they are at that moment (More, **Download the ontology as OWL**). It is OWL 2 DL
 | `owl:propertyChainAxiom` | A `PropertyAxioms` row of kind `chain`: `isGrandparentOf` is `isParentOf` then `isParentOf` |
 | `rdfs:domain`, `rdfs:range` | `Properties.DomainClass` and `RangeClass` (`attends` goes from Student to School) |
 | `owl:propertyDisjointWith` | A `PropertyAxioms` row of kind `disjoint` (`isParentOf` and `isSpouseOf`) |
-| A term's IRI | Her IRI when her own model defines the term, else this ontology's namespace plus the row's id (next heading) |
+| A term's IRI | This ontology's namespace plus the row's id |
 | A link to another vocabulary | A row of `VocabularyLinks` (`isSpouseOf rdfs:subPropertyOf schema:spouse`) |
 
-**Her terms keep her IRIs.** Her page offers a small Turtle model of its own (Person, School, `hasRole`,
-`hasGradeLevel`, `attends`). Those five terms are written here under her namespace, so every
-triple of her file is a triple of this one: a test downloads her page and checks that
-([`scripts/tests/test_ontology_owl.py`](../../../scripts/tests/test_ontology_owl.py)). Everything this rebuild had to
-name itself (the family properties, the other individuals) is in a namespace of its own, never coined in hers.
+**Every term is in this ontology's own namespace.** Her page offers a small Turtle model of its own (Person, School,
+`hasRole`, `hasGradeLevel`, `attends`). Until 2026-12-17 those five terms were written here under her addresses; they
+are in this namespace now, like every other term, and nothing here is coined in hers.
 
 **Links to wider vocabularies are rows**, each read against the outside term's own definition: Person is a subclass
 of `schema:Person` and `foaf:Person`, School of `schema:School`; `isParentOf` is a subproperty of `schema:children`,
 `isChildOf` of `schema:parent`, `isSpouseOf` of `schema:spouse` and `rel:spouseOf`, `isFriendOf` of `foaf:knows` and
-`rel:friendOf`, `hasAge` of `foaf:age`. RELATIONSHIP's family terms (`parentOf`, `childOf`, `grandparentOf`,
+`rel:friendOf`. RELATIONSHIP's family terms (`parentOf`, `childOf`, `grandparentOf`,
 `ancestorOf`) are left out on purpose: the vocabulary words them from opposite sides (`ancestorOf`: "A person who is a
 descendant of this person"; `parentOf`: "A person who has given birth to or nurtured and raised this person"), so
 whichever way one is read, another of them points the other way, and a link to a term whose own source cannot settle
 its direction is not safe. Its `spouseOf` and `friendOf` are symmetric, so direction does not matter for them. No rule here
-concludes a fact in an outside vocabulary; a reasoner reading the file does (`Randy schema:spouse Sharon`).
+concludes a fact in an outside vocabulary; a reasoner reading the file does (`Martin schema:spouse Clara`).
 
 **And it reads OWL.** More, **Import OWL** (the tool `oss-owl-to-ontology-rulebook`) takes a Turtle file in: its
 classes, properties, axioms, individuals and facts become the ontology's rows, as unsaved changes to review. Whatever
@@ -88,8 +81,8 @@ The formulas are compiled three ways, and the app can switch between them: Postg
 library, and generated OWL with SHACL rules. **That third engine is not the file above.** It encodes the rulebook's
 own tables as classes (`Things`, `Statements`, `Firings`...) and its formulas as SHACL-AF SPARQL rules: an execution
 substrate for the rulebook, where `isParentOf` is a row. The file above is the ontology itself, where `isParentOf` is
-an `owl:ObjectProperty`. Compare checks every computed value on all three engines for the current facts
-(56,426 of them, and 7,511 for the model on tab 4).
+an `owl:ObjectProperty`. Compare checks every computed value on all three engines for the current facts,
+for the stored rulebook; the town's tables are compared the same way (`POST /api/tables/conformance`).
 
 Every conclusion explains itself: hover a dotted value and the explainer shows the rule, then the values it came
 from, down to the facts somebody stated.
@@ -102,7 +95,7 @@ nothing of this project, and what it entails is held against what the rulebook c
 
 - **In the app**: **Ask HermiT**, beside Compare, does it for the town as it stands and says how many facts both hold.
 - **In the tests**: [`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) walks random towns: facts
-  stated and switched, all seven rules on and off, and axioms the seed does not have (a property made symmetric or
+  stated and switched, every rule on and off, and axioms the seed does not have (a property made symmetric or
   transitive, an inverse, a subproperty, a chain), added the way the ontology form adds a row. On 2026-12-01 it compared 128 towns (86 on TypeScript, 30 on
   Postgres, 12 on the OWL engine). In 124 of them HermiT and the rulebook held exactly the same facts. In the other 4
   HermiT had concluded links from a thing to itself; with those links stated in the rulebook the two agreed fact for
@@ -116,9 +109,9 @@ the answer key and never an engine: nothing it says goes into the rulebook.
 
 **Competency questions.** HermiT agreeing with the rulebook shows the rules are compiled faithfully, not that they
 mean what the town means. So the rulebook also carries the questions an ontologist would ask (its `CompetencyQuestions`
-table), written from what Talisman's explainer teaches, not from the axioms: is Stan a child of Randy, is Kyle Stan's
-friend, is South Park Elementary a school, is Randy Stan's spouse (no: he is his parent, and her disjoint rule
-says no one is both), is Sharon Stan's parent (not known: nothing says so either way). Each says the answer it expects
+table), written from what Talisman's explainer teaches, not from the axioms: is Donny a child of Martin, is Dax Donny's
+friend, is Bremen Elementary a school, is Martin Donny's spouse (no: he is his parent, and her disjoint rule
+says no one is both), is Clara Donny's parent (not known: nothing says so either way). Each says the answer it expects
 (holds, does not hold, not known) and the rules it is asked with. `POST /api/owl/ask` (and `python3
 orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
 
@@ -126,24 +119,16 @@ orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
 - **The engine**: the rulebook is open world, so it answers holds or not known, never "does not hold". A question that
   does not hold is graded as "the engine does not hold it".
 - **SHACL's closed world**, over the facts as stated and after OWL 2 RL's rules: present or absent. This is reported,
-  not graded: the closed world has no "not known", and South Park Elementary is absent as a school until the range
+  not graded: the closed world has no "not known", and Bremen Elementary is absent as a school until the range
   rule has run, which is the point of asking it.
 
-[`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) asks them of the tests' own town, which has eight: version 1's six, and two
-about Marvin, Stan's grandfather, who is not in version 1's town. With her five rules on, all eight agree on each engine.
-
-**Her model, exactly.** The town model writes, beside its own ontology, the Turtle her page offers and nothing else
-(`talismans-southpark-sdlaf/ontology/talismans-southpark-sdlaf-rulebook.explainer.ttl`, from `rulebook-to-ontology -p
-profile=exact-source` and its `Vocabularies` row, which says her file has no header, no labels and no individual
-declarations). It is graph-identical to hers, and
-[`testing/ontology/test_town_is_her_ontology.py`](../testing/ontology/test_town_is_her_ontology.py) downloads her page each
-time to hold it so.
+[`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) asks them of the tests' own town, which has eight. With her five rules on, all eight agree on each engine.
 
 ## Where it differs from OWL, exactly
 
 - **No rule concludes that a thing is linked to itself.** Her page's reasoner refuses such a conclusion, and this
   rebuild keeps her rule. OWL does not: make `isFriendOf` transitive as well as symmetric and HermiT concludes that
-  Stan is a friend of Stan, and may conclude further facts from that. This is the only difference the tests found,
+  Donny is a friend of Donny, and may conclude further facts from that. This is the only difference the tests found,
   and they show it is the only one: when HermiT concludes self links, the test states those same links in the
   rulebook (a stated self link is read by the rules here too), asks again, and the two then agree exactly. Ask HermiT
   lists them when there are any.
@@ -163,7 +148,7 @@ time to hold it so.
 As her page says, removing a statement does not make its opposite true. A fact about the town is TRUE (stated, or
 concluded by a rule that is switched on) or not known (blank), never FALSE. Rules fire only on facts known to hold, and
 no rule concludes anything from a fact being absent. Domain and range infer, RDFS style; they do not validate. Stating
-that Kyle attends something never checks that it is a school: with the Domain and range rule on, it concludes that it
+that Dax attends something never checks that it is a school: with the Domain and range rule on, it concludes that it
 is one (and the concept form lists it in School with `IsAsserted` false). Every individual is a row with its own
 `ThingId` and nothing merges two of them (there is no `owl:sameAs`).
 [`testing/app/open-world.test.mjs`](../testing/app/open-world.test.mjs) holds this on every engine.
@@ -175,34 +160,32 @@ things were added, each marked as an addition wherever it shows, and each switch
 
 - **Subproperty** (`rdfs:subPropertyOf`), **Transitive** (`owl:TransitiveProperty`) and **Subclass**
   (`rdfs:subClassOf`: a class's broader class is `Things.SubClassOf`, and a member of the class is concluded to be a
-  member of the broader one), as three more rule switches. Tab 1 lists them under her five, tagged as ours; with them
-  off the page is hers, screen for screen, but for the one swap below. Student is a kind of Person, so with Subclass
+  member of the broader one), as three more rule switches. The Graph stop lists them under her five, tagged as ours; with
+  them off the page reasons as hers does, but for the one swap below. Student is a kind of Person, so with Subclass
   on, whoever the Domain and range rule makes a Student is a Person too.
 - **Student, where her Domain and range rule says Person.** Her rule concludes that whoever attends a school, or has a
   grade level or a role, is a Person; here it concludes Student, a class of this rebuild's own beside Person and School,
-  and Person is only ever stated (owner, 2026-12-04: it tells the story better). Tab 1's footer says so, and the tests
-  that run her live page make the same swap in her script and her Turtle model before comparing.
+  and Person is only ever stated (owner, 2026-12-04: it tells the story better). The Graph stop's footer says so.
 - **`isAncestorOf`**, transitive, with `isParentOf` a subproperty of it: a parent is an ancestor, and an ancestor of an
   ancestor is an ancestor, however many parents away. Her grandparent chain is untouched.
 - **The links to outside vocabularies** above.
 
 ## The same facts in two more shapes
 
-- **The concept form (tab 3)** holds the same individuals and vocabulary as ordinary tables: one table per class, a
+- **The concept form (the Concepts stop)** holds the same individuals and vocabulary as ordinary tables: one table per class, a
   table per property with many values (`Subject` with `Object` or `Value`), and a column per property with one current
   value. What the shape cannot say (labels, symmetric, transitive, the inverse, subproperty, chain and disjoint
   axioms) is rows of `ERBTables` and `ERBFields`. The mapping is
   [`orchestration/ontology_form.py`](../../../orchestration/ontology_form.py). It works for any rulebook, both ways, and
   `python3 ../../scripts/tests/test_ontology_form.py` round-trips the whole corpus.
-- **The model (tab 4, [`talismans-southpark-sdlaf/`](../talismans-southpark-sdlaf/README.md))** makes each relationship a
-  thing of its own, the way an n-ary relation is modelled. A `Parenthoods` row has a parent and a child, so "is parent
-  of" and "is child of" are one row read from either end, not two statements and an inverse rule. Marriages,
-  friendships and enrollments work the same way, a grandparenthood is two parenthoods that meet, and an ancestry is a pair of people that holds when it is stated,
-  when a parenthood makes it so, or when two ancestries meet, applied in rounds with the same count of what is left.
-  What passes between the model and the ontology is only the fact pattern: who there is, what is stated, which rules
-  are on (`FactPatterns`, [`app/lib/sdlaf.mjs`](../app/lib/sdlaf.mjs)).
-  [`testing/app/two-rulebooks.test.mjs`](../testing/app/two-rulebooks.test.mjs) walks both through hundreds of states and
-  requires the same facts in effect, conclusions and contradictions.
+- **The town as tables (the Postgres, Rulebook and Excel stops, [`town-tables/`](../town-tables/effortless-rulebook.rulebook.json))**
+  is written by the platform from the stored rulebook, never by hand: a table for each property, where a fact is one
+  row read from either end ("is parent of" and "is child of" are one row of the parent links, not two statements and
+  an inverse rule), a formula for each axiom, the transitive rule as a closure at any depth, and a table of the
+  individuals with a field for each class. Which table and field hold each kind of fact is rows of the tables
+  themselves (`ERBFactSources`).
+  [`testing/tables/town-tables.test.mjs`](../testing/tables/town-tables.test.mjs) holds the tables to the stored
+  rulebook's own engine, to an OWL 2 RL reasoner, and, for the classes the rulebook defines, to HermiT.
 
 ## What it does not do
 
@@ -217,8 +200,8 @@ things were added, each marked as an addition wherever it shows, and each switch
   individuals, and a rule application for each way an axiom could conclude one: the grounding is a hundred lines of
   code, the inference is formulas. It reads only the things, properties and axioms and decides nothing about which
   facts hold, and a test holds the committed rows to it.
-- **It does not scale, and is not meant to.** Ten individuals are 798 candidate facts and 2278 rule applications; an
-  eleventh adds 165 and 721. The count grows with the cube of the cast for each chain and each transitive property.
+- **It does not scale, and is not meant to.** Ten individuals are 808 candidate facts and 2288 rule applications; an
+  eleventh adds 166 and 722. The count grows with the cube of the cast for each chain and each transitive property.
   The rulebook file is 2 MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
 - **One town in memory per running designer.** On the published site each person who signs in has a designer of
@@ -229,12 +212,11 @@ things were added, each marked as an addition wherever it shows, and each switch
 - Whether keeping her reasoner's rule (no conclusion links a thing to itself) is the right call for a rebuild of her
   page, or whether such links should be concluded, as OWL does, and only left out of her panels.
 - Whether "TRUE or not known" captures the open world her page teaches, and where you would expect FALSE.
-- What tab 4's relationships-as-things gives up compared with properties, for instance when a symmetric property
-  becomes one undirected row.
+- What a property's table gives up compared with a property, for instance when a link and its inverse are one row
+  read from either end.
 - Which OWL 2 constructs to add next as rule kinds (functional and inverse-functional properties, `rdfs:subClassOf`,
   `owl:sameAs`), and whether a candidate row per conclusion still works for them.
 - Whether the links to schema.org, FOAF and RELATIONSHIP are the ones you would have drawn.
 
 Start with the OWL file and the rulebook's `Statements`, `Firings` and `PropertyAxioms` tables (or the plain language
-version in [`app/public/rulespeak/`](../app/public/rulespeak/)), then the reasoner test, and the tests that hold the rebuild to her page in
-[`testing/her-app/`](../testing/her-app/).
+version in [`app/public/rulespeak/`](../app/public/rulespeak/)), then the reasoner test.

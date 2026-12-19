@@ -1,162 +1,187 @@
 [
   {
-    "portrait_alias_id": "butters",
-    "portrait": "Butters",
+    "portrait_alias_id": "bremen elementary",
+    "portrait": "BremenElementary",
     "name": null
   },
   {
-    "portrait_alias_id": "butters stotch",
-    "portrait": "Butters",
+    "portrait_alias_id": "bremenelementary",
+    "portrait": "BremenElementary",
     "name": null
   },
   {
-    "portrait_alias_id": "cartman",
-    "portrait": "Cartman",
+    "portrait_alias_id": "clara",
+    "portrait": "Clara",
     "name": null
   },
   {
-    "portrait_alias_id": "eric",
-    "portrait": "Cartman",
+    "portrait_alias_id": "clara miller",
+    "portrait": "Clara",
     "name": null
   },
   {
-    "portrait_alias_id": "eric cartman",
-    "portrait": "Cartman",
+    "portrait_alias_id": "cleo",
+    "portrait": "Cleo",
     "name": null
   },
   {
-    "portrait_alias_id": "gerald",
-    "portrait": "Gerald",
+    "portrait_alias_id": "cleo \"cat\" carter",
+    "portrait": "Cleo",
     "name": null
   },
   {
-    "portrait_alias_id": "gerald broflovski",
-    "portrait": "Gerald",
+    "portrait_alias_id": "dax",
+    "portrait": "Dax",
     "name": null
   },
   {
-    "portrait_alias_id": "grandpa marsh",
-    "portrait": "Marvin",
+    "portrait_alias_id": "dax \"dog\" bennett",
+    "portrait": "Dax",
     "name": null
   },
   {
-    "portrait_alias_id": "ike",
-    "portrait": "Ike",
+    "portrait_alias_id": "diane carter",
+    "portrait": "MsCarter",
     "name": null
   },
   {
-    "portrait_alias_id": "ike broflovski",
-    "portrait": "Ike",
+    "portrait_alias_id": "donny",
+    "portrait": "Donny",
     "name": null
   },
   {
-    "portrait_alias_id": "kenny",
-    "portrait": "Kenny",
+    "portrait_alias_id": "donny \"donkey\" miller",
+    "portrait": "Donny",
     "name": null
   },
   {
-    "portrait_alias_id": "kenny mccormick",
-    "portrait": "Kenny",
+    "portrait_alias_id": "elena",
+    "portrait": "Elena",
     "name": null
   },
   {
-    "portrait_alias_id": "kyle",
-    "portrait": "Kyle",
+    "portrait_alias_id": "elena novak",
+    "portrait": "Elena",
     "name": null
   },
   {
-    "portrait_alias_id": "kyle broflovski",
-    "portrait": "Kyle",
+    "portrait_alias_id": "greg",
+    "portrait": "Greg",
     "name": null
   },
   {
-    "portrait_alias_id": "leopold stotch",
-    "portrait": "Butters",
+    "portrait_alias_id": "greg bennett",
+    "portrait": "Greg",
     "name": null
   },
   {
-    "portrait_alias_id": "marvin",
-    "portrait": "Marvin",
+    "portrait_alias_id": "hannah",
+    "portrait": "Hannah",
     "name": null
   },
   {
-    "portrait_alias_id": "marvin marsh",
-    "portrait": "Marvin",
+    "portrait_alias_id": "hannah bennett",
+    "portrait": "Hannah",
     "name": null
   },
   {
-    "portrait_alias_id": "randy",
-    "portrait": "Randy",
+    "portrait_alias_id": "liam",
+    "portrait": "Liam",
     "name": null
   },
   {
-    "portrait_alias_id": "randy marsh",
-    "portrait": "Randy",
+    "portrait_alias_id": "liam foster",
+    "portrait": "Liam",
     "name": null
   },
   {
-    "portrait_alias_id": "sharon",
-    "portrait": "Sharon",
+    "portrait_alias_id": "martin",
+    "portrait": "Martin",
     "name": null
   },
   {
-    "portrait_alias_id": "sharon marsh",
-    "portrait": "Sharon",
+    "portrait_alias_id": "martin miller",
+    "portrait": "Martin",
     "name": null
   },
   {
-    "portrait_alias_id": "sheila",
-    "portrait": "Sheila",
+    "portrait_alias_id": "maya",
+    "portrait": "Maya",
     "name": null
   },
   {
-    "portrait_alias_id": "sheila broflovski",
-    "portrait": "Sheila",
+    "portrait_alias_id": "maya lin",
+    "portrait": "Maya",
     "name": null
   },
   {
-    "portrait_alias_id": "shelley",
-    "portrait": "Shelly",
+    "portrait_alias_id": "milo",
+    "portrait": "Milo",
     "name": null
   },
   {
-    "portrait_alias_id": "shelley marsh",
-    "portrait": "Shelly",
+    "portrait_alias_id": "milo novak",
+    "portrait": "Milo",
     "name": null
   },
   {
-    "portrait_alias_id": "shelly",
-    "portrait": "Shelly",
+    "portrait_alias_id": "ms. carter",
+    "portrait": "MsCarter",
     "name": null
   },
   {
-    "portrait_alias_id": "shelly marsh",
-    "portrait": "Shelly",
+    "portrait_alias_id": "mscarter",
+    "portrait": "MsCarter",
     "name": null
   },
   {
-    "portrait_alias_id": "south park elementary",
-    "portrait": "SouthParkElementary",
+    "portrait_alias_id": "otto",
+    "portrait": "Otto",
     "name": null
   },
   {
-    "portrait_alias_id": "south park elementary school",
-    "portrait": "SouthParkElementary",
+    "portrait_alias_id": "otto miller",
+    "portrait": "Otto",
     "name": null
   },
   {
-    "portrait_alias_id": "southparkelementary",
-    "portrait": "SouthParkElementary",
+    "portrait_alias_id": "principalreid",
+    "portrait": "PrincipalReid",
     "name": null
   },
   {
-    "portrait_alias_id": "stan",
-    "portrait": "Stan",
+    "portrait_alias_id": "rory",
+    "portrait": "Rory",
     "name": null
   },
   {
-    "portrait_alias_id": "stan marsh",
-    "portrait": "Stan",
+    "portrait_alias_id": "rory \"rooster\" carter",
+    "portrait": "Rory",
+    "name": null
+  },
+  {
+    "portrait_alias_id": "tessa",
+    "portrait": "Tessa",
+    "name": null
+  },
+  {
+    "portrait_alias_id": "tessa miller",
+    "portrait": "Tessa",
+    "name": null
+  },
+  {
+    "portrait_alias_id": "thomas reid",
+    "portrait": "PrincipalReid",
+    "name": null
+  },
+  {
+    "portrait_alias_id": "town square bandstand",
+    "portrait": "TownBandstand",
+    "name": null
+  },
+  {
+    "portrait_alias_id": "townbandstand",
+    "portrait": "TownBandstand",
     "name": null
   }
 ]

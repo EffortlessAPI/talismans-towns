@@ -1,0 +1,30 @@
+[
+  {
+    "pick_group_id": "family",
+    "label": "Family",
+    "description": "Who is whose: parents, children, spouses, and what follows down the generations.",
+    "sort_order": 1,
+    "name": "Family"
+  },
+  {
+    "pick_group_id": "friends",
+    "label": "Friends and siblings",
+    "description": "Links that hold both ways: who plays with whom, who fights whom.",
+    "sort_order": 2,
+    "name": "Friends and siblings"
+  },
+  {
+    "pick_group_id": "person",
+    "label": "About a person",
+    "description": "What a person says about themselves: an age, a color, an address, whether they juggle.",
+    "sort_order": 4,
+    "name": "About a person"
+  },
+  {
+    "pick_group_id": "school",
+    "label": "School",
+    "description": "Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out.",
+    "sort_order": 3,
+    "name": "School"
+  }
+]

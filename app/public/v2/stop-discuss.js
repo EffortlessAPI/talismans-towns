@@ -4,7 +4,7 @@
 // page shows the town itself, and is told to look when something changed.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const KEPT = 'southpark.discuss';
+  const KEPT = 'towns.discuss';
   let turns = [];             // { role: 'user' | 'assistant', content, actions? }
   try { turns = JSON.parse(sessionStorage.getItem(KEPT) || '[]'); } catch { /* not kept */ }
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: 'ontology', onEngine: () => null, reload: () => null, quiet: () => true });

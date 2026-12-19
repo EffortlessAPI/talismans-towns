@@ -211,8 +211,8 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
     // Hands the copy a town, in place of the one it has. town: a rulebook; changes: tables laid over it as unsaved changes (a mix, or the town as it was
     // left); engine: the engine it runs on; of: what the front remembers about it ({ town, numbers }).
     // Called inside inTurn(copy, ...), with whatever else must happen in the same turn (keeping and parking the town it replaces).
-    async lay(copy, { town, changes = null, engine = null, of }) {
-      await call(copy, 'POST', '/api/town', { town, changes, engine }, START_LIMIT_MS);
+    async lay(copy, { town, changes = null, engine = null, of, number = 1, after = 0 }) {
+      await call(copy, 'POST', '/api/town', { town, changes, engine, number, after }, START_LIMIT_MS);
       copy.of = of; copy.pulled = 1; copy.seen = Date.now();
       return copy;
     },

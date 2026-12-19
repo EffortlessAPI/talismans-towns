@@ -18,12 +18,12 @@ const stops = hub.Stops.data.map((r) => r.StopId);
 // name -> [address, width, height, wait in ms]
 const PICTURES = {
   ...Object.fromEntries(stops.map((id) => [`stop-${id}`, [`/v2/?stop=${id}`, 1500, 900, 7000]])),
-  street: ['/v2/?stop=southpark', 1500, 900, 7000],
-  graph: ['/v1/sdlaf.html?frame=graph', 900, 760, 6000],
+  street: ['/v2/?stop=street', 1500, 900, 7000],
+  graph: ['/v2/graph.html?frame=graph', 900, 760, 6000],
   towns: ['/v2/towns.html', 1100, 760, 4000],
 };
 fs.mkdirSync(OUT, { recursive: true });
-const work = tempDir('southpark-landing-');
+const work = tempDir('towns-landing-');
 const app = await startApp({ engine: 'typescript', port: PORT });
 const page = await openPage(`http://127.0.0.1:${PORT}/v2/towns.html`, { timeoutMs: 60000 });
 await new Promise((r) => setTimeout(r, 3000));   // the first page settles, or it takes the next address over

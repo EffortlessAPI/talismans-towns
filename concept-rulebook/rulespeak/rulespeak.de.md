@@ -1,4 +1,4 @@
-# 📘 Talisman's South Park ontology explainer: the concept form — Dokumentation
+# 📘 Effortless Towns: the concept form — Dokumentation
 
 _This ontology in the concept form: a table of individuals, a table per class, a table or a column per property, and ERBTables and ERBFields for what the structure cannot say. orchestration/ontology_form.py wrote it; injecting it over the ontology brings the ontology's things, properties, axioms and facts in line with these tables._
 
@@ -17,15 +17,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Portrait | Ein definiertes Attribut. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Ein definiertes Attribut. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Is Carried | Wahr, wenn eine leere Zeichenkette. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
+| Badge | Ein definiertes Attribut. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
-| Label | Sort Order | Sub Class of | Is Carried |
-|---|---|---|---|
-| Otto | 1 | — | false |
-| Martin | 2 | — | false |
-| Clara | 3 | — | false |
+| Label | Sort Order | Sub Class of | Is Carried | Badge |
+|---|---|---|---|---|
+| Otto | 1 | — | false | — |
+| Martin | 2 | — | false | — |
+| Clara | 3 | — | false | — |
 
 </details>
 
@@ -48,6 +49,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | — | 12 Old Mill Rd | — |
 
 </details>
+
+| Begriff | Beschreibung | Erläuternder Kommentar |
+|------|-------------|-------------------|
+| **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Ein definiertes Attribut. | _The individual's row in Things._ |
+| Is Asserted | Wahr, wenn eine leere Zeichenkette. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
@@ -145,12 +152,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
-| Subject | Ein definiertes Attribut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
-| Value | Ein definiertes Attribut. | _The value._ |
-
-| Begriff | Beschreibung | Erläuternder Kommentar |
-|------|-------------|-------------------|
 | **is Grandparent of** | is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Ein definiertes Attribut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Ein definiertes Attribut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -187,10 +188,10 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
-| Display Name | Ein definiertes Attribut. | _The name on the portrait's Fandom page._ |
-| Page | Ein definiertes Attribut. | _The Fandom page credited for the portrait._ |
-| Image | Ein definiertes Attribut. | _The original Fandom image._ |
+| **Portrait** | The pictures of the town's people and places, including those of people a reader may add. | — |
+| Display Name | Ein definiertes Attribut. | _The name the portrait goes by._ |
+| Page | Ein definiertes Attribut. | _Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it._ |
+| Image | Ein definiertes Attribut. | _The picture itself: the drawing the app made from the town's description of it, or an image's address._ |
 | Sort Order | Ein definiertes Attribut. | _Position in the credits._ |
 | Name | Entspricht Display Name. | _Order 1. The portrait's name._ |
 
@@ -221,13 +222,16 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Portrait | Ein definiertes Attribut. | _For a class: The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Ein definiertes Attribut. | _For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Is Carried | Wahr, wenn eine leere Zeichenkette. | _For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has._ |
+| Badge | Ein definiertes Attribut. | _For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 | Is User Addable | Wahr, wenn eine leere Zeichenkette. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | Wahr, wenn eine leere Zeichenkette. | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Wahr, wenn eine leere Zeichenkette. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Is Out of Ontology | Wahr, wenn eine leere Zeichenkette. | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Pick Group | Ein definiertes Attribut. | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
+| Inverse Wording | Ein definiertes Attribut. | _For a property: How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
+| Lineage | Ein definiertes Attribut. | _For a property: For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
 | Value Node Label | Ein definiertes Attribut. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | Ein definiertes Attribut. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | Ein definiertes Attribut. | _For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | Ein definiertes Attribut. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | Ein definiertes Attribut. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Ein definiertes Attribut. | _For a property: Position of this property in the current-record summary._ |
@@ -240,11 +244,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is Carried | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is Carried | Badge | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -264,9 +268,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Is Out of Ontology | Wahr, wenn eine leere Zeichenkette. | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Is Carried | Wahr, wenn eine leere Zeichenkette. | _For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has._ |
 | Pick Group | Ein definiertes Attribut. | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
+| Inverse Wording | Ein definiertes Attribut. | _For a property: How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
+| Lineage | Ein definiertes Attribut. | _For a property: For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
 | Sort Order | Ein definiertes Attribut. | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | Ein definiertes Attribut. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
-| Current Value Wording | Ein definiertes Attribut. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
+| Current Value Wording | Ein definiertes Attribut. | _For a property: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'._ |
 | Input Name | Ein definiertes Attribut. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | Ein definiertes Attribut. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Ein definiertes Attribut. | _For a property: Position of this property in the current-record summary._ |
@@ -279,11 +285,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -291,6 +297,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 - ein **Thing** kann auf ein **Portrait** verweisen
 - ein **Person** verweist auf genau ein **Thing**
+- ein **Building** verweist auf genau ein **Thing**
 - ein **School** verweist auf genau ein **Thing**
 - ein **Student** verweist auf genau ein **Thing**
 - ein **Teacher** verweist auf genau ein **Thing**
@@ -301,7 +308,6 @@ _ƒ kennzeichnet eine berechnete Spalte._
 - ein **is Friend of** verweist auf genau ein **Thing**
 - ein **attend** verweist auf genau ein **Student**
 - ein **attend** verweist auf genau ein **School**
-- eine **has Age** verweist auf genau ein **Thing**
 - ein **is Grandparent of** verweist auf genau ein **Thing**
 - ein **is Ancestor of** verweist auf genau ein **Thing**
 - ein **is Sibling of** verweist auf genau ein **Person**
@@ -325,6 +331,8 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Ein Thing **muss** ein Label und ein Sort Order haben.
 - Ein Person **muss** auf genau einen Thing verweisen.
 - Ein Person **muss** erfassen, ob es ist asserted.
+- Ein Building **muss** auf genau einen Thing verweisen.
+- Ein Building **muss** erfassen, ob es ist asserted.
 - Ein School **muss** auf genau einen Thing verweisen.
 - Ein School **muss** erfassen, ob es ist asserted.
 - Ein Student **muss** auf genau einen Thing verweisen.
@@ -343,8 +351,6 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Ein is Friend of **muss** auf genau einen Thing als seinen Object verweisen.
 - Ein attend **muss** auf genau einen Student als seinen Subject verweisen.
 - Ein attend **muss** auf genau einen School als seinen Object verweisen.
-- Eine has Age **muss** auf genau einen Thing als seinen Subject verweisen.
-- Eine has Age **muss** eine Value haben.
 - Ein is Grandparent of **muss** auf genau einen Thing als seinen Subject verweisen.
 - Ein is Grandparent of **muss** auf genau einen Thing als seinen Object verweisen.
 - Ein is Ancestor of **muss** auf genau einen Thing als seinen Subject verweisen.

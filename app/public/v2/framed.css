@@ -146,7 +146,9 @@ dialog.person-pop { position: fixed; margin: 0; z-index: 45; border: 1px solid v
 dialog.person-pop .person.card { border: 0; margin: 0; }
 dialog.person-pop .pop-close { position: absolute; top: 6px; right: 6px; margin: 0; z-index: 1; }
 /* ?frame=card: the card is the whole frame (the street's pencil on an avatar puts this frame beside them). */
-html.framed-card body > *:not(dialog.person-pop) { display: none !important; }
+/* (the explainer's own layers stay: the card it opens over a marked value, and its full view. They are the explainer's, added to the body, and a
+   card whose chips say why would otherwise open them unseen: the owner pointed at "Big school" on camera, 2026-12-18, and nothing came.) */
+html.framed-card body > *:not(dialog.person-pop):not(.dag-hovercard-shell):not(.dag-modal) { display: none !important; }
 html.framed-card, html.framed-card body { height: 100%; margin: 0; overflow: hidden; }
 html.framed-card dialog.person-pop { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none; left: 0 !important; top: 0 !important; }
 

@@ -3206,9 +3206,13 @@
   function cardDefaultSize(vw) {
     if (vw >= 1200) return { w: 560, zoom: 1.3 };
     if (vw >= 768) return { w: 480, zoom: 1.2 };
+    if (vw >= CARD_RESIZABLE_FROM) return { w: 440, zoom: 1.15 };
     return { w: CARD_W, zoom: 1 };
   }
-  function cardSizeApplies() { return window.innerWidth >= MODAL_RESIZABLE_FROM; }
+  // The hover card is resizable from 520px of window, not from a tablet's 768: a frame of a page (a pane beside another) is no phone, and its card is
+  // the one that was too small there to read and had no grip (2026-12-10).
+  const CARD_RESIZABLE_FROM = 520;
+  function cardSizeApplies() { return window.innerWidth >= CARD_RESIZABLE_FROM; }
   function clampCardSize(size, room) {
     const max = room || { w: window.innerWidth - 2 * MARGIN, h: window.innerHeight - 2 * MARGIN };
     return {
@@ -3230,11 +3234,13 @@
     const mine = cardSizeApplies() ? cardSize() : null;
     return { w: mine ? mine.w : d.w, h: mine ? mine.h : null, zoom: d.zoom };
   }
-  function positionHoverCard(shell, anchor) {
+  // drawnH: the height the card has once it is drawn (openHoverCard measures it). Before that its height is a guess,
+  // and a card taller than the guess, placed over its cell, ran off the bottom of the window (2026-12-18).
+  function positionHoverCard(shell, anchor, drawnH) {
     const vw = window.innerWidth, vh = window.innerHeight;
     const size = currentCardSize();
     const cardW = Math.min(size.w, vw - 2 * MARGIN);
-    const cardH = size.h || EST_CARD_H;
+    const cardH = size.h || drawnH || EST_CARD_H;
     const cardLeft = Math.min(Math.max(anchor.right - cardW, MARGIN), vw - cardW - MARGIN);
     const spaceBelow = vh - anchor.bottom - GAP - MARGIN;
     const spaceAbove = anchor.top - GAP - MARGIN;
@@ -3456,6 +3462,9 @@
     }));
     positionHoverCard(shell, anchor);
     document.body.appendChild(shell);
+    // Placed by a guess of its height; now that it is drawn, by the height its content has (as drawn: the card's own zoom).
+    const drawn = shell.querySelector(".dag-hovercard");
+    if (drawn && drawn.scrollHeight) positionHoverCard(shell, anchor, Math.ceil(drawn.scrollHeight * currentCardSize().zoom) + 2);
     activeHoverCard = shell;
     activeHover = { table, field, anchor, rowId };
   }

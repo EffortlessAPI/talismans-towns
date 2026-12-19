@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { startApp, freshDatabase } from '../her-app/lib.mjs';
 
-const PORT = 43885, DB = `erb_talismans_southpark_ontology_test_${PORT}`, ROLE = 'southpark_test_held_to_rls';
+const PORT = 43885, DB = `erb_talismans_towns_test_${PORT}`, ROLE = 'towns_test_held_to_rls';
 const psql = (db, q) => execFileSync('psql', ['-d', db, '-v', 'ON_ERROR_STOP=1', '-qAt', '-c', q], { encoding: 'utf8' }).trim();
 
 test('held to row-level security, the app still computes on Postgres, records a change and saves a version', async () => {

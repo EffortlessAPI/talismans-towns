@@ -1,0 +1,102 @@
+[
+  {
+    "street_feature_id": "address",
+    "label": "A physical address is a house plate",
+    "description": "A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address.",
+    "street_feature_group": "whoTheyAre",
+    "requires_property": "hasAddress",
+    "switch_field": "StreetAddressIsOn",
+    "sort_order": 5,
+    "name": "A physical address is a house plate"
+  },
+  {
+    "street_feature_id": "bigSchool",
+    "label": "A big school is drawn big, with the BIG sign",
+    "description": "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school.",
+    "street_feature_group": "schools",
+    "requires_property": "attends",
+    "switch_field": "StreetBigSchoolIsOn",
+    "sort_order": 8,
+    "name": "A big school is drawn big, with the BIG sign"
+  },
+  {
+    "street_feature_id": "emptySchool",
+    "label": "The EMPTY sign",
+    "description": "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.",
+    "street_feature_group": "schools",
+    "requires_property": "attends",
+    "switch_field": "StreetEmptySchoolIsOn",
+    "sort_order": 10,
+    "name": "The EMPTY sign"
+  },
+  {
+    "street_feature_id": "favoriteColor",
+    "label": "A favorite color rings a picture",
+    "description": "A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color.",
+    "street_feature_group": "whoTheyAre",
+    "requires_property": "hasFavoriteColor",
+    "switch_field": "StreetFavoriteColorIsOn",
+    "sort_order": 4,
+    "name": "A favorite color rings a picture"
+  },
+  {
+    "street_feature_id": "friendsPlay",
+    "label": "Friends play at the park",
+    "description": "Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads is friend of.",
+    "street_feature_group": "outAndAbout",
+    "requires_property": "isFriendOf",
+    "switch_field": "StreetFriendsPlayIsOn",
+    "sort_order": 1,
+    "name": "Friends play at the park"
+  },
+  {
+    "street_feature_id": "goToSchool",
+    "label": "Children go to school",
+    "description": "Whoever attends a school goes there in the morning, on foot or by the big school's bus, spends the day there and comes home in the afternoon. Off, nobody goes to school: everybody stays home during the day, no bus runs, and the schools stand as the town says they are. Reads who attends which school.",
+    "street_feature_group": "schools",
+    "requires_property": "attends",
+    "switch_field": "StreetGoToSchoolIsOn",
+    "sort_order": 7,
+    "name": "Children go to school"
+  },
+  {
+    "street_feature_id": "juggler",
+    "label": "A juggler juggles",
+    "description": "Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends.",
+    "street_feature_group": "outAndAbout",
+    "requires_property": "isJuggler",
+    "switch_field": "StreetJugglerIsOn",
+    "sort_order": 2,
+    "name": "A juggler juggles"
+  },
+  {
+    "street_feature_id": "schoolBus",
+    "label": "The big school's bus",
+    "description": "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school.",
+    "street_feature_group": "schools",
+    "requires_property": "attends",
+    "switch_field": "StreetSchoolBusIsOn",
+    "sort_order": 9,
+    "name": "The big school's bus"
+  },
+  {
+    "street_feature_id": "siblingFights",
+    "label": "Siblings fight at night",
+    "description": "Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of.",
+    "street_feature_group": "outAndAbout",
+    "requires_property": "isSiblingOf",
+    "switch_field": "StreetSiblingFightsIsOn",
+    "sort_order": 3,
+    "name": "Siblings fight at night"
+  },
+  {
+    "street_feature_id": "studentCap",
+    "label": "A student wears a graduation cap",
+    "description": "Whoever is a Student (stated, or concluded by the Domain and range rule) wears a blue badge with a graduation cap on their picture. Reads is a Student.",
+    "street_feature_group": "whoTheyAre",
+    "switch_field": "StreetStudentCapIsOn",
+    "sort_order": 6,
+    "name": "A student wears a graduation cap",
+    "requires_property": null
+  }
+]

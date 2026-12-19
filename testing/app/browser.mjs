@@ -16,7 +16,7 @@ const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Conte
 
 export async function openPage(url, { timeoutMs = 20000 } = {}) {
   if (!fs.existsSync(CHROME)) throw new Error(`No Chrome at ${CHROME}: set CHROME_PATH to run the page tests`);
-  const profile = tempDir('southpark-chrome-');
+  const profile = tempDir('towns-chrome-');
   const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check',
     `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
   let log = '';
@@ -24,6 +24,7 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
   const [, , , input, output] = chrome.stdio;
   let nextId = 1;
   const waiting = new Map();
+  const thrown = [];
   let buffer = '';
   output.on('data', (chunk) => {
     buffer += chunk;
@@ -31,6 +32,9 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
     while ((end = buffer.indexOf('\0')) >= 0) {
       const message = JSON.parse(buffer.slice(0, end));
       buffer = buffer.slice(end + 1);
+      // What the page itself threw or wrote as an error: a test asks for them with errors().
+      if (message.method === 'Runtime.exceptionThrown') thrown.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
+      if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') thrown.push(message.params.args.map((x) => x.description || x.value).join(' '));
       const w = message.id && waiting.get(message.id);
       if (!w) continue;
       waiting.delete(message.id);
@@ -51,6 +55,7 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
   try {
     const { targetId } = await send('Target.createTarget', { url });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+    await send('Runtime.enable', {}, sessionId);          // the page's errors, those thrown before this too
     // An expression's value in the page (awaited when it is a promise); a thrown error is thrown here.
     const run = async (expression) => {
       const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId);
@@ -93,6 +98,6 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
     // The pointer moved to a point, with no button: what hovering is.
     const hover = (x, y) => send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, button: 'none', buttons: 0 }, sessionId);
     const type = async (text) => { for (const ch of text) { await send('Input.insertText', { text: ch }, sessionId); await new Promise((r) => setTimeout(r, 30)); } };
-    return { run, until, close, shot, size, click, drag, type, hover };
+    return { run, until, close, shot, size, click, drag, type, hover, errors: () => [...thrown] };
   } catch (e) { await close(); throw e; }
 }

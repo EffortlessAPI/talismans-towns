@@ -23,7 +23,7 @@ const CONCEPTS = path.join(PROJECT, 'concept-rulebook', 'talismans-towns-concept
 const inLayout = (text) => execFileSync('python3', [LAYOUT, '-'], { input: text, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }) === text;
 
 test('Make v1 writes the hub with one field or one row per line', () => {
-  const dir = tempDir('southpark-layout-');
+  const dir = tempDir('towns-layout-');
   const file = path.join(dir, path.basename(HUB));
   // Start from the hub as an older writer left it (one-space indent, every value on its own line).
   fs.writeFileSync(file, JSON.stringify(JSON.parse(fs.readFileSync(HUB, 'utf8')), null, 1) + '\n');
@@ -64,7 +64,7 @@ test('layOut fails loudly on what is not a rulebook', () => {
 // the script sat waiting for the end of it while the app answered nothing, for hours. The
 // document now goes over as a file, and a layout that does not end fails the Save in words.
 test('a layout that never finishes fails in words; it does not hold the app for ever', () => {
-  const dir = tempDir('southpark-layout-never-');
+  const dir = tempDir('towns-layout-never-');
   const never = path.join(dir, 'never.py');
   fs.writeFileSync(never, 'import time\ntime.sleep(600)\n');
   const hub = pathToFileURL(path.join(PROJECT, 'app', 'lib', 'hub.mjs')).href;

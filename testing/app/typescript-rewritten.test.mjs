@@ -1,6 +1,6 @@
 // The TypeScript engine stays on when its generated sources are written again with the same content.
 //
-// Found 2026-12-03 while the South Park film was shot: a `git checkout` rewrote effortless-typescript/ with
+// Found 2026-12-03 while the town film was shot: a `git checkout` rewrote effortless-typescript/ with
 // identical files, the engine compared file times, said "rebuilt after this app loaded it" and turned itself off
 // until a restart, and two takes were filmed without it. What changed is the content, so that is what it compares.
 // And a build with new content is taken in by the running app (2026-12-10: the Discuss chat told a person to restart
@@ -16,7 +16,7 @@ import { tempDir } from '../her-app/lib.mjs';
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 test('rewriting the generated TypeScript with the same content keeps the engine on; new content is loaded again, in place', async () => {
-  const dir = tempDir('southpark-ts-rewritten-');
+  const dir = tempDir('towns-ts-rewritten-');
   fs.cpSync(path.join(project, 'effortless-typescript'), path.join(dir, 'effortless-typescript'), { recursive: true });
   const engines = createEngines({ ws: {}, projectDir: dir, repoRoot: path.resolve(project, '../..'), databaseUrl: null,
     engineRows: () => [{ EngineId: 'typescript', Label: 'TypeScript', SortOrder: 1, IsDefault: true }] });

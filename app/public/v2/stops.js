@@ -95,7 +95,7 @@
   });
   window.addEventListener('resize', () => { if (panelOpen) place(); });
   new MutationObserver(mark).observe(document.getElementById('app-header') || document.body, { childList: true, subtree: true });
-  panel.src = '/v1/sdlaf.html?frame=town';
+  panel.src = '/v2/graph.html?frame=town';
   panel.title = 'Town';
 
   const { texts } = await H.ready;
@@ -109,7 +109,7 @@
   $('stop-editor').title = stop.Label;
   $('stop-town').title = T('stop-graph-label');
   $('stop-editor').src = stop.EditorPath;
-  $('stop-town').src = '/v1/sdlaf.html?frame=graph';
+  $('stop-town').src = '/v2/graph.html?frame=graph';
   $('next').href = `/v2/?stop=${encodeURIComponent(next.StopId)}`;
   $('next').textContent = T(next === stops[0] ? 'stop-next-first' : 'stop-next', { stop: next.Label });
 
@@ -117,7 +117,7 @@
   // each stop on its own (a stop that was never set opens as its row says: the Graph stop on its left side alone,
   // since the graph beside it would be a second picture of the same town). Drag the bar (or the arrow keys on it);
   // double-click puts it back.
-  const SPLIT = `southpark.stops.split.${stop.StopId}`;
+  const SPLIT = `towns.stops.split.${stop.StopId}`;
   let split = { left: null, max: stop.OpensAlone || '' };
   try { split = { ...split, ...JSON.parse(localStorage.getItem(SPLIT) || '{}') }; } catch { /* a private window: not kept */ }
   const page = document.querySelector('.stop-page'), bar = $('splitter');

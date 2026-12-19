@@ -23,7 +23,7 @@ import { pythonEnv } from './engines.mjs';
 
 export function createConcepts({ ws, repoRoot }) {
   // The platform's mapping where the repository is checked out; this project's own copy (app/platform/) where
-  // it is not (a published site). The copy reads the South Park rulebook from the file the app runs on.
+  // it is not (a published site). The copy reads the town rulebook from the file the app runs on.
   const ownFolder = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../platform/orchestration');
   const useOwn = !!process.env.CONCEPTS_USE_OWN_COPY || !fs.existsSync(path.join(repoRoot, 'orchestration', 'ontology_form.py'));
   // One of the platform's scripts about the ontology form (the mapping itself, the form as OWL, a reasoner's reading of it).
@@ -57,7 +57,7 @@ export function createConcepts({ ws, repoRoot }) {
   }
   const mapping = (args) => platform('ontology_form.py', args);
   async function inTemp(fn) {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-concepts-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-concepts-'));
     try { return await fn(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   }
   const put = (dir, name, value) => { const file = path.join(dir, name); fs.writeFileSync(file, JSON.stringify(value)); return file; };

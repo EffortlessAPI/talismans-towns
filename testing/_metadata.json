@@ -25,8 +25,7 @@
   "rules": {
     "primary_key": "rule_id",
     "computed_columns": [
-      "name",
-      "count_of_firings"
+      "name"
     ],
     "record_count": 8
   },
@@ -44,9 +43,6 @@
       "portrait_name",
       "portrait_page",
       "portrait_image",
-      "portrait_crop",
-      "portrait_width",
-      "portrait_height",
       "name",
       "node_key",
       "count_of_children",
@@ -58,28 +54,28 @@
       "is_in_graph",
       "node_kind"
     ],
-    "record_count": 9
+    "record_count": 15
   },
   "portraits": {
     "primary_key": "portrait_id",
     "computed_columns": [
       "name"
     ],
-    "record_count": 13
+    "record_count": 18
   },
   "portrait_aliases": {
     "primary_key": "portrait_alias_id",
     "computed_columns": [
       "name"
     ],
-    "record_count": 32
+    "record_count": 37
   },
   "properties": {
     "primary_key": "property_id",
     "computed_columns": [
       "name"
     ],
-    "record_count": 11
+    "record_count": 18
   },
   "property_axioms": {
     "primary_key": "property_axiom_id",
@@ -87,6 +83,27 @@
       "name"
     ],
     "record_count": 5
+  },
+  "class_definitions": {
+    "primary_key": "class_definition_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 3
+  },
+  "pick_groups": {
+    "primary_key": "pick_group_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 4
+  },
+  "pick_links": {
+    "primary_key": "pick_link_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 13
   },
   "statements": {
     "primary_key": "statement_id",
@@ -96,6 +113,7 @@
       "object_label",
       "property_datatype",
       "property_has_one_current_value",
+      "property_is_out_of_ontology",
       "property_domain_class",
       "property_range_class",
       "literal_quote",
@@ -121,12 +139,6 @@
       "count_of_firings_in_round2",
       "holds_after_round2",
       "count_of_firings_in_round3",
-      "holds_after_round3",
-      "count_of_firings_in_round4",
-      "holds_after_round4",
-      "count_of_firings_in_round5",
-      "holds_after_round5",
-      "count_of_firings_in_round6",
       "holds",
       "is_conclusion",
       "holds_unit",
@@ -139,10 +151,8 @@
       "first_round_one_order_key",
       "snap_position",
       "first_fired_order_key",
-      "count_of_chosen_firings",
       "subject_node_key",
       "object_node_key",
-      "subject_node_kind",
       "object_thing_node_kind",
       "object_node_kind",
       "object_value_node_label",
@@ -152,7 +162,7 @@
       "count_of_pending_firings",
       "pending_unit"
     ],
-    "record_count": 312
+    "record_count": 798
   },
   "firings": {
     "primary_key": "firing_id",
@@ -160,7 +170,6 @@
       "rule_enabled",
       "kind_wording",
       "kind_sort_order",
-      "target_name",
       "target_subject_label",
       "target_property_label",
       "target_object_text",
@@ -180,24 +189,17 @@
       "second_holds_after_round1",
       "first_holds_after_round2",
       "second_holds_after_round2",
-      "first_holds_after_round3",
-      "second_holds_after_round3",
-      "first_holds_after_round4",
-      "second_holds_after_round4",
-      "first_holds_after_round5",
-      "second_holds_after_round5",
       "first_holds",
       "second_holds",
       "target_holds",
       "target_property",
+      "target_property_is_out_of_ontology",
+      "applies",
       "first_snap_position",
       "second_snap_position",
       "fired_in_round1_unit",
       "fired_in_round2_unit",
       "fired_in_round3_unit",
-      "fired_in_round4_unit",
-      "fired_in_round5_unit",
-      "fired_in_round6_unit",
       "round_one_single_fired_unit",
       "round_one_order_key",
       "pending_unit",
@@ -205,11 +207,10 @@
       "round",
       "order_key",
       "is_chosen",
-      "chosen_unit",
       "card_text",
       "name"
     ],
-    "record_count": 717
+    "record_count": 2278
   },
   "disjoint_checks": {
     "primary_key": "disjoint_check_id",
@@ -223,15 +224,14 @@
       "alarm_text",
       "name"
     ],
-    "record_count": 42
+    "record_count": 90
   },
   "vocabularies": {
     "primary_key": "vocabulary_id",
     "computed_columns": [
-      "name",
-      "count_of_links"
+      "name"
     ],
-    "record_count": 4
+    "record_count": 3
   },
   "vocabulary_links": {
     "primary_key": "vocabulary_link_id",
@@ -239,12 +239,11 @@
       "namespace",
       "thing_label",
       "property_label",
-      "iri",
       "curie",
       "term_label",
       "name"
     ],
-    "record_count": 17
+    "record_count": 10
   },
   "scenarios": {
     "primary_key": "scenario_id",
@@ -253,7 +252,7 @@
       "graph_has_facts_to_add",
       "is_available"
     ],
-    "record_count": 7
+    "record_count": 11
   },
   "scenario_fact_changes": {
     "primary_key": "scenario_fact_change_id",
@@ -267,14 +266,28 @@
     "computed_columns": [
       "name"
     ],
-    "record_count": 16
+    "record_count": 24
+  },
+  "scenario_picks": {
+    "primary_key": "scenario_pick_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 14
+  },
+  "scenario_departures": {
+    "primary_key": "scenario_departure_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 1
   },
   "node_layouts": {
     "primary_key": "node_layout_id",
     "computed_columns": [
       "name"
     ],
-    "record_count": 26
+    "record_count": 28
   },
   "layout_slots": {
     "primary_key": "layout_slot_id",
@@ -288,7 +301,14 @@
     "computed_columns": [
       "name"
     ],
-    "record_count": 320
+    "record_count": 672
+  },
+  "town_texts": {
+    "primary_key": "town_text_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 365
   },
   "engines": {
     "primary_key": "engine_id",
@@ -302,6 +322,48 @@
     "computed_columns": [
       "name"
     ],
-    "record_count": 25
+    "record_count": 28
+  },
+  "stops": {
+    "primary_key": "stop_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 10
+  },
+  "street_feature_groups": {
+    "primary_key": "street_feature_group_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 3
+  },
+  "street_features": {
+    "primary_key": "street_feature_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 10
+  },
+  "town_templates": {
+    "primary_key": "town_template_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 5
+  },
+  "app_users": {
+    "primary_key": "app_user_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 3
+  },
+  "app_roles": {
+    "primary_key": "app_role_id",
+    "computed_columns": [
+      "name"
+    ],
+    "record_count": 2
   }
 }

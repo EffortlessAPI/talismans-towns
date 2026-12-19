@@ -47,7 +47,7 @@ const pickedLines = (lines) => lines.filter((l) => l.picked).map((l) => l.light)
 test('lit lines next to each other are one box; a click picks one line, a click on another picks it instead, Ctrl-click picks several', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   await app.api('POST', '/api/rules/chain/switch', { on: true });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v1/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
     await page.until(`document.querySelectorAll('#stated li[data-light]').length >= 4`, 'the lists');
@@ -96,13 +96,13 @@ test('lit lines next to each other are one box; a click picks one line, a click 
     await page.click(stated[0].x, stated[0].y);
     assert.deepEqual(pickedLines(await page.run(LINES)), [], 'clicked again, it is let go');
     // A name clicked picks the individual: every line of their links is lit, and the name is marked.
-    const stan = await page.run(`(() => { const b = document.querySelector('#stated [data-who="Stan"]').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
-    await page.click(stan[0], stan[1]);
+    const donny = await page.run(`(() => { const b = document.querySelector('#stated [data-who="Donny"]').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
+    await page.click(donny[0], donny[1]);
     await page.hover(5, 5);
     lines = await page.run(LINES);
-    assert.ok(pickedLines(lines).length >= 3 && pickedLines(lines).every((k) => k.split('|')[0] === 'fact:Stan' || k.endsWith('|Stan')), `Stan's lines are lit (${pickedLines(lines)})`);
+    assert.ok(pickedLines(lines).length >= 3 && pickedLines(lines).every((k) => k.split('|')[0] === 'fact:Donny' || k.endsWith('|Donny')), `Donny's lines are lit (${pickedLines(lines)})`);
     assertOneBoxPerRun(lines, 'an individual picked');
-    assert.ok(await page.run(`[...document.querySelectorAll('.follows [data-who="Stan"]')].every((b) => b.classList.contains('picked'))`), 'and the name is marked');
+    assert.ok(await page.run(`[...document.querySelectorAll('.follows [data-who="Donny"]')].every((b) => b.classList.contains('picked'))`), 'and the name is marked');
     // Escape lets everything go.
     await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`);
     assert.equal((await page.run(LINES)).filter((l) => l.hl).length, 0, 'Escape lets everything go');
@@ -112,9 +112,9 @@ test('lit lines next to each other are one box; a click picks one line, a click 
 test('beside the street: a name pointed at draws all its links, a predicate its one link, as the graph draws them; what is picked stays drawn', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   // A sibling: a property of hers the town model has no table for (the owner's own example).
-  // (version 1 says Stan is sibling of Shelly, since 2026-12-13; is sibling of is symmetric there, so the Symmetric rule is switched off: one link a line)
+  // (version 1 says Donny is sibling of Tessa, since 2026-12-13; is sibling of is symmetric there, so the Symmetric rule is switched off: one link a line)
   await app.api('POST', '/api/rules/symmetric/switch', { on: false });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=southpark`, { timeoutMs: 40000 });
+  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=street`, { timeoutMs: 40000 });
   const town = `document.getElementById('stop-town').contentDocument`, street = `document.getElementById('stop-editor').contentWindow`;
   // Where something of the town's frame is, in the page's own coordinates (where the mouse is moved), scrolled into view first (the list of what is stated is long).
   const at = (selector, n = 0) => page.run(`(() => { const el = ${town}.querySelectorAll(${JSON.stringify(selector)})[${n}]; if (!el) return null; el.scrollIntoView({ block: 'nearest' }); const f = document.getElementById('stop-town').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
@@ -124,20 +124,20 @@ test('beside the street: a name pointed at draws all its links, a predicate its 
   const predicate = (fact) => at(`#stated li[data-light="fact:${fact}"] .triple i`);
   try {
     await page.size(1600, 900);
-    await page.until(`${town}?.querySelector('#stated [data-who="Stan"]') && ${town}.querySelector('#graph [data-node="Stan"]') && ${street}.street?.plan()?.people.length`, 'the street and the town\'s graph');
+    await page.until(`${town}?.querySelector('#stated [data-who="Donny"]') && ${town}.querySelector('#graph [data-node="Donny"]') && ${street}.street?.plan()?.people.length`, 'the street and the town\'s graph');
     assert.deepEqual(await drawn(), [], 'nothing is drawn between the people until something is pointed at');
     // (a place with nothing to point at: the key's line under the graph, which sits against the bottom of the frame since 2026-12-13; the graph's own empty room is not empty to the pointer)
     const empty = await page.run(`(() => { const f = document.getElementById('stop-town').getBoundingClientRect(), k = ${town}.querySelector('.key').getBoundingClientRect(); return [f.x + k.left + 60, f.y + k.top + k.height / 2]; })()`);
 
-    // Stan's name in What is stated: every link of Stan's.
-    const stan = await at('#stated [data-who="Stan"]');
-    await page.hover(stan[0], stan[1]);
-    await page.until(`${street}.street.related().length`, 'Stan\'s links on the street');
+    // Donny's name in What is stated: every link of Donny's.
+    const donny = await at('#stated [data-who="Donny"]');
+    await page.hover(donny[0], donny[1]);
+    await page.until(`${street}.street.related().length`, 'Donny\'s links on the street');
     const links = await drawn(), all = await says();
-    for (const fact of ['Stan is sibling of Shelly', 'Randy is parent of Stan', 'Stan is friend of Kyle']) assert.ok(all.includes(fact), `${fact} is drawn (${all.join('; ')})`);
-    assert.ok(links.every((l) => l.s === 'Stan' || l.o === 'Stan'), 'only Stan\'s own links');
+    for (const fact of ['Donny is sibling of Tessa', 'Martin is parent of Donny', 'Donny is friend of Dax']) assert.ok(all.includes(fact), `${fact} is drawn (${all.join('; ')})`);
+    assert.ok(links.every((l) => l.s === 'Donny' || l.o === 'Donny'), 'only Donny\'s own links');
     assert.equal(await onStreet(), links.length, 'and every one is on the street');
-    assert.equal(await page.run(`${street}.document.querySelector('.person[data-person="Shelly"]').classList.contains('related')`), true, 'Shelly is marked as one of them');
+    assert.equal(await page.run(`${street}.document.querySelector('.person[data-person="Tessa"]').classList.contains('related')`), true, 'Tessa is marked as one of them');
     // As the graph draws them: a link that is the only one between its two people is straight (its bend is on the line itself).
     const pairs = new Map();
     for (const l of links) { const k = [l.s, l.o].sort().join('|'); pairs.set(k, (pairs.get(k) || 0) + 1); }
@@ -160,15 +160,15 @@ test('beside the street: a name pointed at draws all its links, a predicate its 
     assert.equal(await page.run(`${street}.document.querySelectorAll('.person.related').length`), 0, 'nobody marked');
 
     // The predicate of a line: that one link.
-    const sibling = await predicate('Stan|isSiblingOf|Shelly');
+    const sibling = await predicate('Donny|isSiblingOf|Tessa');
     await page.hover(sibling[0], sibling[1]);
     await page.until(`${street}.street.related().length === 1`, 'one link on the street');
-    assert.deepEqual(await says(), ['Stan is sibling of Shelly'], 'the predicate pointed at draws that one link');
+    assert.deepEqual(await says(), ['Donny is sibling of Tessa'], 'the predicate pointed at draws that one link');
 
     // A person on the graph is a name too.
-    const shelly = await at('#graph [data-node="Shelly"] circle.shape');
-    await page.hover(shelly[0], shelly[1]);
-    await page.until(`${street}.street.related().length > 1 && ${street}.street.related().every((l) => l.s === 'Shelly' || l.o === 'Shelly')`, 'Shelly\'s links, from the graph');
+    const tessa = await at('#graph [data-node="Tessa"] circle.shape');
+    await page.hover(tessa[0], tessa[1]);
+    await page.until(`${street}.street.related().length > 1 && ${street}.street.related().every((l) => l.s === 'Tessa' || l.o === 'Tessa')`, 'Tessa\'s links, from the graph');
     await page.hover(empty[0], empty[1]);
     await page.until(`!${street}.street.related().length`, 'gone again');
 
@@ -176,50 +176,50 @@ test('beside the street: a name pointed at draws all its links, a predicate its 
     await page.click(sibling[0], sibling[1]);
     await page.hover(empty[0], empty[1]);
     await page.until(`${street}.street.related().length === 1`, 'the link picked stays');
-    assert.deepEqual(await says(), ['Stan is sibling of Shelly']);
+    assert.deepEqual(await says(), ['Donny is sibling of Tessa']);
     // Pointing at something else draws it too, on top of what is picked; moved away, what is picked stays.
-    const kyle = await at('#stated li[data-light="fact:Stan|isFriendOf|Kyle"] [data-who="Kyle"]');
-    await page.hover(kyle[0], kyle[1]);
-    await page.until(`${street}.street.related().some((l) => l.s === 'Kyle' || l.o === 'Kyle')`, 'Kyle\'s links as well');
-    assert.ok((await says()).includes('Stan is sibling of Shelly'), 'with the link picked');
+    const dax = await at('#stated li[data-light="fact:Donny|isFriendOf|Dax"] [data-who="Dax"]');
+    await page.hover(dax[0], dax[1]);
+    await page.until(`${street}.street.related().some((l) => l.s === 'Dax' || l.o === 'Dax')`, 'Dax\'s links as well');
+    assert.ok((await says()).includes('Donny is sibling of Tessa'), 'with the link picked');
     await page.hover(empty[0], empty[1]);
     await page.until(`${street}.street.related().length === 1`, 'back to the link picked');
     // A click on another picks it instead; Ctrl-click picks several.
-    const friend = await predicate('Stan|isFriendOf|Kyle');
+    const friend = await predicate('Donny|isFriendOf|Dax');
     await page.click(friend[0], friend[1]);
     await page.hover(empty[0], empty[1]);
-    await page.until(`${street}.street.related().length === 1 && ${street}.street.related()[0].o === 'Kyle'`, 'the friendship instead');
+    await page.until(`${street}.street.related().length === 1 && ${street}.street.related()[0].o === 'Dax'`, 'the friendship instead');
     await page.click(sibling[0], sibling[1], { modifiers: CTRL });
     await page.hover(empty[0], empty[1]);
     await page.until(`${street}.street.related().length === 2`, 'both');
-    assert.deepEqual(await says(), ['Stan is friend of Kyle', 'Stan is sibling of Shelly'], 'the two links picked');
+    assert.deepEqual(await says(), ['Donny is friend of Dax', 'Donny is sibling of Tessa'], 'the two links picked');
     // A name clicked picks all of that individual's links.
-    const randy = await at('#stated li[data-light="fact:Randy|isParentOf|Stan"] [data-who="Randy"]');
-    await page.click(randy[0], randy[1]);
+    const martin = await at('#stated li[data-light="fact:Martin|isParentOf|Donny"] [data-who="Martin"]');
+    await page.click(martin[0], martin[1]);
     await page.hover(empty[0], empty[1]);
-    await page.until(`${street}.street.related().length > 1 && ${street}.street.related().every((l) => l.s === 'Randy' || l.o === 'Randy')`, 'Randy\'s links, picked');
+    await page.until(`${street}.street.related().length > 1 && ${street}.street.related().every((l) => l.s === 'Martin' || l.o === 'Martin')`, 'Martin\'s links, picked');
     // Escape lets everything go.
     await page.run(`${town}.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`);
     await page.until(`!${street}.street.related().length`, 'nothing drawn');
   } finally { await page.close(); app.stop(); }
 });
 
-// Owner, 2026-12-12: "Why aren't all of the South Park Elementary rows highlighted?" Picking an individual lit only the lines of its LINKS
-// (the stated ones it is an end of), not the lines that say what it is: "South Park Elementary is a School" (concluded) and "South Park
+// Owner, 2026-12-12: "Why aren't all of the Bremen Elementary rows highlighted?" Picking an individual lit only the lines of its LINKS
+// (the stated ones it is an end of), not the lines that say what it is: "Bremen Elementary is a School" (concluded) and "Bremen
 // Elementary is a Big School" (defined by the town) stayed dark. Every line that names the individual is lit.
 test('picking an individual lights every line that names it, the lines that say what it is among them', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   await app.api('POST', '/api/rules/domain/switch', { on: true });
-  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolMinSize: 1 } }] });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v1/sdlaf.html?frame=graph&backend=typescript`);
+  await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 1 } }] });
+  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
-    await page.until(`document.querySelector('#stated [data-who="SouthParkElementary"]') && document.querySelectorAll('#inferences li[data-light]').length && document.querySelectorAll('#defined li').length`, 'the three lists, the school in each');
-    const name = await page.run(`(() => { const r = document.querySelector('#stated [data-who="SouthParkElementary"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await page.until(`document.querySelector('#stated [data-who="BremenElementary"]') && document.querySelectorAll('#inferences li[data-light]').length && document.querySelectorAll('#defined li').length`, 'the three lists, the school in each');
+    const name = await page.run(`(() => { const r = document.querySelector('#stated [data-who="BremenElementary"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
     await page.click(name[0], name[1]);
     await page.until(`document.querySelector('.follows li.marked')`, 'something is lit');
     const lines = await page.run(`[...document.querySelectorAll('.follows ul.inferred > li')].filter((li) => li.dataset.light).map((li) => ({ text: li.textContent.replace(/\\s+/g, ' ').trim(), marked: li.classList.contains('marked'), list: li.parentElement.id }))`);
-    const naming = lines.filter((l) => /South Park Elementary/.test(l.text));
+    const naming = lines.filter((l) => /Bremen Elementary/.test(l.text));
     assert.ok(naming.some((l) => l.list === 'stated') && naming.some((l) => l.list === 'inferences') && naming.some((l) => l.list === 'defined'), `the school is named in each list: ${JSON.stringify(naming)}`);
     assert.deepEqual(lines.filter((l) => l.marked).map((l) => l.text).sort(), naming.map((l) => l.text).sort(), 'every line that names the school is lit, and no other');
   } finally {
@@ -232,20 +232,20 @@ test('picking an individual lights every line that names it, the lines that say 
 // right." A person picked on the graph lit their lines already, but only a name picked in the lists was underlined (`picked`).
 test('a person picked on the graph is underlined by name in the lists, as a name picked there is; letting go takes it away', async () => {
   const app = await startApp({ engine: 'typescript', port: 43312 });
-  const page = await openPage(`http://127.0.0.1:43312/v1/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:43312/v2/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
-    await page.until(`document.querySelector('#stated [data-who="Stan"]') && document.querySelector('.graph [data-node="Stan"], [data-node="Stan"]')`, 'the lists and Stan on the graph');
-    const at = await page.run(`(() => { const r = document.querySelector('[data-node="Stan"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await page.until(`document.querySelector('#stated [data-who="Donny"]') && document.querySelector('.graph [data-node="Donny"], [data-node="Donny"]')`, 'the lists and Donny on the graph');
+    const at = await page.run(`(() => { const r = document.querySelector('[data-node="Donny"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
     await page.click(at[0], at[1]);
-    await page.until(`document.querySelector('[data-node="Stan"].sel')`, 'Stan is picked on the graph');
+    await page.until(`document.querySelector('[data-node="Donny"].sel')`, 'Donny is picked on the graph');
     const names = () => page.run(`[...document.querySelectorAll('.follows [data-who]')].map((b) => ({ who: b.dataset.who, picked: b.classList.contains('picked') }))`);
     let all = await names();
-    assert.ok(all.some((n) => n.who === 'Stan'), 'Stan is named in the lists');
-    assert.deepEqual(all.filter((n) => n.who === 'Stan' && !n.picked), [], 'every place Stan is named is underlined');
-    assert.deepEqual(all.filter((n) => n.who !== 'Stan' && n.picked), [], 'and nobody else is');
+    assert.ok(all.some((n) => n.who === 'Donny'), 'Donny is named in the lists');
+    assert.deepEqual(all.filter((n) => n.who === 'Donny' && !n.picked), [], 'every place Donny is named is underlined');
+    assert.deepEqual(all.filter((n) => n.who !== 'Donny' && n.picked), [], 'and nobody else is');
     await page.click(at[0], at[1]);
-    await page.until(`!document.querySelector('[data-node].sel')`, 'Stan let go');
+    await page.until(`!document.querySelector('[data-node].sel')`, 'Donny let go');
     all = await names();
     assert.deepEqual(all.filter((n) => n.picked), [], 'nobody is underlined when nobody is picked');
   } finally { await page.close(); app.stop(); }
@@ -257,21 +257,21 @@ test('a person picked on the graph is underlined by name in the lists, as a name
 test('a person picked on the graph is picked on the street too (the rest step back), and a relationship that is off has no links, concluded or stated', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
   await app.api('POST', '/api/rules/inverse/switch', { on: true });
-  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'isChildOf', values: { IsDefined: false } }] });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/?stop=southpark`, { timeoutMs: 40000 });
+  await app.api('POST', '/api/town/edit', { ops: [{ op: 'property', property: 'isChildOf', on: false }] });
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/?stop=street`, { timeoutMs: 40000 });
   const town = `document.getElementById('stop-town').contentDocument`, street = `document.getElementById('stop-editor').contentWindow`;
   const at = (selector) => page.run(`(() => { const el = ${town}.querySelector(${JSON.stringify(selector)}); const f = document.getElementById('stop-town').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
   try {
     await page.size(1600, 900);
-    await page.until(`${town}?.querySelector('#graph [data-node="Shelly"]') && ${street}.street?.plan()?.people.length`, 'the graph and the street');
+    await page.until(`${town}?.querySelector('#graph [data-node="Tessa"]') && ${street}.street?.plan()?.people.length`, 'the graph and the street');
     assert.equal(await page.run(`[...${town}.querySelectorAll('#graph .edge-label, #graph text')].some((t) => /is child of/.test(t.textContent))`), false, 'no "is child of" on the graph while that relationship is off');
-    const shelly = await at('#graph [data-node="Shelly"] circle.shape');
-    await page.click(shelly[0], shelly[1]);
+    const tessa = await at('#graph [data-node="Tessa"] circle.shape');
+    await page.click(tessa[0], tessa[1]);
     await page.until(`${street}.document.querySelectorAll('.person.stepback').length > 0`, 'the others step back on the street');
-    assert.equal(await page.run(`${street}.document.querySelector('.person[data-person="Shelly"]').classList.contains('stepback')`), false, 'the one picked stays in view');
+    assert.equal(await page.run(`${street}.document.querySelector('.person[data-person="Tessa"]').classList.contains('stepback')`), false, 'the one picked stays in view');
     const linked = await page.run(`${street}.street.related().flatMap((l) => [l.s, l.o])`);
-    for (const id of linked) assert.equal(await page.run(`${street}.document.querySelector('.person[data-person="${id}"]')?.classList.contains('stepback') ?? false`), false, `${id} is linked to Shelly, so stays in view`);
-    await page.click(shelly[0], shelly[1]);
+    for (const id of linked) assert.equal(await page.run(`${street}.document.querySelector('.person[data-person="${id}"]')?.classList.contains('stepback') ?? false`), false, `${id} is linked to Tessa, so stays in view`);
+    await page.click(tessa[0], tessa[1]);
     await page.until(`${street}.document.querySelectorAll('.person.stepback').length === 0`, 'let go: everybody is back');
   } finally { await page.close(); app.stop(); }
 });

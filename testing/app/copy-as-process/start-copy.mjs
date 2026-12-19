@@ -6,22 +6,21 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { committed, committedHub, freshDatabase, PROJECT } from '../../her-app/lib.mjs';
+import { committedHub, freshDatabase, PROJECT } from '../../her-app/lib.mjs';
 
 for (const name of ['COPY_ID', 'COPY_PORT', 'RUN_AS', 'TOWN_TOKEN', 'TOWN_TICKET', 'TOWN_FRONT_ORIGIN']) if (!process.env[name]) { console.error(`start-copy.mjs: ${name} is not set`); process.exit(1); }
 const { COPY_ID: id, COPY_PORT: port } = process.env;
-const dir = path.join(os.tmpdir(), `southpark-copyproc-${id}`), MODEL = 'talismans-southpark-sdlaf-rulebook.json';
+const dir = path.join(os.tmpdir(), `towns-copyproc-${id}`);
 fs.mkdirSync(dir, { recursive: true });
 const hub = path.join(dir, path.basename(committedHub()));
 fs.copyFileSync(committedHub(), hub);
-fs.copyFileSync(committed(`talismans-southpark-sdlaf/effortless-rulebook/${MODEL}`), path.join(dir, MODEL));
 const log = fs.openSync(path.join(dir, 'copy.log'), 'a');
 // The copy outlives this process, so its database is kept here and dropped by stop-copy.mjs (the name is written beside the pid).
-const db = `erb_talismans_southpark_ontology_test_copy_${port}`;
+const db = `erb_talismans_towns_test_copy_${port}`;
 fs.writeFileSync(path.join(dir, 'db'), db);
 const child = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), detached: true, stdio: ['ignore', log, log],
-  env: { ...process.env, PORT: port, RULEBOOK_PATH: hub, DATABASE_URL: freshDatabase(db, { keep: true }), SDLAF_EDITOR_PG_PORT: '1', SDLAF_EDITOR_API_PORT: '1',
-    SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never', TOWN_COPY_START: '', TOWN_COPY_STOP: '' } });
+  env: { ...process.env, PORT: port, RULEBOOK_PATH: hub, DATABASE_URL: freshDatabase(db, { keep: true }), TABLES_EDITOR_PG_PORT: '1', TABLES_EDITOR_UI_PORT: '1',
+    TOWN_COPY_START: '', TOWN_COPY_STOP: '' } });
 fs.writeFileSync(path.join(dir, 'pid'), String(child.pid));
 child.unref();
 console.log(`http://localhost:${port}`);

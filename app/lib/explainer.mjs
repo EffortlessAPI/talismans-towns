@@ -38,13 +38,13 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return row.Text;
   };
 
-  // The current-record summary under the Stan buttons, from the listed facts in effect.
+  // The current-record summary under the Donny buttons, from the listed facts in effect.
   function recordSummary(facts) {
     // The record's subject can leave town like anybody (Leave town on a card, Everyone leaves town): nothing is stated about him then,
     // and the summary says exactly that, in the same words as when he is here with nothing stated. Until 2026-12-13 this threw
-    // ("Page text record-subject names "Stan", which is no thing's label"), so with Stan gone her page had nothing to show and the
+    // ("Page text record-subject names "Donny", which is no thing's label"), so with Donny gone her page had nothing to show and the
     // conversation could not look at the town (describe_town reads this page): an assistant asked to build a town from nothing was
-    // told of an error about Stan, and said so in its answer.
+    // told of an error about Donny, and said so in its answer.
     const subject = ws.rows('Things').find((thing) => thing.Label === text('record-subject'));
     const kindOf = Object.fromEntries(ws.rows('Properties').map((p) => [p.PropertyId, p.PropertyKind]));
     const mine = subject ? facts.filter((f) => f.Subject === subject.ThingId && f.IsInEffect) : [];
@@ -218,10 +218,82 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return { thing, created: true };
   }
 
+  // The classes there are, and one of them by what a reader typed: its name or its id, whatever the case.
+  const classes = () => ws.rows('Things').filter((thing) => thing.Kind === 'class');
+  function classSaid(text) {
+    const k = String(text ?? '').trim().toLowerCase();
+    return classes().find((c) => String(c.Label).toLowerCase() === k || String(c.ThingId).toLowerCase() === k) ?? null;
+  }
+  const notAClass = (text) => new Error(`"${text}" is not a class of this town. The classes are: ${classes().map((c) => c.Label).join(', ')}`);
+
+  // A class a reader adds: a row like the ones a town file brings (townfile.mjs: Kind class, carried with the town, and so written into its
+  // file again), a kind of another class (SubClassOf, which the Subclass rule reads). Somebody is stated to be one like any other class.
+  // A class that is not said to be a kind of anything is a kind of the class the rulebook names for that (__meta__ new-class-kind-of:
+  // Person. Owner, 2026-12-19: "If the isA thing is not a building, then it is a person"): the street draws a person, a school and a
+  // building, each once it is concluded, so a Mechanic is somebody in a house because a Mechanic is a kind of Person, and a Library is a
+  // building because it was said to be a kind of Building. A name that is taken, by a class or by somebody in town, is refused.
+  function classNamed(label, { subClassOf = null } = {}) {
+    const name = String(label ?? '').trim();
+    if (!name) throw new Error('A class needs a name');
+    const id = name.replace(/[^A-Za-z0-9]+/g, '');
+    if (!/^[A-Za-z]/.test(id)) throw new Error(`"${name}" cannot name a class: a class's name starts with a letter`);
+    if (classSaid(name) || classSaid(id)) throw new Error(`${(classSaid(name) || classSaid(id)).Label} is already a class of this town`);
+    const taken = ws.rows('Things').find((thing) => thing.Label === name || thing.ThingId === id);
+    if (taken) throw new Error(`${taken.Label} is somebody or something in town; a class cannot take the name`);
+    const said = subClassOf != null && String(subClassOf).trim() !== '' ? subClassOf : ws.get('__meta__', 'new-class-kind-of')?.StringValue ?? null;
+    let broader = null;
+    if (said != null) {
+      broader = classSaid(said);
+      if (!broader) throw notAClass(said);
+    }
+    const order = Math.max(0, ...ws.rows('Things').map((thing) => Number(thing.SortOrder) || 0)) + 1;
+    return ws.insert('Things', { ThingId: id, Label: name, Kind: 'class', SortOrder: order, Portrait: null, SubClassOf: broader ? broader.ThingId : null, IsCarried: true });
+  }
+
+  // A class there is, changed: what it is a kind of (SubClassOf: another class, or none), and its name in words. Owner, 2026-12-19, three
+  // times in one evening: "I want to make Library a subclass of Building ... Why can't we do this?" (the conversation could only add a class).
+  // A kind of itself, by any number of steps, is refused; so is a parent that is no class. The platform's own classes (the rows no town
+  // brought) keep the place the build gives them: a town is laid with the build's rows for them, so a change here would be gone at the next
+  // opening, and it is refused in words in place of that.
+  function changeClass(said, { subClassOf, label } = {}) {
+    const cls = classSaid(said);
+    if (!cls) throw notAClass(said);
+    const changes = {};
+    if (subClassOf !== undefined) {
+      const none = subClassOf === null || String(subClassOf).trim() === '';
+      const broader = none ? null : classSaid(subClassOf);
+      if (!none && !broader) throw notAClass(subClassOf);
+      if (cls.IsCarried !== true) throw new Error(`${cls.Label} is one of the platform's own classes: what it is a kind of is the build's to say, and is the same in every town`);
+      for (let up = broader, steps = 0; up; up = up.SubClassOf ? ws.get('Things', up.SubClassOf) : null) {
+        if (up.ThingId === cls.ThingId) throw new Error(`${broader.Label} is already a kind of ${cls.Label}: ${cls.Label} cannot be a kind of it too`);
+        if (++steps > 100) throw new Error(`The classes above ${broader.Label} go round in a circle`);
+      }
+      changes.SubClassOf = broader ? broader.ThingId : null;
+    }
+    if (label !== undefined) {
+      const name = String(label ?? '').trim();
+      if (!name) throw new Error('A class needs a name');
+      const taken = ws.rows('Things').find((thing) => thing.Label === name && thing.ThingId !== cls.ThingId);
+      if (taken) throw new Error(`${name} is taken: ${taken.Kind === 'class' ? 'another class' : 'somebody or something in town'} has that name`);
+      changes.Label = name;
+    }
+    if (!Object.keys(changes).length) throw new Error(`Say what to change of ${cls.Label}: what it is a kind of, or its name`);
+    return ws.patch('Things', cls.ThingId, changes);
+  }
+
   // A fact stated by its keys (a subject, a property, and a thing or a value): what the rulebook
   // has no row for yet gets its rows, the fact joins the list and is switched on. next is
   // nextNumbers(), read before anything changed; it is moved on, so several facts can follow.
+  // What somebody is, is a class, and a link is to somebody or something in town: a fact that names anything else is refused here, whoever
+  // asks for it, because the town's tables cannot be written from one (owner, 2026-12-19: "Mr. Carter is a Mechanic", Mechanic no class).
   function stateFact(next, subjectId, prop, objectId, value) {
+    const about = ws.need('Things', subjectId);
+    if (about.Kind !== 'individual') throw new Error(`${about.Label} is a ${about.Kind}, not somebody or something in town: a fact is stated of an individual`);
+    if (objectId != null) {
+      const object = ws.need('Things', objectId);
+      if (prop.PropertyKind === 'type' && object.Kind !== 'class') throw notAClass(object.Label);
+      if (prop.PropertyKind !== 'type' && object.Kind !== 'individual') throw new Error(`${object.Label} is a ${object.Kind}, not somebody or something in town: "${prop.Label}" links two individuals`);
+    }
     const id = `${subjectId}|${prop.PropertyId}|${objectId ?? value}`;
     let candidates = null;
     if (!ws.get('Statements', id)) {
@@ -257,9 +329,12 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
       o = integerValue(o0);
       if (o === null) return { added: false, message: fill(text('integer-error'), { field: prop.InputName }) };
     }
+    // What somebody is, is one of the classes there are (by name or id): a name that is none is refused before anybody is made.
+    const cls = prop.PropertyKind === 'type' ? classSaid(o) : null;
+    if (prop.PropertyKind === 'type' && !cls) throw notAClass(o);
     const next = await nextNumbers(engine);
     const subj = thingNamed(s);
-    const obj = literal ? null : thingNamed(o);
+    const obj = literal ? null : (cls ? { thing: cls } : thingNamed(o));
     const { candidates } = stateFact(next, subj.thing.ThingId, prop, literal ? null : obj.thing.ThingId, literal ? o : null);
     const message = prop.CurrentValueWording ? fill(text('form-replaced'), { subject: s, kind: prop.CurrentValueWording, value: o }) : '';
     return { added: true, message, candidates };
@@ -275,5 +350,5 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return { id: thing.ThingId, created };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, stateFact, nextNumbers, text };
+  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, classNamed, changeClass, classSaid, stateFact, nextNumbers, text };
 }

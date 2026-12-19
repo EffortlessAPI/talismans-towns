@@ -32,7 +32,7 @@ test('no test makes a temporary folder of its own', () => {
 test('a folder a test asked for is gone when its process has ended', () => {
   const script = `import { tempDir, committed } from ${JSON.stringify(path.join(PROJECT, 'testing/her-app/lib.mjs'))};
     import fs from 'node:fs'; import path from 'node:path';
-    const dir = tempDir('southpark-temp-test-'); fs.writeFileSync(path.join(dir, 'x.json'), '{}');
+    const dir = tempDir('towns-temp-test-'); fs.writeFileSync(path.join(dir, 'x.json'), '{}');
     console.log(JSON.stringify([dir, path.dirname(committed('effortless.json'))]));`;
   const made = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8' }).trim().split('\n').pop());
   assert.equal(made.length, 2);

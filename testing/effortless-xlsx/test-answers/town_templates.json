@@ -1,0 +1,52 @@
+[
+  {
+    "town_template_id": "ascii-town",
+    "label": "ASCII Town",
+    "description": "A small town where everybody and everything is named for a keyboard symbol (Caret, Tilde, Asterisk) and drawn in a few lines of coloured typewriter characters.",
+    "file": "ascii-town.town.json",
+    "is_default": false,
+    "is_random": false,
+    "sort_order": 4,
+    "name": "ASCII Town"
+  },
+  {
+    "town_template_id": "bremen-musician-town",
+    "label": "Bremen Musician Town",
+    "description": "Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square.",
+    "file": "bremen-musician-town.town.json",
+    "is_default": true,
+    "is_random": false,
+    "sort_order": 1,
+    "name": "Bremen Musician Town"
+  },
+  {
+    "town_template_id": "emoji-town",
+    "label": "Emoji Town",
+    "description": "A small town whose every face and building is one emoji.",
+    "file": "emoji-town.town.json",
+    "is_default": false,
+    "is_random": false,
+    "sort_order": 5,
+    "name": "Emoji Town"
+  },
+  {
+    "town_template_id": "plainville",
+    "label": "Plainville",
+    "description": "A plain town of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance.",
+    "file": "plainville.town.json",
+    "is_default": false,
+    "is_random": true,
+    "sort_order": 3,
+    "name": "Plainville"
+  },
+  {
+    "town_template_id": "st-petersburg",
+    "label": "St. Petersburg",
+    "description": "Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all.",
+    "file": "st-petersburg.town.json",
+    "is_default": false,
+    "is_random": false,
+    "sort_order": 2,
+    "name": "St. Petersburg"
+  }
+]

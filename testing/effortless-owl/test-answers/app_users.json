@@ -1,0 +1,26 @@
+[
+  {
+    "app_user_id": "admin@towns.test",
+    "email_address": "admin@towns.test",
+    "display_name": "Town Admin",
+    "is_active": true,
+    "app_role": "admin",
+    "name": "Town Admin"
+  },
+  {
+    "app_user_id": "donny@towns.test",
+    "email_address": "donny@towns.test",
+    "display_name": "Donny",
+    "is_active": true,
+    "app_role": "member",
+    "name": "Donny"
+  },
+  {
+    "app_user_id": "ej@effortlessapi.com",
+    "email_address": "ej@effortlessapi.com",
+    "display_name": "EJ",
+    "is_active": true,
+    "app_role": "admin",
+    "name": "EJ"
+  }
+]

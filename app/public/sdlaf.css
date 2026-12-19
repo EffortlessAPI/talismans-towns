@@ -160,6 +160,10 @@ button.chip { cursor: pointer; font-weight: 600; }
 .facts li { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; padding: 0; }
 .facts .wording { font-size: 0.8rem; }
 .facts input[type="text"] { width: 5.5em; padding: 2px 8px; font-size: 0.88rem; }
+/* A card's lines are two columns: what is said (one width) and what it is said of (the boxes start at one edge and are one width, whatever kind of value they hold). */
+.facts .wording { flex: 0 0 8.5em; }
+.facts input[data-value]:not([type="checkbox"]) { width: 9em; box-sizing: border-box; padding: 2px 10px; font: inherit; font-size: 0.88rem; border-radius: 999px; border: 1px solid var(--line); background: var(--snow); color: var(--ink); }
+.facts input[type="checkbox"][data-value] { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
 .person-more { border-top: 1px solid var(--line); padding-top: 3px; }
 .person-more > summary { cursor: pointer; list-style: none; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--quiet); }
 .person-more > summary::-webkit-details-marker { display: none; }

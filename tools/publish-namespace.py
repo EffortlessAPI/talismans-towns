@@ -2,20 +2,20 @@
 """Writes this ontology's namespace document: what answers at the IRI every term of it starts with.
 
 The ontology's own terms are written in `__meta__` model_namespace,
-https://effortlessapi.github.io/effortless-rulebooks/ns/southpark# , and the repository's docs/ folder is what
-GitHub Pages serves at that address. So docs/ns/southpark/ holds:
+https://effortlessapi.github.io/effortless-rulebooks/ns/towns# , and the repository's docs/ folder is what
+GitHub Pages serves at that address. So docs/ns/towns/ holds:
 
-    southpark.ttl   the ontology as OWL 2 in Turtle: the platform's export of the rulebook (orchestration/ontology_owl.py),
+    towns.ttl   the ontology as OWL 2 in Turtle: the platform's export of the rulebook (orchestration/ontology_owl.py),
                     byte for byte the file the build writes into ontology/
     index.html      the same terms for a person: each class, property and individual under its own anchor, so that
-                    .../ns/southpark#isAncestorOf lands on "is ancestor of"
+                    .../ns/towns#isAncestorOf lands on "is ancestor of"
 
 Run it after a build that changed a thing, a property, an axiom, a link to another vocabulary or a stated fact:
 
     python3 tools/publish-namespace.py            write the two files
     python3 tools/publish-namespace.py --check    say whether they are current; exit 1 when they are not
 
-The page is live once the commit that holds it is pushed. testing/app/owl.test.mjs fails when southpark.ttl is not
+The page is live once the commit that holds it is pushed. testing/app/owl.test.mjs fails when towns.ttl is not
 the export of the committed rulebook.
 """
 import html
@@ -99,8 +99,8 @@ def page(onto, turtle_name: str) -> str:
         lines.append(links(onto.property_links.get(pid, [])))
         properties.append(entry(iri, p["Label"], kind, "".join(lines)))
 
-    title = meta.get("title") or "South Park ontology"
-    source = meta.get("source_app")
+    title = meta.get("title") or "town ontology"
+    source = meta.get("source_article")
     author = meta.get("source_author")
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -124,10 +124,9 @@ def page(onto, turtle_name: str) -> str:
 <p>This is the namespace document of <code>{e(onto.namespace)}</code>. The ontology is held as rows of one rulebook and written
 as OWL 2 by a tool; the whole of it, with the facts stated about each individual, is <a href="{e(turtle_name)}">{e(turtle_name)}</a>
 (Turtle), ready for Protégé or a reasoner.</p>
-<p>{f'It is a rebuild of <a href="{e(source)}">the explainer</a>' + (f' by {e(author)}' if author else '') + ', and is not the author’s own file. ' if source else ''}A
-term her own Turtle model defines is used here under her IRI (<code>explainer:</code>); a term this rebuild coined is in this namespace
-(<code>{e(onto.prefix)}:</code>) and linked, where one fits, to schema.org, FOAF or RELATIONSHIP. The project, its rulebook and its tests are at
-<a href="https://github.com/EffortlessAPI/effortless-rulebooks/tree/main/rulebook-examples/talismans-southpark-ontology">github.com/EffortlessAPI/effortless-rulebooks</a>.</p>
+<p>{f'It began as a rebuild of the explainer that goes with <a href="{e(source)}">this article</a>' + (f' by {e(author)}' if author else '') + ', and is not the author’s own file. ' if source else ''}Every
+term is in this namespace (<code>{e(onto.prefix)}:</code>) and linked, where one fits, to schema.org, FOAF or RELATIONSHIP. The project, its rulebook and its tests are at
+<a href="https://github.com/EffortlessAPI/talismans-towns">github.com/EffortlessAPI/talismans-towns</a>.</p>
 <h2>Classes</h2>
 {''.join(classes)}
 <h2>Properties</h2>

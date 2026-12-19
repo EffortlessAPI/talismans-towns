@@ -64,9 +64,9 @@ test('every kind of axiom and every outside vocabulary the rulebook has is in th
   for (const link of rows('VocabularyLinks').filter((l) => l.Relation !== 'is')) {
     assert.ok(readme.includes(`\`${link.Vocabulary}:${link.LocalName}\``), `the README does not list the link to ${link.Vocabulary}:${link.LocalName}`);
   }
-  // Her terms: the ones written under her IRI.
-  const [, herTerms] = said(/Those (\w+) terms are written here under her namespace/, 'how many terms keep her IRI');
-  assert.equal(number(herTerms), rows('VocabularyLinks').filter((l) => l.Relation === 'is').length);
+  // Every term is in this ontology's own namespace: version 1 says of no term that it IS an outside one.
+  assert.equal(rows('VocabularyLinks').filter((l) => l.Relation === 'is').length, 0);
+  assert.ok(readme.includes("Every term is in this ontology's own namespace"), 'the pages say so');
 });
 
 test('how the model works: each table\'s rows', () => {
@@ -98,7 +98,7 @@ test('the rounds, and what a new name adds, are the rulebook\'s and the generato
   const individuals = rows('Things').filter((t) => t.Kind === 'individual').length;
   assert.deepEqual([number(cast), Number(statements), Number(firings), ORDINALS.indexOf(which)], [individuals, rows('Statements').length, rows('Firings').length, individuals + 1]);
   // One more individual, through the app's own generator, on a copy of the committed rulebook.
-  const copy = path.join(tempDir('southpark-readme-'), 'effortless-rulebook.json');
+  const copy = path.join(tempDir('towns-readme-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), copy);
   const ws = new Workspace(copy);
   const before = { s: ws.rows('Statements').length, f: ws.rows('Firings').length };

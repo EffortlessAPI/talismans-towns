@@ -1,0 +1,114 @@
+[
+  {
+    "scenario_pick_id": "basic-town:isParentOf",
+    "pick_kind": "relationship",
+    "pick": "isParentOf",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:isParentOf"
+  },
+  {
+    "scenario_pick_id": "basic-town:isChildOf",
+    "pick_kind": "relationship",
+    "pick": "isChildOf",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:isChildOf"
+  },
+  {
+    "scenario_pick_id": "basic-town:isSpouseOf",
+    "pick_kind": "relationship",
+    "pick": "isSpouseOf",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:isSpouseOf"
+  },
+  {
+    "scenario_pick_id": "basic-town:isFriendOf",
+    "pick_kind": "relationship",
+    "pick": "isFriendOf",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:isFriendOf"
+  },
+  {
+    "scenario_pick_id": "basic-town:attends",
+    "pick_kind": "relationship",
+    "pick": "attends",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:attends"
+  },
+  {
+    "scenario_pick_id": "basic-town:hasAge",
+    "pick_kind": "relationship",
+    "pick": "hasAge",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:hasAge"
+  },
+  {
+    "scenario_pick_id": "basic-town:hasGradeLevel",
+    "pick_kind": "relationship",
+    "pick": "hasGradeLevel",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:hasGradeLevel"
+  },
+  {
+    "scenario_pick_id": "basic-town:hasRole",
+    "pick_kind": "relationship",
+    "pick": "hasRole",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:hasRole"
+  },
+  {
+    "scenario_pick_id": "basic-town:isGrandparentOf",
+    "pick_kind": "relationship",
+    "pick": "isGrandparentOf",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:isGrandparentOf"
+  },
+  {
+    "scenario_pick_id": "basic-town:isA",
+    "pick_kind": "relationship",
+    "pick": "isA",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:isA"
+  },
+  {
+    "scenario_pick_id": "basic-town:isAncestorOf",
+    "pick_kind": "relationship",
+    "pick": "isAncestorOf",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:isAncestorOf"
+  },
+  {
+    "scenario_pick_id": "basic-town:inverse",
+    "pick_kind": "rule",
+    "pick": "inverse",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:inverse"
+  },
+  {
+    "scenario_pick_id": "basic-town:symmetric",
+    "pick_kind": "rule",
+    "pick": "symmetric",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:symmetric"
+  },
+  {
+    "scenario_pick_id": "basic-town:domain",
+    "pick_kind": "rule",
+    "pick": "domain",
+    "is_on": true,
+    "scenario": "basic-town",
+    "name": "basic-town:domain"
+  }
+]

@@ -2,154 +2,393 @@
   "format": "effortless-town/1",
   "id": "ascii-town",
   "name": "ASCII Town",
-  "description": "A little town drawn entirely in keyboard characters: three generations of the Dash family, their neighbours, a school big enough for the bus, and a library people borrow from.",
+  "description": "A little town where everybody and everything is named for a keyboard symbol, drawn in coloured typewriter characters: Tilde and the Ampersands' family, their neighbours Percent and Plus, the librarian Asterisk, a school (Hash Elementary) big enough for the bus, and a library (Bracket Library) people borrow from.",
   "source": "The town, its people, its places and its pictures are invented for this project; nothing is taken from any other work.",
-
   "classes": [
-    { "id": "Librarian", "label": "Librarian" },
-    { "id": "Library", "label": "Library" }
+    {
+      "id": "Librarian",
+      "label": "Librarian"
+    },
+    {
+      "id": "Library",
+      "label": "Library"
+    }
   ],
   "properties": [
-    { "id": "borrowsFrom", "label": "borrows from", "kind": "link" }
+    {
+      "id": "borrowsFrom",
+      "label": "borrows from",
+      "kind": "link"
+    }
   ],
-
   "individuals": [
-    { "id": "EmDash", "label": "Em", "name": "Em Dash", "portrait": { "ascii": [
-      "   (@)   ",
-      " .~~~~~. ",
-      " |(o-o)| ",
-      " | '~' | ",
-      "  \\___/  "
-    ] } },
-    { "id": "NedDash", "label": "Ned", "name": "Ned Dash", "portrait": { "ascii": [
-      " ./////. ",
-      " | o o | ",
-      " |  >  | ",
-      " | === | ",
-      "  \\___/  "
-    ] } },
-    { "id": "TillyDash", "label": "Tilly", "name": "Tilly Dash", "portrait": { "ascii": [
-      " ,~~~~~, ",
-      " { o o } ",
-      " {  ^  } ",
-      " { \\_/ } ",
-      " ~'---'~ "
-    ] } },
-    { "id": "DotDash", "label": "Dot", "name": "Dot Dash", "portrait": { "ascii": [
-      "  .---.  ",
-      "o( o.o )o",
-      "  \\ v /  ",
-      "   '-'   "
-    ] } },
-    { "id": "PipDash", "label": "Pip", "name": "Pip Dash", "portrait": { "ascii": [
-      "   \\|/   ",
-      "  .---.  ",
-      " ( O.O ) ",
-      "  \\_o_/  "
-    ] } },
-    { "id": "CaraCaret", "label": "Cara", "name": "Cara Caret", "portrait": { "ascii": [
-      "  /^^^\\  ",
-      " /#####\\ ",
-      " | ^ ^ | ",
-      " |  u  | ",
-      "  \\___/  "
-    ] } },
-    { "id": "KitCaret", "label": "Kit", "name": "Kit Caret", "portrait": { "ascii": [
-      "  _____  ",
-      " [_____]>",
-      " ( ^.^ ) ",
-      "  '-u-'  "
-    ] } },
-    { "id": "OtisRisk", "label": "Otis", "name": "Otis Risk", "portrait": { "ascii": [
-      " .mmmmm. ",
-      " |[]-[]| ",
-      " |  >  | ",
-      " | '-' | ",
-      "  \\_=_/  "
-    ] } },
-    { "id": "SevenBitElementary", "label": "7-Bit Elementary", "name": "Seven-Bit Elementary", "portrait": { "ascii": [
-      "    |>   ",
-      " ___|___ ",
-      "/ 7-BIT \\",
-      "|[] _ []|",
-      "|__|_|__|"
-    ] } },
-    { "id": "MarginLibrary", "label": "Margin Library", "name": "Margin Library", "portrait": { "ascii": [
-      " /^^^^^\\ ",
-      "/_BOOKS_\\",
-      " | | | | ",
-      " | | | | ",
-      "[=======]"
-    ] } }
+    {
+      "id": "Tilde",
+      "label": "Tilde",
+      "name": "Tilde",
+      "portrait": {
+        "ascii": [
+          "   (@)   ",
+          " .~~~~~. ",
+          " |(o-o)| ",
+          " | '~' | ",
+          "  \\___/  "
+        ],
+        "color": "#ff6b6b"
+      }
+    },
+    {
+      "id": "Ampersand",
+      "label": "Ampersand",
+      "name": "Ampersand",
+      "portrait": {
+        "ascii": [
+          " ./////. ",
+          " | o o | ",
+          " |  >  | ",
+          " | === | ",
+          "  \\___/  "
+        ],
+        "color": "#ffa94d"
+      }
+    },
+    {
+      "id": "Dollar",
+      "label": "Dollar",
+      "name": "Dollar",
+      "portrait": {
+        "ascii": [
+          " ,~~~~~, ",
+          " { o o } ",
+          " {  ^  } ",
+          " { \\_/ } ",
+          " ~'---'~ "
+        ],
+        "color": "#ffd43b"
+      }
+    },
+    {
+      "id": "Caret",
+      "label": "Caret",
+      "name": "Caret",
+      "portrait": {
+        "ascii": [
+          "  .---.  ",
+          "o( o.o )o",
+          "  \\ v /  ",
+          "   '-'   "
+        ],
+        "color": "#8ce99a"
+      }
+    },
+    {
+      "id": "Bang",
+      "label": "Bang",
+      "name": "Bang",
+      "portrait": {
+        "ascii": [
+          "   \\|/   ",
+          "  .---.  ",
+          " ( O.O ) ",
+          "  \\_o_/  "
+        ],
+        "color": "#38d9a9"
+      }
+    },
+    {
+      "id": "Percent",
+      "label": "Percent",
+      "name": "Percent",
+      "portrait": {
+        "ascii": [
+          "  /^^^\\  ",
+          " /#####\\ ",
+          " | ^ ^ | ",
+          " |  u  | ",
+          "  \\___/  "
+        ],
+        "color": "#66d9e8"
+      }
+    },
+    {
+      "id": "Plus",
+      "label": "Plus",
+      "name": "Plus",
+      "portrait": {
+        "ascii": [
+          "  _____  ",
+          " [_____]>",
+          " ( ^.^ ) ",
+          "  '-u-'  "
+        ],
+        "color": "#74c0fc"
+      }
+    },
+    {
+      "id": "Asterisk",
+      "label": "Asterisk",
+      "name": "Asterisk",
+      "portrait": {
+        "ascii": [
+          " .mmmmm. ",
+          " |[]-[]| ",
+          " |  >  | ",
+          " | '-' | ",
+          "  \\_=_/  "
+        ],
+        "color": "#b197fc"
+      }
+    },
+    {
+      "id": "HashElementary",
+      "label": "Hash Elementary",
+      "name": "Hash Elementary",
+      "portrait": {
+        "ascii": [
+          "    |>   ",
+          " ___|___ ",
+          "/ 7-BIT \\",
+          "|[] _ []|",
+          "|__|_|__|"
+        ],
+        "color": "#ffe066"
+      }
+    },
+    {
+      "id": "BracketLibrary",
+      "label": "Bracket Library",
+      "name": "Bracket Library",
+      "portrait": {
+        "ascii": [
+          " /^^^^^\\ ",
+          "/_BOOKS_\\",
+          " | | | | ",
+          " | | | | ",
+          "[=======]"
+        ],
+        "color": "#96f2d7"
+      }
+    }
   ],
-
   "portraits": [
-    { "id": "GusTilde", "name": "Gus Tilde", "portrait": { "ascii": [
-      "  .---.  ",
-      " / ~ ~ \\ ",
-      "(|-O-O-|)",
-      " | {~} | ",
-      "  \\WWW/  "
-    ] } },
-    { "id": "AstaRisk", "name": "Asta Risk", "portrait": { "ascii": [
-      " ******* ",
-      "*( o.o )*",
-      "  \\_w_/  "
-    ] } },
-    { "id": "PollyPipe", "name": "Polly Pipe", "portrait": { "ascii": [
-      "| .---. |",
-      "|( o.o )|",
-      "   \\-/   "
-    ] } },
-    { "id": "ConnieComma", "name": "Connie Comma", "portrait": { "ascii": [
-      " ,,,,,,, ",
-      " , o o , ",
-      " ,  -  , ",
-      " , \\_/ , ",
-      "  '---'  "
-    ] } }
+    {
+      "id": "Pipe",
+      "name": "Pipe",
+      "portrait": {
+        "ascii": [
+          "  .---.  ",
+          " / ~ ~ \\ ",
+          "(|-O-O-|)",
+          " | {~} | ",
+          "  \\WWW/  "
+        ],
+        "color": "#f783ac"
+      }
+    },
+    {
+      "id": "Comma",
+      "name": "Comma",
+      "portrait": {
+        "ascii": [
+          " ******* ",
+          "*( o.o )*",
+          "  \\_w_/  "
+        ],
+        "color": "#e599f7"
+      }
+    },
+    {
+      "id": "Semicolon",
+      "name": "Semicolon",
+      "portrait": {
+        "ascii": [
+          "| .---. |",
+          "|( o.o )|",
+          "   \\-/   "
+        ],
+        "color": "#dee2e6"
+      }
+    },
+    {
+      "id": "Backtick",
+      "name": "Backtick",
+      "portrait": {
+        "ascii": [
+          " ,,,,,,, ",
+          " , o o , ",
+          " ,  -  , ",
+          " , \\_/ , ",
+          "  '---'  "
+        ],
+        "color": "#a9e34b"
+      }
+    }
   ],
-
   "facts": [
-    ["OtisRisk", "isA", "Person"],
-    ["OtisRisk", "isA", "Librarian"],
-    ["MarginLibrary", "isA", "Library"],
-
-    ["EmDash", "isParentOf", "NedDash"],
-    ["NedDash", "isParentOf", "DotDash"],
-    ["NedDash", "isParentOf", "PipDash"],
-    ["TillyDash", "isParentOf", "DotDash"],
-    ["TillyDash", "isParentOf", "PipDash"],
-    ["KitCaret", "isChildOf", "CaraCaret"],
-
-    ["NedDash", "isSpouseOf", "TillyDash"],
-    ["DotDash", "isFriendOf", "KitCaret"],
-    ["DotDash", "isSiblingOf", "PipDash"],
-
-    ["DotDash", "attends", "SevenBitElementary"],
-    ["PipDash", "attends", "SevenBitElementary"],
-    ["KitCaret", "attends", "SevenBitElementary"],
-
-    ["DotDash", "hasGradeLevel", 4],
-    ["PipDash", "hasGradeLevel", 2],
-    ["KitCaret", "hasGradeLevel", 4],
-    ["DotDash", "hasRole", "Hall Monitor"],
-
-    ["PipDash", "hasFavoriteColor", "orange"],
-    ["KitCaret", "hasFavoriteColor", "teal"],
-    ["PipDash", "isJuggler", true],
-
-    ["NedDash", "hasAddress", "45 Hyphen St"],
-    ["EmDash", "hasAddress", "7 Bit Row"],
-    ["CaraCaret", "hasAddress", "94 Caret Ct"],
-    ["OtisRisk", "hasAddress", "32 Space Ave"],
-
-    ["DotDash", "borrowsFrom", "MarginLibrary"],
-    ["KitCaret", "borrowsFrom", "MarginLibrary"],
-    ["EmDash", "borrowsFrom", "MarginLibrary"]
+    [
+      "Asterisk",
+      "isA",
+      "Person"
+    ],
+    [
+      "Asterisk",
+      "isA",
+      "Librarian"
+    ],
+    [
+      "BracketLibrary",
+      "isA",
+      "Library"
+    ],
+    [
+      "Tilde",
+      "isParentOf",
+      "Ampersand"
+    ],
+    [
+      "Ampersand",
+      "isParentOf",
+      "Caret"
+    ],
+    [
+      "Ampersand",
+      "isParentOf",
+      "Bang"
+    ],
+    [
+      "Dollar",
+      "isParentOf",
+      "Caret"
+    ],
+    [
+      "Dollar",
+      "isParentOf",
+      "Bang"
+    ],
+    [
+      "Plus",
+      "isChildOf",
+      "Percent"
+    ],
+    [
+      "Ampersand",
+      "isSpouseOf",
+      "Dollar"
+    ],
+    [
+      "Caret",
+      "isFriendOf",
+      "Plus"
+    ],
+    [
+      "Caret",
+      "isSiblingOf",
+      "Bang"
+    ],
+    [
+      "Caret",
+      "attends",
+      "HashElementary"
+    ],
+    [
+      "Bang",
+      "attends",
+      "HashElementary"
+    ],
+    [
+      "Plus",
+      "attends",
+      "HashElementary"
+    ],
+    [
+      "Caret",
+      "hasGradeLevel",
+      4
+    ],
+    [
+      "Bang",
+      "hasGradeLevel",
+      2
+    ],
+    [
+      "Plus",
+      "hasGradeLevel",
+      4
+    ],
+    [
+      "Caret",
+      "hasRole",
+      "Hall Monitor"
+    ],
+    [
+      "Bang",
+      "hasFavoriteColor",
+      "orange"
+    ],
+    [
+      "Plus",
+      "hasFavoriteColor",
+      "teal"
+    ],
+    [
+      "Bang",
+      "isJuggler",
+      true
+    ],
+    [
+      "Ampersand",
+      "hasAddress",
+      "45 Hyphen St"
+    ],
+    [
+      "Tilde",
+      "hasAddress",
+      "7 Bit Row"
+    ],
+    [
+      "Percent",
+      "hasAddress",
+      "94 Caret Ct"
+    ],
+    [
+      "Asterisk",
+      "hasAddress",
+      "32 Space Ave"
+    ],
+    [
+      "Caret",
+      "borrowsFrom",
+      "BracketLibrary"
+    ],
+    [
+      "Plus",
+      "borrowsFrom",
+      "BracketLibrary"
+    ],
+    [
+      "Tilde",
+      "borrowsFrom",
+      "BracketLibrary"
+    ]
   ],
-
-  "rules":    { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
-  "uses":     { "isSiblingOf": true, "hasAddress": true, "hasFavoriteColor": true, "isGrandparentOf": true, "isAncestorOf": true },
-  "settings": { "BigSchoolMinSize": 3 }
+  "rules": {
+    "inverse": true,
+    "symmetric": true,
+    "chain": true,
+    "domain": true,
+    "disjoint": true,
+    "subproperty": true,
+    "transitive": true,
+    "subclass": true
+  },
+  "uses": {
+    "isSiblingOf": true,
+    "hasAddress": true,
+    "hasFavoriteColor": true,
+    "isGrandparentOf": true,
+    "isAncestorOf": true
+  },
+  "settings": {
+    "BigSchoolMinSize": 3
+  }
 }

@@ -1,8 +1,5 @@
 {
-  "ran": true,
-  "reasoner": "HermiT (ROBOT)",
-  "owl2dl": true,
-  "dlViolations": [],
-  "consistent": true,
-  "unsatisfiable": []
+  "ran": false,
+  "reason": "reason ran out of memory (ROBOT_JAVA_ARGS=-Xmx<n>G gives HermiT more heap, up to what the machine has)",
+  "owl2dl": true
 }

@@ -1,0 +1,1778 @@
+{
+  "generator": "rulebook-to-owl",
+  "ontology": {
+    "iri": "https://example.org/effortless-towns-with-a-rulebook-underneath",
+    "versionIri": null,
+    "namespace": "https://example.org/effortless-towns-with-a-rulebook-underneath#",
+    "dataNamespace": "https://example.org/effortless-towns-with-a-rulebook-underneath#",
+    "prefix": "effortless-towns-with-a-rulebook-underneath",
+    "placeholder": true
+  },
+  "prefixes": {
+    "effortless-towns-with-a-rulebook-underneath": "https://example.org/effortless-towns-with-a-rulebook-underneath#",
+    "effortless-towns-with-a-rulebook-underneath-shapes": "https://example.org/effortless-towns-with-a-rulebook-underneath/shapes#",
+    "erb": "https://effortlessapi.com/ns/erb#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "dcterms": "http://purl.org/dc/terms/"
+  },
+  "keyProperty": "https://effortlessapi.com/ns/erb#key",
+  "derivedProperty": "https://effortlessapi.com/ns/erb#derived",
+  "tables": {
+    "Individuals": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#Individuals",
+      "keyField": "IndividualId",
+      "fields": {
+        "IndividualId": "https://example.org/effortless-towns-with-a-rulebook-underneath#individualId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Label": "https://example.org/effortless-towns-with-a-rulebook-underneath#label",
+        "IsStatedBandstand": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedBandstand",
+        "IsStatedBuilding": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedBuilding",
+        "IsStatedPerson": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedPerson",
+        "IsStatedSchool": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedSchool",
+        "IsStatedStudent": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedStudent",
+        "IsStatedTeacher": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedTeacher",
+        "SeeAlso": "https://example.org/effortless-towns-with-a-rulebook-underneath#seeAlso",
+        "HasAddress": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasAddress",
+        "HasFavoriteColor": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasFavoriteColor",
+        "HasGradeLevel": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasGradeLevel",
+        "HasRole": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasRole",
+        "IsJuggler": "https://example.org/effortless-towns-with-a-rulebook-underneath#isJuggler",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "IsBandstand": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBandstand",
+        "AttendsAsObjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsAsObjectCount",
+        "DomainRangeIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#domainRangeIsOn",
+        "IsSchoolByDomain": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSchoolByDomain",
+        "IsSchool": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSchool",
+        "AttendsAsSubjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsAsSubjectCount",
+        "IsStudentByDomain": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStudentByDomain",
+        "IsStudent": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStudent",
+        "BigSchoolMinSize": "https://example.org/effortless-towns-with-a-rulebook-underneath#bigSchoolMinSize",
+        "BigSchoolCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#bigSchoolCount",
+        "IsBigSchool": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBigSchool",
+        "BigSchoolStudentCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#bigSchoolStudentCount",
+        "IsBigSchoolStudent": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBigSchoolStudent",
+        "SubclassIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#subclassIsOn",
+        "IsBuildingBySubclass": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBuildingBySubclass",
+        "IsBuilding": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBuilding",
+        "EmptyBuildingCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#emptyBuildingCount",
+        "IsEmptyBuilding": "https://example.org/effortless-towns-with-a-rulebook-underneath#isEmptyBuilding",
+        "IsSiblingOfAsSubjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfAsSubjectCount",
+        "IsPersonByDomain": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonByDomain",
+        "IsPersonBySubclass": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonBySubclass",
+        "IsPerson": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPerson",
+        "IsTeacher": "https://example.org/effortless-towns-with-a-rulebook-underneath#isTeacher",
+        "IsBandstandConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBandstandConcluded",
+        "IsBuildingConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isBuildingConcluded",
+        "IsPersonConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonConcluded",
+        "IsSchoolConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSchoolConcluded",
+        "IsStudentConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStudentConcluded",
+        "IsTeacherConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isTeacherConcluded",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "IsParentOfLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#IsParentOfLinks",
+      "keyField": "IsParentOfLinksId",
+      "fields": {
+        "IsParentOfLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfLinksId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
+        "IsStatedAsInverse": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStatedAsInverse",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "IsChildOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isChildOfIsIn",
+        "IsParentOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfIsIn",
+        "InverseIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#inverseIsOn",
+        "IsChildOfHoldsReversed": "https://example.org/effortless-towns-with-a-rulebook-underneath#isChildOfHoldsReversed",
+        "IsParentOfHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfHolds",
+        "IsAncestorOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfIsIn",
+        "SubpropertyIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#subpropertyIsOn",
+        "IsAncestorOfHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfHolds",
+        "PairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#pairKey",
+        "ReversePairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#reversePairKey",
+        "IsChildOfIsConcludedReversed": "https://example.org/effortless-towns-with-a-rulebook-underneath#isChildOfIsConcludedReversed",
+        "IsParentOfIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfIsConcluded",
+        "IsParentOfMeetsIsSpouseOfCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfMeetsIsSpouseOfCount",
+        "DisjointIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#disjointIsOn",
+        "IsParentOfClashesIsSpouseOf": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfClashesIsSpouseOf",
+        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
+        "IsChildOfIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isChildOfIsStatedAndIn",
+        "IsParentOfIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "ContradictionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#contradictionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "AttendsLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#AttendsLinks",
+      "keyField": "AttendsLinksId",
+      "fields": {
+        "AttendsLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsLinksId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "AttendsIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsIsIn",
+        "AttendsHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsHolds",
+        "SubjectIsStudent": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectIsStudent",
+        "ObjectIsBigSchool": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectIsBigSchool",
+        "AttendsIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
+        "AttendsIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "IsFriendOfLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#IsFriendOfLinks",
+      "keyField": "IsFriendOfLinksId",
+      "fields": {
+        "IsFriendOfLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfLinksId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "IsFriendOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfIsIn",
+        "IsFriendOfStatedHere": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfStatedHere",
+        "SymmetricIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#symmetricIsOn",
+        "IsFriendOfHoldsReversed": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfHoldsReversed",
+        "PairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#pairKey",
+        "ReversePairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#reversePairKey",
+        "IsFriendOfFromIsFriendOfLinksReversedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfFromIsFriendOfLinksReversedCount",
+        "IsFriendOfHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfHolds",
+        "IsFriendOfIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
+        "IsFriendOfIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "IsSpouseOfLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#IsSpouseOfLinks",
+      "keyField": "IsSpouseOfLinksId",
+      "fields": {
+        "IsSpouseOfLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfLinksId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "IsSpouseOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfIsIn",
+        "IsSpouseOfStatedHere": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfStatedHere",
+        "SymmetricIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#symmetricIsOn",
+        "IsSpouseOfHoldsReversed": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfHoldsReversed",
+        "PairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#pairKey",
+        "ReversePairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#reversePairKey",
+        "IsSpouseOfFromIsSpouseOfLinksReversedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfFromIsSpouseOfLinksReversedCount",
+        "IsSpouseOfHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfHolds",
+        "IsSpouseOfIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
+        "IsSpouseOfIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "IsGrandparentOfLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#IsGrandparentOfLinks",
+      "keyField": "IsGrandparentOfLinksId",
+      "fields": {
+        "IsGrandparentOfLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfLinksId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "IsGrandparentOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfIsIn",
+        "IsGrandparentOfStatedHere": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfStatedHere",
+        "PairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#pairKey",
+        "ReversePairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#reversePairKey",
+        "IsGrandparentOfFromIsGrandparentOfPathsCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfFromIsGrandparentOfPathsCount",
+        "IsGrandparentOfHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfHolds",
+        "IsGrandparentOfIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
+        "IsGrandparentOfIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "IsSiblingOfLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#IsSiblingOfLinks",
+      "keyField": "IsSiblingOfLinksId",
+      "fields": {
+        "IsSiblingOfLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfLinksId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "IsSiblingOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfIsIn",
+        "IsSiblingOfStatedHere": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfStatedHere",
+        "SymmetricIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#symmetricIsOn",
+        "IsSiblingOfHoldsReversed": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfHoldsReversed",
+        "PairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#pairKey",
+        "ReversePairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#reversePairKey",
+        "IsSiblingOfFromIsSiblingOfLinksReversedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfFromIsSiblingOfLinksReversedCount",
+        "IsSiblingOfHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfHolds",
+        "IsSiblingOfIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
+        "IsSiblingOfIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "IsAncestorOfLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#IsAncestorOfLinks",
+      "keyField": "IsAncestorOfLinksId",
+      "fields": {
+        "IsAncestorOfLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfLinksId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "IsAncestorOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfIsIn",
+        "IsAncestorOfStatedHere": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfStatedHere",
+        "PairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#pairKey",
+        "ReversePairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#reversePairKey",
+        "IsAncestorOfFromIsParentOfLinksCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfFromIsParentOfLinksCount",
+        "HoldsDirectly": "https://example.org/effortless-towns-with-a-rulebook-underneath#holdsDirectly",
+        "IsAncestorOfClosure": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfClosure",
+        "IsAncestorOfReachCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfReachCount",
+        "TransitiveIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#transitiveIsOn",
+        "IsAncestorOfHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfHolds",
+        "IsAncestorOfIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
+        "IsAncestorOfIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "IsClassmateOfLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#IsClassmateOfLinks",
+      "keyField": "IsClassmateOfLinksId",
+      "fields": {
+        "IsClassmateOfLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClassmateOfLinksId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "IsClassmateOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClassmateOfIsIn",
+        "IsClassmateOfStatedHere": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClassmateOfStatedHere",
+        "SymmetricIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#symmetricIsOn",
+        "IsClassmateOfHoldsReversed": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClassmateOfHoldsReversed",
+        "PairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#pairKey",
+        "ReversePairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#reversePairKey",
+        "IsClassmateOfFromIsClassmateOfLinksReversedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClassmateOfFromIsClassmateOfLinksReversedCount",
+        "IsClassmateOfHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClassmateOfHolds",
+        "IsClassmateOfIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClassmateOfIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
+        "IsClassmateOfIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClassmateOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "PlaysAtLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#PlaysAtLinks",
+      "keyField": "PlaysAtLinksId",
+      "fields": {
+        "PlaysAtLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#playsAtLinksId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "PlaysAtIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#playsAtIsIn",
+        "PlaysAtHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#playsAtHolds",
+        "PlaysAtIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#playsAtIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
+        "PlaysAtIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#playsAtIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "TeachesLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#TeachesLinks",
+      "keyField": "TeachesLinksId",
+      "fields": {
+        "TeachesLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#teachesLinksId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "TeachesIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#teachesIsIn",
+        "TeachesHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#teachesHolds",
+        "TeachesIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#teachesIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
+        "TeachesIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#teachesIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "ERBTables": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#ERBTables",
+      "keyField": "ERBTableId",
+      "fields": {
+        "ERBTableId": "https://example.org/effortless-towns-with-a-rulebook-underneath#eRBTableId",
+        "TableName": "https://example.org/effortless-towns-with-a-rulebook-underneath#tableName",
+        "OntologyRole": "https://example.org/effortless-towns-with-a-rulebook-underneath#ontologyRole",
+        "OntologyLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#ontologyLabel",
+        "RdfsLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#rdfsLabel",
+        "SubjectField": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectField",
+        "ObjectField": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectField",
+        "ValueField": "https://example.org/effortless-towns-with-a-rulebook-underneath#valueField",
+        "StatedField": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedField",
+        "InverseLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#inverseLabel",
+        "InverseRdfsLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#inverseRdfsLabel",
+        "InverseStatedField": "https://example.org/effortless-towns-with-a-rulebook-underneath#inverseStatedField",
+        "IsSymmetric": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSymmetric",
+        "IsTransitive": "https://example.org/effortless-towns-with-a-rulebook-underneath#isTransitive",
+        "IsFunctional": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFunctional",
+        "IsIrreflexive": "https://example.org/effortless-towns-with-a-rulebook-underneath#isIrreflexive",
+        "IsAsymmetric": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAsymmetric",
+        "SubPropertyOf": "https://example.org/effortless-towns-with-a-rulebook-underneath#subPropertyOf",
+        "DisjointWith": "https://example.org/effortless-towns-with-a-rulebook-underneath#disjointWith",
+        "ChainOf": "https://example.org/effortless-towns-with-a-rulebook-underneath#chainOf",
+        "DomainClass": "https://example.org/effortless-towns-with-a-rulebook-underneath#domainClass",
+        "RangeClass": "https://example.org/effortless-towns-with-a-rulebook-underneath#rangeClass"
+      }
+    },
+    "ERBFields": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#ERBFields",
+      "keyField": "ERBFieldId",
+      "fields": {
+        "ERBFieldId": "https://example.org/effortless-towns-with-a-rulebook-underneath#eRBFieldId",
+        "ERBTable": "https://example.org/effortless-towns-with-a-rulebook-underneath#eRBTable",
+        "FieldName": "https://example.org/effortless-towns-with-a-rulebook-underneath#fieldName",
+        "OntologyRole": "https://example.org/effortless-towns-with-a-rulebook-underneath#ontologyRole",
+        "OntologyLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#ontologyLabel",
+        "TypeOf": "https://example.org/effortless-towns-with-a-rulebook-underneath#typeOf",
+        "RdfsLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#rdfsLabel",
+        "DisjointClasses": "https://example.org/effortless-towns-with-a-rulebook-underneath#disjointClasses",
+        "RowsAreDistinct": "https://example.org/effortless-towns-with-a-rulebook-underneath#rowsAreDistinct",
+        "IsFunctional": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFunctional",
+        "IsSymmetric": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSymmetric",
+        "IsTransitive": "https://example.org/effortless-towns-with-a-rulebook-underneath#isTransitive",
+        "IsIrreflexive": "https://example.org/effortless-towns-with-a-rulebook-underneath#isIrreflexive",
+        "IsAsymmetric": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAsymmetric",
+        "SubPropertyOf": "https://example.org/effortless-towns-with-a-rulebook-underneath#subPropertyOf",
+        "DisjointWith": "https://example.org/effortless-towns-with-a-rulebook-underneath#disjointWith",
+        "DomainClass": "https://example.org/effortless-towns-with-a-rulebook-underneath#domainClass",
+        "RangeClass": "https://example.org/effortless-towns-with-a-rulebook-underneath#rangeClass",
+        "IntersectionOf": "https://example.org/effortless-towns-with-a-rulebook-underneath#intersectionOf",
+        "OnProperty": "https://example.org/effortless-towns-with-a-rulebook-underneath#onProperty",
+        "OnInverse": "https://example.org/effortless-towns-with-a-rulebook-underneath#onInverse",
+        "HasValue": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasValue",
+        "SomeValuesFrom": "https://example.org/effortless-towns-with-a-rulebook-underneath#someValuesFrom",
+        "MinCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#minCount",
+        "OnClass": "https://example.org/effortless-towns-with-a-rulebook-underneath#onClass"
+      }
+    },
+    "ERBOntologyAxioms": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#ERBOntologyAxioms",
+      "keyField": "ERBOntologyAxiomId",
+      "fields": {
+        "ERBOntologyAxiomId": "https://example.org/effortless-towns-with-a-rulebook-underneath#eRBOntologyAxiomId",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject_ERBOntologyAxioms",
+        "Predicate": "https://example.org/effortless-towns-with-a-rulebook-underneath#predicate",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object_ERBOntologyAxioms",
+        "ObjectIsLiteral": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectIsLiteral",
+        "Datatype": "https://example.org/effortless-towns-with-a-rulebook-underneath#datatype",
+        "Turtle": "https://example.org/effortless-towns-with-a-rulebook-underneath#turtle"
+      }
+    },
+    "Vocabularies": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#Vocabularies",
+      "keyField": "VocabularyId",
+      "fields": {
+        "VocabularyId": "https://example.org/effortless-towns-with-a-rulebook-underneath#vocabularyId",
+        "Label": "https://example.org/effortless-towns-with-a-rulebook-underneath#label",
+        "Namespace": "https://example.org/effortless-towns-with-a-rulebook-underneath#namespace"
+      }
+    },
+    "VocabularyLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#VocabularyLinks",
+      "keyField": "VocabularyLinkId",
+      "fields": {
+        "VocabularyLinkId": "https://example.org/effortless-towns-with-a-rulebook-underneath#vocabularyLinkId",
+        "Thing": "https://example.org/effortless-towns-with-a-rulebook-underneath#thing",
+        "Property": "https://example.org/effortless-towns-with-a-rulebook-underneath#property",
+        "Relation": "https://example.org/effortless-towns-with-a-rulebook-underneath#relation",
+        "Vocabulary": "https://example.org/effortless-towns-with-a-rulebook-underneath#vocabulary",
+        "LocalName": "https://example.org/effortless-towns-with-a-rulebook-underneath#localName",
+        "OutsideLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#outsideLabel"
+      }
+    },
+    "Reasoning": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#Reasoning",
+      "keyField": "ReasoningId",
+      "fields": {
+        "ReasoningId": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoningId",
+        "InverseIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#inverseIsOn",
+        "SymmetricIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#symmetricIsOn",
+        "SubpropertyIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#subpropertyIsOn",
+        "ChainIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#chainIsOn",
+        "TransitiveIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#transitiveIsOn",
+        "DomainRangeIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#domainRangeIsOn",
+        "SubclassIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#subclassIsOn",
+        "DisjointIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#disjointIsOn",
+        "AttendsIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsIsIn",
+        "IsAncestorOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfIsIn",
+        "IsChildOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isChildOfIsIn",
+        "IsClassmateOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClassmateOfIsIn",
+        "IsFriendOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfIsIn",
+        "IsGrandparentOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfIsIn",
+        "IsParentOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfIsIn",
+        "IsSiblingOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfIsIn",
+        "IsSpouseOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfIsIn",
+        "PlaysAtIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#playsAtIsIn",
+        "TeachesIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#teachesIsIn",
+        "BigSchoolMinSize": "https://example.org/effortless-towns-with-a-rulebook-underneath#bigSchoolMinSize",
+        "AttendsLinksConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsLinksConclusionCount",
+        "AttendsLinksStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsLinksStatedCount",
+        "IndividualsConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#individualsConclusionCount",
+        "IndividualsStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#individualsStatedCount",
+        "IsAncestorOfLinksConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfLinksConclusionCount",
+        "IsAncestorOfLinksStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isAncestorOfLinksStatedCount",
+        "IsClassmateOfLinksConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClassmateOfLinksConclusionCount",
+        "IsClassmateOfLinksStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClassmateOfLinksStatedCount",
+        "IsFriendOfLinksConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfLinksConclusionCount",
+        "IsFriendOfLinksStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfLinksStatedCount",
+        "IsGrandparentOfLinksConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfLinksConclusionCount",
+        "IsGrandparentOfLinksStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfLinksStatedCount",
+        "IsParentOfLinksConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfLinksConclusionCount",
+        "IsParentOfLinksContradictionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfLinksContradictionCount",
+        "IsParentOfLinksStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfLinksStatedCount",
+        "IsSiblingOfLinksConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfLinksConclusionCount",
+        "IsSiblingOfLinksStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfLinksStatedCount",
+        "IsSpouseOfLinksConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfLinksConclusionCount",
+        "IsSpouseOfLinksStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfLinksStatedCount",
+        "PlaysAtLinksConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#playsAtLinksConclusionCount",
+        "PlaysAtLinksStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#playsAtLinksStatedCount",
+        "TeachesLinksConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#teachesLinksConclusionCount",
+        "TeachesLinksStatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#teachesLinksStatedCount",
+        "CountOfStatedFacts": "https://example.org/effortless-towns-with-a-rulebook-underneath#countOfStatedFacts",
+        "CountOfConclusions": "https://example.org/effortless-towns-with-a-rulebook-underneath#countOfConclusions",
+        "CountOfContradictions": "https://example.org/effortless-towns-with-a-rulebook-underneath#countOfContradictions",
+        "CountOfViolations": "https://example.org/effortless-towns-with-a-rulebook-underneath#countOfViolations",
+        "IsConsistent": "https://example.org/effortless-towns-with-a-rulebook-underneath#isConsistent"
+      }
+    },
+    "IsGrandparentOfPaths": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#IsGrandparentOfPaths",
+      "keyField": "IsGrandparentOfPathsId",
+      "fields": {
+        "IsGrandparentOfPathsId": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfPathsId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Upper": "https://example.org/effortless-towns-with-a-rulebook-underneath#upper",
+        "Lower": "https://example.org/effortless-towns-with-a-rulebook-underneath#lower",
+        "PathStart": "https://example.org/effortless-towns-with-a-rulebook-underneath#pathStart",
+        "Middle": "https://example.org/effortless-towns-with-a-rulebook-underneath#middle",
+        "LowerStart": "https://example.org/effortless-towns-with-a-rulebook-underneath#lowerStart",
+        "PathEnd": "https://example.org/effortless-towns-with-a-rulebook-underneath#pathEnd",
+        "UpperHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#upperHolds",
+        "LowerHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#lowerHolds",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "Meets": "https://example.org/effortless-towns-with-a-rulebook-underneath#meets",
+        "ChainIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#chainIsOn",
+        "Holds": "https://example.org/effortless-towns-with-a-rulebook-underneath#holds",
+        "IsGrandparentOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfIsIn",
+        "IsGrandparentOfHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#isGrandparentOfHolds",
+        "PairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#pairKey",
+        "ReversePairKey": "https://example.org/effortless-towns-with-a-rulebook-underneath#reversePairKey",
+        "PathStartLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#pathStartLabel",
+        "MiddleLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#middleLabel",
+        "PathEndLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#pathEndLabel"
+      }
+    },
+    "ERBFactSources": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#ERBFactSources",
+      "keyField": "ERBFactSourceId",
+      "fields": {
+        "ERBFactSourceId": "https://example.org/effortless-towns-with-a-rulebook-underneath#eRBFactSourceId",
+        "Kind": "https://example.org/effortless-towns-with-a-rulebook-underneath#kind",
+        "Term": "https://example.org/effortless-towns-with-a-rulebook-underneath#term",
+        "Words": "https://example.org/effortless-towns-with-a-rulebook-underneath#words",
+        "TableName": "https://example.org/effortless-towns-with-a-rulebook-underneath#tableName",
+        "SubjectField": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectField",
+        "ObjectField": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectField",
+        "HoldsField": "https://example.org/effortless-towns-with-a-rulebook-underneath#holdsField",
+        "StatedField": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedField",
+        "ConcludedField": "https://example.org/effortless-towns-with-a-rulebook-underneath#concludedField",
+        "Rules": "https://example.org/effortless-towns-with-a-rulebook-underneath#rules"
+      }
+    },
+    "ERBCheckSources": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#ERBCheckSources",
+      "keyField": "ERBCheckSourceId",
+      "fields": {
+        "ERBCheckSourceId": "https://example.org/effortless-towns-with-a-rulebook-underneath#eRBCheckSourceId",
+        "Kind": "https://example.org/effortless-towns-with-a-rulebook-underneath#kind",
+        "Terms": "https://example.org/effortless-towns-with-a-rulebook-underneath#terms",
+        "TableName": "https://example.org/effortless-towns-with-a-rulebook-underneath#tableName",
+        "SubjectField": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectField",
+        "ObjectField": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectField",
+        "FlagField": "https://example.org/effortless-towns-with-a-rulebook-underneath#flagField"
+      }
+    },
+    "ERBReasoningGaps": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#ERBReasoningGaps",
+      "keyField": "ERBReasoningGapId",
+      "fields": {
+        "ERBReasoningGapId": "https://example.org/effortless-towns-with-a-rulebook-underneath#eRBReasoningGapId",
+        "Axiom": "https://example.org/effortless-towns-with-a-rulebook-underneath#axiom",
+        "Why": "https://example.org/effortless-towns-with-a-rulebook-underneath#why"
+      }
+    },
+    "ClassDefinitions": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#ClassDefinitions",
+      "keyField": "ClassDefinitionId",
+      "fields": {
+        "ClassDefinitionId": "https://example.org/effortless-towns-with-a-rulebook-underneath#classDefinitionId",
+        "Label": "https://example.org/effortless-towns-with-a-rulebook-underneath#label",
+        "IntersectionOf": "https://example.org/effortless-towns-with-a-rulebook-underneath#intersectionOf",
+        "OnProperty": "https://example.org/effortless-towns-with-a-rulebook-underneath#onProperty",
+        "OnInverse": "https://example.org/effortless-towns-with-a-rulebook-underneath#onInverse",
+        "HasValue": "https://example.org/effortless-towns-with-a-rulebook-underneath#hasValue",
+        "SomeValuesFrom": "https://example.org/effortless-towns-with-a-rulebook-underneath#someValuesFrom",
+        "MinCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#minCount",
+        "MinCountFrom": "https://example.org/effortless-towns-with-a-rulebook-underneath#minCountFrom",
+        "OnClass": "https://example.org/effortless-towns-with-a-rulebook-underneath#onClass",
+        "MaxCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#maxCount",
+        "IsClosedWorld": "https://example.org/effortless-towns-with-a-rulebook-underneath#isClosedWorld"
+      }
+    }
+  },
+  "junctions": {},
+  "conclusionsFromAbsence": {
+    "derivedFields": 218,
+    "fromAbsence": 117,
+    "neverFromAbsence": 101,
+    "tablesCountedWithoutBeingDeclaredComplete": [
+      "AttendsLinks",
+      "Individuals",
+      "IsAncestorOfLinks",
+      "IsClassmateOfLinks",
+      "IsFriendOfLinks",
+      "IsGrandparentOfLinks",
+      "IsGrandparentOfPaths",
+      "IsParentOfLinks",
+      "IsSiblingOfLinks",
+      "IsSpouseOfLinks",
+      "PlaysAtLinks",
+      "TeachesLinks",
+      "vw_is_ancestor_of_links_closure_where_holds_directly"
+    ],
+    "tablesDeclaredComplete": [],
+    "fields": [
+      {
+        "table": "AttendsLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "AttendsLinks.ObjectLabel",
+          "AttendsLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "AttendsLinks",
+        "field": "ObjectIsBigSchool",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsBigSchool"
+        ]
+      },
+      {
+        "table": "AttendsLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "AttendsLinks",
+        "field": "SubjectIsStudent",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsStudent"
+        ]
+      },
+      {
+        "table": "AttendsLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "AttendsAsObjectCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "AttendsLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Individuals",
+        "field": "AttendsAsSubjectCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "AttendsLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Individuals",
+        "field": "BigSchoolCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "AttendsLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "AttendsLinks.SubjectIsStudent"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "BigSchoolStudentCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "AttendsLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "AttendsLinks.ObjectIsBigSchool"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsBigSchool",
+          "Individuals.IsBigSchoolStudent",
+          "Individuals.IsBuildingConcluded",
+          "Individuals.IsEmptyBuilding",
+          "Individuals.IsPersonConcluded",
+          "Individuals.IsSchoolConcluded",
+          "Individuals.IsStudentConcluded"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "EmptyBuildingCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "AttendsLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Individuals",
+        "field": "IsBigSchool",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.BigSchoolCount",
+          "Individuals.IsSchool"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsBigSchoolStudent",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.BigSchoolStudentCount"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsBuilding",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsBuildingBySubclass"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsBuildingBySubclass",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsSchool"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsBuildingConcluded",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsBuilding"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsEmptyBuilding",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.EmptyBuildingCount",
+          "Individuals.IsBuilding"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsPerson",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsPersonByDomain",
+          "Individuals.IsPersonBySubclass"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsPersonByDomain",
+        "restsOn": [
+          {
+            "kind": "blank",
+            "of": "Individuals.HasAddress"
+          },
+          {
+            "kind": "blank",
+            "of": "Individuals.HasFavoriteColor"
+          }
+        ],
+        "inherits": [
+          "Individuals.IsSiblingOfAsSubjectCount"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsPersonBySubclass",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsStudent"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsPersonConcluded",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsPerson"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsSchool",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsSchoolByDomain"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsSchoolByDomain",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.AttendsAsObjectCount"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsSchoolConcluded",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsSchool"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsSiblingOfAsSubjectCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSiblingOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsSiblingOfLinks.IsSiblingOfHolds"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsStudent",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsStudentByDomain"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsStudentByDomain",
+        "restsOn": [
+          {
+            "kind": "blank",
+            "of": "Individuals.HasGradeLevel"
+          },
+          {
+            "kind": "blank",
+            "of": "Individuals.HasRole"
+          }
+        ],
+        "inherits": [
+          "Individuals.AttendsAsSubjectCount"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsStudentConcluded",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsStudent"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "Name",
+        "restsOn": [
+          {
+            "kind": "blank",
+            "of": "Individuals.Label"
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Individuals",
+        "field": "StatedCount",
+        "restsOn": [
+          {
+            "kind": "blank",
+            "of": "Individuals.HasAddress"
+          },
+          {
+            "kind": "blank",
+            "of": "Individuals.HasFavoriteColor"
+          },
+          {
+            "kind": "blank",
+            "of": "Individuals.HasGradeLevel"
+          },
+          {
+            "kind": "blank",
+            "of": "Individuals.HasRole"
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "IsAncestorOfLinks",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "IsAncestorOfLinks.IsAncestorOfIsConcluded"
+        ]
+      },
+      {
+        "table": "IsAncestorOfLinks",
+        "field": "HoldsDirectly",
+        "restsOn": [],
+        "inherits": [
+          "IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount"
+        ]
+      },
+      {
+        "table": "IsAncestorOfLinks",
+        "field": "IsAncestorOfFromIsParentOfLinksCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsParentOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "IsAncestorOfLinks",
+        "field": "IsAncestorOfHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsAncestorOfLinks.HoldsDirectly",
+          "IsAncestorOfLinks.IsAncestorOfReachCount"
+        ]
+      },
+      {
+        "table": "IsAncestorOfLinks",
+        "field": "IsAncestorOfIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "IsAncestorOfLinks.IsAncestorOfHolds"
+        ]
+      },
+      {
+        "table": "IsAncestorOfLinks",
+        "field": "IsAncestorOfReachCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "vw_is_ancestor_of_links_closure_where_holds_directly",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "IsAncestorOfLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsAncestorOfLinks.ObjectLabel",
+          "IsAncestorOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsAncestorOfLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsAncestorOfLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsClassmateOfLinks",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "IsClassmateOfLinks.IsClassmateOfIsConcluded"
+        ]
+      },
+      {
+        "table": "IsClassmateOfLinks",
+        "field": "IsClassmateOfFromIsClassmateOfLinksReversedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsClassmateOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "IsClassmateOfLinks",
+        "field": "IsClassmateOfHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount"
+        ]
+      },
+      {
+        "table": "IsClassmateOfLinks",
+        "field": "IsClassmateOfIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "IsClassmateOfLinks.IsClassmateOfHolds"
+        ]
+      },
+      {
+        "table": "IsClassmateOfLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsClassmateOfLinks.ObjectLabel",
+          "IsClassmateOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsClassmateOfLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsClassmateOfLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "IsFriendOfLinks.IsFriendOfIsConcluded"
+        ]
+      },
+      {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsFriendOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount"
+        ]
+      },
+      {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "IsFriendOfLinks.IsFriendOfHolds"
+        ]
+      },
+      {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsFriendOfLinks.ObjectLabel",
+          "IsFriendOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsGrandparentOfLinks",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "IsGrandparentOfLinks.IsGrandparentOfIsConcluded"
+        ]
+      },
+      {
+        "table": "IsGrandparentOfLinks",
+        "field": "IsGrandparentOfFromIsGrandparentOfPathsCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsGrandparentOfPaths",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "IsGrandparentOfLinks",
+        "field": "IsGrandparentOfHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount"
+        ]
+      },
+      {
+        "table": "IsGrandparentOfLinks",
+        "field": "IsGrandparentOfIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "IsGrandparentOfLinks.IsGrandparentOfHolds"
+        ]
+      },
+      {
+        "table": "IsGrandparentOfLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsGrandparentOfLinks.ObjectLabel",
+          "IsGrandparentOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsGrandparentOfLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsGrandparentOfLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsGrandparentOfPaths",
+        "field": "MiddleLabel",
+        "restsOn": [],
+        "inherits": [
+          "IsParentOfLinks.ObjectLabel"
+        ]
+      },
+      {
+        "table": "IsGrandparentOfPaths",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsGrandparentOfPaths.MiddleLabel",
+          "IsGrandparentOfPaths.PathEndLabel",
+          "IsGrandparentOfPaths.PathStartLabel"
+        ]
+      },
+      {
+        "table": "IsGrandparentOfPaths",
+        "field": "PathEndLabel",
+        "restsOn": [],
+        "inherits": [
+          "IsParentOfLinks.ObjectLabel"
+        ]
+      },
+      {
+        "table": "IsGrandparentOfPaths",
+        "field": "PathStartLabel",
+        "restsOn": [],
+        "inherits": [
+          "IsParentOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsParentOfLinks",
+        "field": "ContradictionCount",
+        "restsOn": [],
+        "inherits": [
+          "IsParentOfLinks.IsParentOfClashesIsSpouseOf"
+        ]
+      },
+      {
+        "table": "IsParentOfLinks",
+        "field": "IsParentOfClashesIsSpouseOf",
+        "restsOn": [],
+        "inherits": [
+          "IsParentOfLinks.IsParentOfMeetsIsSpouseOfCount"
+        ]
+      },
+      {
+        "table": "IsParentOfLinks",
+        "field": "IsParentOfMeetsIsSpouseOfCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSpouseOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsSpouseOfLinks.IsSpouseOfHolds"
+        ]
+      },
+      {
+        "table": "IsParentOfLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsParentOfLinks.ObjectLabel",
+          "IsParentOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsParentOfLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsParentOfLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsSiblingOfLinks",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "IsSiblingOfLinks.IsSiblingOfIsConcluded"
+        ]
+      },
+      {
+        "table": "IsSiblingOfLinks",
+        "field": "IsSiblingOfFromIsSiblingOfLinksReversedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSiblingOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "IsSiblingOfLinks",
+        "field": "IsSiblingOfHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount"
+        ]
+      },
+      {
+        "table": "IsSiblingOfLinks",
+        "field": "IsSiblingOfIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "IsSiblingOfLinks.IsSiblingOfHolds"
+        ]
+      },
+      {
+        "table": "IsSiblingOfLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsSiblingOfLinks.ObjectLabel",
+          "IsSiblingOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsSiblingOfLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsSiblingOfLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsSpouseOfLinks",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseOfLinks.IsSpouseOfIsConcluded"
+        ]
+      },
+      {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfFromIsSpouseOfLinksReversedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSpouseOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount"
+        ]
+      },
+      {
+        "table": "IsSpouseOfLinks",
+        "field": "IsSpouseOfIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseOfLinks.IsSpouseOfHolds"
+        ]
+      },
+      {
+        "table": "IsSpouseOfLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseOfLinks.ObjectLabel",
+          "IsSpouseOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsSpouseOfLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "PlaysAtLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "PlaysAtLinks.ObjectLabel",
+          "PlaysAtLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "PlaysAtLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "PlaysAtLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "AttendsLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "AttendsLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "AttendsLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "AttendsLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfConclusions",
+        "restsOn": [],
+        "inherits": [
+          "Reasoning.AttendsLinksConclusionCount",
+          "Reasoning.IndividualsConclusionCount",
+          "Reasoning.IsAncestorOfLinksConclusionCount",
+          "Reasoning.IsClassmateOfLinksConclusionCount",
+          "Reasoning.IsFriendOfLinksConclusionCount",
+          "Reasoning.IsGrandparentOfLinksConclusionCount",
+          "Reasoning.IsParentOfLinksConclusionCount",
+          "Reasoning.IsSiblingOfLinksConclusionCount",
+          "Reasoning.IsSpouseOfLinksConclusionCount",
+          "Reasoning.PlaysAtLinksConclusionCount",
+          "Reasoning.TeachesLinksConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfContradictions",
+        "restsOn": [],
+        "inherits": [
+          "Reasoning.IsParentOfLinksContradictionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfStatedFacts",
+        "restsOn": [],
+        "inherits": [
+          "Reasoning.AttendsLinksStatedCount",
+          "Reasoning.IndividualsStatedCount",
+          "Reasoning.IsAncestorOfLinksStatedCount",
+          "Reasoning.IsClassmateOfLinksStatedCount",
+          "Reasoning.IsFriendOfLinksStatedCount",
+          "Reasoning.IsGrandparentOfLinksStatedCount",
+          "Reasoning.IsParentOfLinksStatedCount",
+          "Reasoning.IsSiblingOfLinksStatedCount",
+          "Reasoning.IsSpouseOfLinksStatedCount",
+          "Reasoning.PlaysAtLinksStatedCount",
+          "Reasoning.TeachesLinksStatedCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IndividualsConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IndividualsStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.StatedCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsAncestorOfLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsAncestorOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsAncestorOfLinks.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsAncestorOfLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsAncestorOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsClassmateOfLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsClassmateOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsClassmateOfLinks.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsClassmateOfLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsClassmateOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsConsistent",
+        "restsOn": [],
+        "inherits": [
+          "Reasoning.CountOfContradictions"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsFriendOfLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsFriendOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsFriendOfLinks.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsFriendOfLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsFriendOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsGrandparentOfLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsGrandparentOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsGrandparentOfLinks.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsGrandparentOfLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsGrandparentOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsParentOfLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsParentOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsParentOfLinksContradictionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsParentOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsParentOfLinks.ContradictionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsParentOfLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsParentOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsSiblingOfLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSiblingOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsSiblingOfLinks.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsSiblingOfLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSiblingOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsSpouseOfLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSpouseOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsSpouseOfLinks.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsSpouseOfLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSpouseOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "PlaysAtLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "PlaysAtLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "PlaysAtLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "PlaysAtLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "TeachesLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "TeachesLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "TeachesLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "TeachesLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "TeachesLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "TeachesLinks.ObjectLabel",
+          "TeachesLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "TeachesLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "TeachesLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      }
+    ]
+  },
+  "closures": []
+}

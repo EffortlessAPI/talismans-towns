@@ -1,4 +1,4 @@
-// The street's note about the stop ("1 South Park: a page made for this town...") stands at the far right of the street, after the
+// The street's note about the stop ("1 Street: a page made for a town...") stands at the far right of the street, after the
 // houses and the park, with its x (owner, 2026-12-13, on a film of the street: "the description of the town should be on the far
 // right of the screen. with an x"). It used to stand in the row of houses as one more house, which put it in the middle of the
 // picture, between the third house and the park, where every film of the street had it in the way of what was being said.
@@ -15,10 +15,10 @@ const PORT = 43268, BASE = `http://127.0.0.1:${PORT}`;
 const inFrame = (expression) => `(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
 
 test('the street\'s note about the stop is at the far right, after the houses and the park, with its x', async () => {
-  const dir = tempDir('southpark-note-'), hub = path.join(dir, path.basename(townHub()));
+  const dir = tempDir('towns-note-'), hub = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), hub);
-  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
-  const page = await openPage(`${BASE}/v2/?stop=southpark`);
+  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
+  const page = await openPage(`${BASE}/v2/?stop=street`);
   try {
     await page.size(1500, 900);
     // the note starts closed, as a question mark (owner, 2026-12-16); pressing it opens the note

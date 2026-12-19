@@ -31,7 +31,7 @@ import { PROJECT, startApp, tempDir, townHub } from '../her-app/lib.mjs';
 
 const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
-  const dir = tempDir('southpark-concepts-hub-');
+  const dir = tempDir('towns-concepts-hub-');
   const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
@@ -55,14 +55,14 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       let view = await api('GET', '/api/concepts');
       assert.equal(view.changes.total, 0);
       assert.deepEqual(Object.keys(view.concepts).filter((k) => view.concepts[k].schema),
-        ['__meta__', 'Things', 'Person', 'School', 'Student', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends', 'hasAge',
+        ['__meta__', 'Things', 'Person', 'School', 'Student', 'Building', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends',
           'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'Portraits', 'ERBTables', 'ERBFields']);
-      assert.deepEqual([role(view, 'Things'), role(view, 'Person'), role(view, 'isParentOf'), role(view, 'hasAge'), role(view, 'ERBTables')],
-        ['individuals', 'class', 'relationship', 'values', 'attributes']);
-      assert.deepEqual(rows(view, 'isParentOf').map((r) => `${r.Subject}>${r.Object}`), ['Marvin>Randy', 'Randy>Stan', 'Randy>Shelly']);
-      assert.deepEqual(row(view, 'Person', 'Stan'), { PersonId: 'Stan', Thing: 'Stan', IsAsserted: true, hasFavoriteColor: 'royalblue', hasAddress: '102 Main St', isJuggler: null });   // the street's three: a color, a physical address and juggling (Shelly juggles)
+      assert.deepEqual([role(view, 'Things'), role(view, 'Person'), role(view, 'isParentOf'), role(view, 'ERBTables')],
+        ['individuals', 'class', 'relationship', 'attributes']);
+      assert.deepEqual(rows(view, 'isParentOf').map((r) => `${r.Subject}>${r.Object}`), ['Otto>Martin', 'Martin>Donny', 'Martin>Tessa']);
+      assert.deepEqual(row(view, 'Person', 'Donny'), { PersonId: 'Donny', Thing: 'Donny', IsAsserted: true, hasFavoriteColor: 'royalblue', hasAddress: '102 Main St', isJuggler: null });   // the street's three: a color, a physical address and juggling (Tessa juggles)
       // The domain of hasGradeLevel and hasRole is Student (this rebuild's swap; her page's is Person), so their columns are Student's.
-      assert.deepEqual(row(view, 'Student', 'Stan'), { StudentId: 'Stan', Thing: 'Stan', IsAsserted: false, hasGradeLevel: 4, hasRole: 'Student' });
+      assert.deepEqual(row(view, 'Student', 'Donny'), { StudentId: 'Donny', Thing: 'Donny', IsAsserted: false, hasGradeLevel: 4, hasRole: 'Student' });
       const parent = row(view, 'ERBTables', 'isParentOf');
       assert.deepEqual([parent.Label, parent.InverseOf, parent.DisjointWith, parent.IsSymmetric], ['is parent of', 'isChildOf', 'isSpouseOf', false]);
       assert.equal(row(view, 'ERBTables', 'isSpouseOf').IsSymmetric, true);
@@ -76,23 +76,23 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
 
       // 2. A new person, in a class, with a friend: on the page at once.
       let r = await edit(
-        { op: 'insert', table: 'Things', values: { ThingId: 'Butters', Label: 'Butters' } },
-        { op: 'insert', table: 'Person', values: { Thing: 'Butters' } },
-        { op: 'insert', table: 'isFriendOf', values: { Subject: 'Butters', Object: 'Stan' } });
-      assert.deepEqual(r.changes.tables.Things.added, ['Butters']);
+        { op: 'insert', table: 'Things', values: { ThingId: 'Liam', Label: 'Liam' } },
+        { op: 'insert', table: 'Person', values: { Thing: 'Liam' } },
+        { op: 'insert', table: 'isFriendOf', values: { Subject: 'Liam', Object: 'Donny' } });
+      assert.deepEqual(r.changes.tables.Things.added, ['Liam']);
       assert.ok(r.candidates.added > 0, 'the new individual got its candidate facts');
       let page = await api('GET', '/api/page');
-      assert.ok(page.things.some((t) => t.label === 'Butters' && t.is_in_graph));
-      assert.ok(facts(page).includes('Butters is friend of Stan') && facts(page).includes('Butters is a Person'));
-      assert.deepEqual(row(r, 'isFriendOf', 'Butters|isFriendOf|Stan'), { isFriendOfId: 'Butters|isFriendOf|Stan', Subject: 'Butters', Object: 'Stan' });
-      assert.equal(row(r, 'Person', 'Butters').IsAsserted, true);
+      assert.ok(page.things.some((t) => t.label === 'Liam' && t.is_in_graph));
+      assert.ok(facts(page).includes('Liam is friend of Donny') && facts(page).includes('Liam is a Person'));
+      assert.deepEqual(row(r, 'isFriendOf', 'Liam|isFriendOf|Donny'), { isFriendOfId: 'Liam|isFriendOf|Donny', Subject: 'Liam', Object: 'Donny' });
+      assert.equal(row(r, 'Person', 'Liam').IsAsserted, true);
 
       // 3. A different TYPE of thing: a class, a relationship whose object must be one, and a fact.
       r = await edit(
         { op: 'addClass', name: 'Concert', label: 'Concert' },
         { op: 'addProperty', name: 'performsAt', label: 'performs at', object: 'Concert' },
         { op: 'insert', table: 'Things', values: { ThingId: 'Lollapalooza', Label: 'Lollapalooza' } },
-        { op: 'insert', table: 'performsAt', values: { Subject: 'Kyle', Object: 'Lollapalooza' } });
+        { op: 'insert', table: 'performsAt', values: { Subject: 'Dax', Object: 'Lollapalooza' } });
       assert.deepEqual([role(r, 'Concert'), role(r, 'performsAt')], ['class', 'relationship']);
       assert.deepEqual(r.description.properties.find((p) => p.id === 'performsAt'),
         { id: 'performsAt', home: 'table', table: 'performsAt', kind: 'object', datatype: null, single: false, domain: null, range: 'Concert', hasAttributes: true });
@@ -100,7 +100,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       assert.deepEqual(row(r, 'Concert', 'Lollapalooza'), { ConcertId: 'Lollapalooza', Thing: 'Lollapalooza', IsAsserted: false });
       page = await api('GET', '/api/page');
       assert.ok(page.properties.some((p) => p.label === 'performs at'), 'the Add fact form offers the new property');
-      assert.ok(facts(page).includes('Kyle performs at Lollapalooza'));
+      assert.ok(facts(page).includes('Dax performs at Lollapalooza'));
       page = (await api('POST', '/api/rules/domain/switch', { on: false })).page;      // (the seed has it on)
       assert.ok(!conclusions(page).includes('Lollapalooza is a Concert'), 'with the rule off the page concludes nothing');
       page = (await api('POST', '/api/rules/domain/switch', { on: true })).page;
@@ -111,12 +111,12 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       r = await edit(
         { op: 'addProperty', name: 'isCousinOf', label: 'is cousin of' },
         { op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { IsSymmetric: true } },
-        { op: 'insert', table: 'isCousinOf', values: { Subject: 'Stan', Object: 'Shelly' } });
+        { op: 'insert', table: 'isCousinOf', values: { Subject: 'Donny', Object: 'Tessa' } });
       page = (await api('POST', '/api/rules/symmetric/switch', { on: true })).page;
-      assert.ok(conclusions(page).includes('Shelly is cousin of Stan'));
+      assert.ok(conclusions(page).includes('Tessa is cousin of Donny'));
       r = await edit({ op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { IsSymmetric: false } });
       page = await api('GET', '/api/page');
-      assert.ok(!conclusions(page).includes('Shelly is cousin of Stan'), 'no longer symmetric');
+      assert.ok(!conclusions(page).includes('Tessa is cousin of Donny'), 'no longer symmetric');
       await api('POST', '/api/rules/symmetric/switch', { on: false });
 
       // 4b. The two axioms this rebuild added, made from the concept form like the others: a cousin is a kind of
@@ -125,16 +125,16 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
         { op: 'addProperty', name: 'isRelativeOf', label: 'is relative of' },
         { op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { SubPropertyOf: 'isRelativeOf' } },
         { op: 'patch', table: 'ERBTables', key: 'isRelativeOf', values: { IsTransitive: true } },
-        { op: 'insert', table: 'isRelativeOf', values: { Subject: 'Shelly', Object: 'Butters' } });
+        { op: 'insert', table: 'isRelativeOf', values: { Subject: 'Tessa', Object: 'Liam' } });
       assert.deepEqual([row(r, 'ERBTables', 'isCousinOf').SubPropertyOf, row(r, 'ERBTables', 'isRelativeOf').IsTransitive], ['isRelativeOf', true]);
       await api('POST', '/api/rules/subproperty/switch', { on: true });
       page = (await api('POST', '/api/rules/transitive/switch', { on: true })).page;
-      assert.ok(conclusions(page).includes('Stan is relative of Shelly'), 'a cousin is a relative');
-      assert.ok(conclusions(page).includes('Stan is relative of Butters'), 'and a relative of a relative is one');
+      assert.ok(conclusions(page).includes('Donny is relative of Tessa'), 'a cousin is a relative');
+      assert.ok(conclusions(page).includes('Donny is relative of Liam'), 'and a relative of a relative is one');
       assert.equal(page.graph.is_complete, true);
       r = await edit({ op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { SubPropertyOf: null } });
       page = await api('GET', '/api/page');
-      assert.ok(!conclusions(page).includes('Stan is relative of Shelly'), 'no longer a kind of relative');
+      assert.ok(!conclusions(page).includes('Donny is relative of Tessa'), 'no longer a kind of relative');
       await assert.rejects(() => edit({ op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { SubPropertyOf: 'isCousinOf' } }), /a broader property is another property/);
       await api('POST', '/api/rules/subproperty/switch', { on: false });
       await api('POST', '/api/rules/transitive/switch', { on: false });
@@ -142,34 +142,34 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       // 5. A column: another fact about a person, with one current value.
       r = await edit(
         { op: 'addColumn', table: 'Person', name: 'favoriteFood', label: 'favorite food', datatype: 'string' },
-        { op: 'patch', table: 'Person', key: 'Stan', values: { favoriteFood: 'Cheesy Poofs' } });
-      assert.equal(row(r, 'Person', 'Stan').favoriteFood, 'Cheesy Poofs');
+        { op: 'patch', table: 'Person', key: 'Donny', values: { favoriteFood: 'Cheesy Poofs' } });
+      assert.equal(row(r, 'Person', 'Donny').favoriteFood, 'Cheesy Poofs');
       assert.equal(row(r, 'ERBFields', 'Person.favoriteFood').Label, 'favorite food');
-      r = await edit({ op: 'patch', table: 'Person', key: 'Stan', values: { favoriteFood: 'Snacky Cakes' } });
-      assert.equal(row(r, 'Person', 'Stan').favoriteFood, 'Snacky Cakes');
+      r = await edit({ op: 'patch', table: 'Person', key: 'Donny', values: { favoriteFood: 'Snacky Cakes' } });
+      assert.equal(row(r, 'Person', 'Donny').favoriteFood, 'Snacky Cakes');
       page = await api('GET', '/api/page');
-      assert.ok(facts(page).includes('Stan favorite food Snacky Cakes') && !facts(page).includes('Stan favorite food Cheesy Poofs'));
+      assert.ok(facts(page).includes('Donny favorite food Snacky Cakes') && !facts(page).includes('Donny favorite food Cheesy Poofs'));
 
       // 6. A fact removed is switched off; the page keeps it in its list, unticked.
-      r = await edit({ op: 'remove', table: 'isParentOf', key: 'Marvin|isParentOf|Randy' });
-      assert.deepEqual(rows(r, 'isParentOf').map((x) => `${x.Subject}>${x.Object}`), ['Randy>Stan', 'Randy>Shelly']);
+      r = await edit({ op: 'remove', table: 'isParentOf', key: 'Otto|isParentOf|Martin' });
+      assert.deepEqual(rows(r, 'isParentOf').map((x) => `${x.Subject}>${x.Object}`), ['Martin>Donny', 'Martin>Tessa']);
       page = await api('GET', '/api/page');
-      const marvin = page.facts.find((f) => f.statement_id === 'Marvin|isParentOf|Randy');
-      assert.equal(marvin.is_in_effect, false);
+      const otto = page.facts.find((f) => f.statement_id === 'Otto|isParentOf|Martin');
+      assert.equal(otto.is_in_effect, false);
       // ...and put back, it is the same fact again.
-      r = await edit({ op: 'insert', table: 'isParentOf', values: { Subject: 'Marvin', Object: 'Randy' } });
-      assert.ok(row(r, 'isParentOf', 'Marvin|isParentOf|Randy'));
+      r = await edit({ op: 'insert', table: 'isParentOf', values: { Subject: 'Otto', Object: 'Martin' } });
+      assert.ok(row(r, 'isParentOf', 'Otto|isParentOf|Martin'));
 
       // 7. A link pointed at Things: attends no longer needs a school ("or a concert, or other things").
       r = await edit(
         { op: 'retarget', table: 'attends', field: 'Object', relatedTo: 'Things' },
-        { op: 'insert', table: 'attends', values: { Subject: 'Butters', Object: 'Lollapalooza' } });
+        { op: 'insert', table: 'attends', values: { Subject: 'Liam', Object: 'Lollapalooza' } });
       assert.equal(r.description.properties.find((p) => p.id === 'attends').range, null);
       assert.equal(row(r, 'School', 'Lollapalooza'), undefined, 'attending it does not make it a school any more');
 
       // 8. What the ontology cannot hold is refused in words, and nothing changes.
       const before = (await api('GET', '/api/town-admin/changes')).changes.total;
-      await assert.rejects(() => edit({ op: 'insert', table: 'isFriendOf', values: { Subject: 'Nobody', Object: 'Stan' } }), /'Nobody', which is not in Things/);
+      await assert.rejects(() => edit({ op: 'insert', table: 'isFriendOf', values: { Subject: 'Nobody', Object: 'Donny' } }), /'Nobody', which is not in Things/);
       await assert.rejects(() => edit({ op: 'addClass', name: 'Person' }), /already is a table Person/);
       await assert.rejects(() => edit({ op: 'patch', table: 'ERBTables', key: 'isParentOf', values: { InverseOf: 'isUncleOf' } }), /'isUncleOf', which is not a property/);
       assert.equal((await api('GET', '/api/town-admin/changes')).changes.total, before);
@@ -183,7 +183,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       assert.ok(onDisk.Properties.data.some((p) => p.PropertyId === 'performsAt' && p.RangeClass === 'Concert'));
       view = await api('GET', '/api/concepts');
       assert.equal(view.changes.total, 0);
-      assert.equal(row(view, 'Person', 'Stan').favoriteFood, 'Snacky Cakes');
+      assert.equal(row(view, 'Person', 'Donny').favoriteFood, 'Snacky Cakes');
 
       // 10. Every available engine still agrees on every computed value.
       const compared = await api('POST', '/api/conformance');
@@ -196,7 +196,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
 }
 
 // The concept rulebook is a rulebook: the catalog's rulebook-to-xlsx and xlsx-to-rulebook take
-// it as they take any other. One cell edited in the concept workbook (Stan's role, a cell of
+// it as they take any other. One cell edited in the concept workbook (Donny's role, a cell of
 // the Student sheet) comes back as the matching change of the ontology's rows. The workbook keeps
 // each text once (xl/sharedStrings.xml) and "Student" is also the class's own name, so the one cell
 // is pointed at a new text of its own, on its own sheet, and every other cell keeps the old one.
@@ -250,7 +250,7 @@ test('Excel, both ways, on the concept rulebook: a cell edited in the concept wo
     assert.equal(exported.result.file, 'talismans-towns-concepts.xlsx');
     const download = await fetch(`${base}/api/town-admin/jobs/concept-export/download`);
     assert.equal(download.status, 200, 'the finished export downloads');
-    const dir = tempDir('southpark-concepts-xlsx-');
+    const dir = tempDir('towns-concepts-xlsx-');
     const original = path.join(dir, 'exported.xlsx'), edited = path.join(dir, 'edited.xlsx');
     fs.writeFileSync(original, Buffer.from(await download.arrayBuffer()));
     const sheets = spawnSync('python3', ['-c', 'import sys, zipfile, re; print(",".join(re.findall(r\'<sheet [^>]*name="([^"]+)"\', zipfile.ZipFile(sys.argv[1]).read("xl/workbook.xml").decode())))', original], { encoding: 'utf8' });
@@ -264,11 +264,11 @@ test('Excel, both ways, on the concept rulebook: a cell edited in the concept wo
     const imported = await job(base, 'concept-import', asThePageSendsIt(edited));
     assert.equal(imported.ok, true, imported.error);
     const changed = imported.result.changes.tables;
-    assert.deepEqual(changed.Statements.added, ['Stan|hasRole|Fourth grader']);
-    assert.deepEqual(changed.Statements.changed, [{ key: 'Stan|hasRole|Student', fields: { IsStated: [true, false] } }]);
+    assert.deepEqual(changed.Statements.added, ['Donny|hasRole|Fourth grader']);
+    assert.deepEqual(changed.Statements.changed, [{ key: 'Donny|hasRole|Student', fields: { IsStated: [true, false] } }]);
     assert.deepEqual(Object.keys(changed).sort(), ['Firings', 'Statements'], 'nothing else of the ontology changed');
     const view = await app.api('GET', '/api/concepts');
-    assert.equal(row(view, 'Student', 'Stan').hasRole, 'Fourth grader');
+    assert.equal(row(view, 'Student', 'Donny').hasRole, 'Fourth grader');
 
     // The same workbook unedited changes nothing.
     await app.api('POST', '/api/town-admin/discard');
@@ -298,14 +298,14 @@ test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded
     await assert.rejects(() => api('POST', '/api/concepts/load-file'), /There is no concept rulebook file yet/);
 
     // Save keeps the next version and writes no file; Make v1 writes the rulebook, and its concept form beside it.
-    await api('POST', '/api/concepts/edit', [{ op: 'insert', table: 'Things', values: { ThingId: 'Butters', Label: 'Butters' } }]);
+    await api('POST', '/api/concepts/edit', [{ op: 'insert', table: 'Things', values: { ThingId: 'Liam', Label: 'Liam' } }]);
     let saved = await api('POST', '/api/town-admin/save', { name: 'A test' });
     assert.equal(saved.version, 2);
     assert.equal(fs.existsSync(conceptFile), false, 'Save writes no concept file');
     const made = await api('POST', '/api/versions/2/make-first');
     assert.match(made.message, /concept rulebook was written/);
     let onDisk = JSON.parse(fs.readFileSync(conceptFile, 'utf8'));
-    assert.ok(onDisk.Things.data.some((t) => t.ThingId === 'Butters'));
+    assert.ok(onDisk.Things.data.some((t) => t.ThingId === 'Liam'));
     assert.ok(!('Statements' in onDisk) && 'ERBTables' in onDisk);
     view = await api('GET', '/api/concepts');
     assert.deepEqual([view.file.exists, view.file.changedOnDisk], [true, false]);
@@ -316,14 +316,14 @@ test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded
     await api('POST', '/api/rules/inverse/switch', { on: false });   // on in the tests' town, so off is a change
     assert.equal((await api('GET', '/api/town-admin/changes')).changes.total, 1, 'one unsaved change here');
     onDisk.Person.schema.push({ name: 'nickname', datatype: 'string', type: 'raw', nullable: true, Description: 'What friends call them.' });
-    onDisk.Person.data = onDisk.Person.data.map((r) => ({ nickname: r.PersonId === 'Stan' ? 'Stan the Man' : null, ...r }));   // keys in another order
+    onDisk.Person.data = onDisk.Person.data.map((r) => ({ nickname: r.PersonId === 'Donny' ? 'Donny the Man' : null, ...r }));   // keys in another order
     onDisk.Concert = { Description: 'Concerts.', schema: [
       { name: 'ConcertId', datatype: 'string', type: 'raw', nullable: false },
       { name: 'Thing', datatype: 'string', type: 'relationship', nullable: false, RelatedTo: 'Things' },
       { name: 'IsAsserted', datatype: 'boolean', type: 'raw', nullable: false }],
     data: [{ ConcertId: 'Lollapalooza', Thing: 'Lollapalooza', IsAsserted: true }] };
     onDisk.Things.data.push({ ThingId: 'Lollapalooza', Label: 'Lollapalooza', SortOrder: 30, Portrait: null });
-    onDisk.isFriendOf.data.push({ isFriendOfId: 'typed by hand', Subject: 'Butters', Object: 'Kyle' });   // the key is the mapping's to make
+    onDisk.isFriendOf.data.push({ isFriendOfId: 'typed by hand', Subject: 'Liam', Object: 'Dax' });   // the key is the mapping's to make
     for (const r of onDisk.Portraits.data) r.Name = r.DisplayName;                                             // a computed copy, baked in
     fs.writeFileSync(conceptFile, JSON.stringify(onDisk, null, 4));
     view = await api('GET', '/api/concepts');
@@ -340,14 +340,14 @@ test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded
     const changed = loaded.changes.tables;
     assert.deepEqual(changed.Properties.added, ['nickname']);
     assert.deepEqual(changed.Things.added.sort(), ['Concert', 'Lollapalooza']);
-    for (const fact of ['Stan|nickname|Stan the Man', 'Lollapalooza|isA|Concert']) assert.ok(changed.Statements.added.includes(fact), fact);
-    assert.ok([...changed.Statements.added, ...changed.Statements.changed.map((c) => c.key)].includes('Butters|isFriendOf|Kyle'));
+    for (const fact of ['Donny|nickname|Donny the Man', 'Lollapalooza|isA|Concert']) assert.ok(changed.Statements.added.includes(fact), fact);
+    assert.ok([...changed.Statements.added, ...changed.Statements.changed.map((c) => c.key)].includes('Liam|isFriendOf|Dax'));
     assert.equal(loaded.file.changedOnDisk, false);
-    assert.equal(row(loaded, 'Person', 'Stan').nickname, 'Stan the Man');
+    assert.equal(row(loaded, 'Person', 'Donny').nickname, 'Donny the Man');
     assert.equal(row(loaded, 'ERBFields', 'Person.nickname').Label, 'nickname', 'a column with no attributes of its own takes its name as its wording');
     assert.equal(role(loaded, 'Concert'), 'class');
     const page = await api('GET', '/api/page');
-    assert.ok(facts(page).includes('Stan nickname Stan the Man') && facts(page).includes('Butters is friend of Kyle'));
+    assert.ok(facts(page).includes('Donny nickname Donny the Man') && facts(page).includes('Liam is friend of Dax'));
 
     // Saved, and made version 1, the file is written again, as the concept form of what was saved.
     saved = await api('POST', '/api/town-admin/save', { name: 'A test' });

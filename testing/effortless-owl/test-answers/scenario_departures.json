@@ -1,0 +1,8 @@
+[
+  {
+    "scenario_departure_id": "basic-town:BremenHigh",
+    "thing": "BremenHigh",
+    "scenario": "basic-town",
+    "name": "basic-town:BremenHigh"
+  }
+]

@@ -30,7 +30,7 @@ docker run -d --name southpark-copy-test -p 127.0.0.1:43700:8080 southpark-town-
 curl -s http://127.0.0.1:43700/api/health
 ```
 
-As a town of your own: mount a rulebook JSON and name it. It is laid over the image's two rulebook files before the
+As a town of your own: mount a rulebook JSON and name it. It is laid over the image's rulebook file before the
 app starts, and is the copy's version 1.
 
 ```bash
@@ -44,10 +44,10 @@ docker run -d --name southpark-copy-test -p 127.0.0.1:43700:8080 \
 
 A town file is a rulebook (each table `{ "data": [rows] }`), whole or only its town tables: a version as
 `GET /api/rulebook.json` gives it, or `testing/fixtures/full-town.json`. Which tables are a town is the build's own
-`__meta__` rows `version-fact-tables` and `version-rule-tables`. The same thing by hand, on any copy of the two files:
+`__meta__` rows `version-fact-tables` and `version-rule-tables`. The same thing by hand, on the rulebook file:
 
 ```bash
-node tools/lay-town.mjs <town.json> [--hub <file>] [--sdlaf <file>]
+node tools/lay-town.mjs <a built-in town's id, or a town file>
 ```
 
 `tools/lay-town.mjs` is a command line over `app/lib/laytown.mjs` (`layTown`), the one function that does it.
@@ -56,12 +56,12 @@ node tools/lay-town.mjs <town.json> [--hub <file>] [--sdlaf <file>]
 
 1. Makes a fresh Postgres cluster in `/var/lib/southpark/pgdata` and starts it on `127.0.0.1:5432` inside the
    container, trusting only that address. Not synced to disk (`fsync = off`): the data is thrown away anyway.
-2. Makes `erb_talismans_southpark_ontology` and `erb_talismans_southpark_sdlaf` and loads each with
+2. Makes `erb_talismans_southpark_ontology` and `erb_town_model` and loads each with
    `bash postgres-bootstrap/reset-rulebook-db.sh <url>` in its project folder, as the project's build does
    (`scripts/erb_project.py`, `reset_db`).
-3. If `TOWN_FILE` is set, lays that town over the two rulebook files (`node tools/lay-town.mjs`).
+3. If `TOWN_FILE` is set, lays that town over the rulebook file (`node tools/lay-town.mjs`).
 4. Becomes the app: `node server.js` in `app/`, with `HOST=0.0.0.0`, `PORT=8080`, `NODE_ENV=production`,
-   `DATABASE_URL` and `SDLAF_DATABASE_URL` set to the two databases of step 2.
+   `DATABASE_URL` set to the database of step 2 (the app makes the one for the town's tables beside it).
 
 Every wait has an end (Postgres 30 s, each database 300 s, the town 120 s). A step that fails prints what was
 expected and the container exits 1; the app never starts on half a copy.
@@ -73,8 +73,8 @@ expected and the container exits 1; the app never starts on half a copy.
 | `TOWN_FILE` | A path inside the container to the town's rulebook JSON. Unset: the image's own town. Set to a file that is not there: the container stops and says so. |
 | `ANTHROPIC_API_KEY` | Read by the app when a Discuss message is sent, as everywhere else. Not in the image. Without it the chat answers that the key is missing; everything else works. |
 
-`HOST`, `PORT`, `NODE_ENV`, `DATABASE_URL` and `SDLAF_DATABASE_URL` are set by the entrypoint whatever the container
-was handed: a copy always runs on its own databases. Everything else `app/server.js` reads keeps its default.
+`HOST`, `PORT`, `NODE_ENV` and `DATABASE_URL` are set by the entrypoint whatever the container
+was handed: a copy always runs on its own database. Everything else `app/server.js` reads keeps its default.
 
 ## What is inside
 
@@ -86,8 +86,10 @@ was handed: a copy always runs on its own databases. Everything else `app/server
 - The project at `/srv/site/rulebook-examples/talismans-southpark-ontology`, with no repository around it: the app
   takes its own copies of the platform's Python (`app/platform/`), as on a published stage.
 - `app/node_modules` from `npm ci` (express, pg, and the effortless CLI with Linux's binary).
-- `effortless-typescript/dist/` for both rulebooks (her ontology's and the town model's), compiled while the image
-  is built from the generated sources. With `NODE_ENV=production` the app never compiles.
+- `effortless-typescript/dist/` for the stored rulebook and for the town's tables (`town-tables/`), compiled while the
+  image is built from the generated sources; with `NODE_ENV=production` the app never compiles those. The compiler
+  stays in the image (`effortless-typescript/node_modules`): a town with kinds of fact the build's town has not gets
+  tables with other fields, and the app compiles the engine the catalog writes for them.
 - `curl`, `inotify-tools` and `psmisc`: with the CLI and Postgres, the commands `edit-rulebook.sh --host` asks for.
 
 Nothing is downloaded or compiled when a copy starts or computes. On 2026-12-14 a copy started with
@@ -105,7 +107,7 @@ use; its peak, comparing the three engines on the tests' town three times over, 
   guarded by a token made for that one copy. Today the town is a file named at the start.
 - **Running as a town.** The switch that hides the version picker and everything else that belongs to the front,
   and Save telling the page around the copy that it saved. A copy today is the whole site as it is on this machine.
-- **The concept rulebook file with a town.** `layTown` writes the ontology's file and the town model's, not
+- **The concept rulebook file with a town.** `layTown` writes the rulebook file, not
   `concept-rulebook/talismans-southpark-ontology-concepts.json`. A copy started with a town says that file "already
   said something other than the rulebook" until `POST /api/concepts/write-file` is called once (the app's own route;
   the rows are version 1 and saved at that moment, which is what it asks for).

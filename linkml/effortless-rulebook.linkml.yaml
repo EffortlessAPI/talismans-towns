@@ -1,20 +1,20 @@
-# Talisman's South Park ontology explainer
+# Effortless Towns
 # Written by rulebook-to-linkml from a rulebook; linkml-to-rulebook reads the rulebook back from it.
 # A table is a class, a field an attribute, a link a range; the erb: annotations carry what LinkML has no
 # word for (a field's formula above all), exactly as the rulebook writes it.
-id: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark
-name: talisman_s_south_park_ontology_explainer
-title: Talisman's South Park ontology explainer
-description: 'Jessica Talisman''s South Park Ontology Explainer, as a rulebook: the page''s ten facts, five rule switches, property wiring, provenance wording and current-value policy are rows, and every conclusion is a formula. Every rule is applied to everything known, six times over, the way her page''s own reasoner loops; the rulebook then counts what a seventh round would add (Graphs.IsComplete), so a conclusion it did not reach is reported and never passed over. This rebuild added two rules (Subproperty, Transitive), the ancestor property and the links to outside vocabularies. Every fact that could hold over the cast is a candidate row; app/lib/candidates.mjs writes the candidates when a thing, value or property is added.'
+id: https://effortlessapi.github.io/effortless-rulebooks/ns/towns
+name: effortless_towns
+title: Effortless Towns
+description: 'Jessica Talisman''s ontology explainer, as a rulebook: the page''s ten facts, five rule switches, property wiring, provenance wording and current-value policy are rows, and every conclusion is a formula. Every rule is applied to everything known, six times over, the way her page''s own reasoner loops; the rulebook then counts what a seventh round would add (Graphs.IsComplete), so a conclusion it did not reach is reported and never passed over. This rebuild added two rules (Subproperty, Transitive), the ancestor property and the links to outside vocabularies. Every fact that could hold over the cast is a candidate row; app/lib/candidates.mjs writes the candidates when a thing, value or property is added.'
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops TownTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Towns
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts TownTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures TownTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Towns
 prefixes:
   linkml: https://w3id.org/linkml/
-  southpark: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#
+  towns: https://effortlessapi.github.io/effortless-rulebooks/ns/towns#
   erb: https://effortlessapi.com/ns/erb#
-default_prefix: southpark
+default_prefix: towns
 default_range: string
 imports:
 - linkml:types
@@ -59,6 +59,18 @@ classes:
         inlined_as_list: true
       PropertyAxioms:
         range: PropertyAxioms
+        multivalued: true
+        inlined_as_list: true
+      ClassDefinitions:
+        range: ClassDefinitions
+        multivalued: true
+        inlined_as_list: true
+      PickGroups:
+        range: PickGroups
+        multivalued: true
+        inlined_as_list: true
+      PickLinks:
+        range: PickLinks
         multivalued: true
         inlined_as_list: true
       Statements:
@@ -117,6 +129,10 @@ classes:
         range: PageTexts
         multivalued: true
         inlined_as_list: true
+      TownTexts:
+        range: TownTexts
+        multivalued: true
+        inlined_as_list: true
       Engines:
         range: Engines
         multivalued: true
@@ -127,6 +143,14 @@ classes:
         inlined_as_list: true
       Stops:
         range: Stops
+        multivalued: true
+        inlined_as_list: true
+      StreetFeatureGroups:
+        range: StreetFeatureGroups
+        multivalued: true
+        inlined_as_list: true
+      StreetFeatures:
+        range: StreetFeatures
         multivalued: true
         inlined_as_list: true
       TownTemplates:
@@ -515,6 +539,18 @@ classes:
         description: TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other.
         range: boolean
         required: true
+      Glyph:
+        description: The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse).
+        range: string
+      PickGroup:
+        description: The group of the town's panel the rule is ticked in (PickGroups).
+        range: string
+      AxiomColumn:
+        description: 'Which axiom of a property or class the rule acts on, as the platform''s Schema rows name it (ERBTables and ERBFields of the town''s tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches.'
+        range: string
+      IsRequired:
+        description: 'TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions.'
+        range: boolean
       Name:
         description: Order 1. The rule's name.
         range: string
@@ -582,20 +618,23 @@ classes:
       IsCarried:
         description: 'For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform''s own classes and for individuals.'
         range: boolean
+      Badge:
+        description: 'For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals.'
+        range: string
       PortraitName:
-        description: Order 1. The name on the portrait's Fandom page.
+        description: Order 1. The name the portrait goes by.
         range: string
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Portraits!{{DisplayName}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
       PortraitPage:
-        description: Order 1. The Fandom page credited for the portrait.
+        description: Order 1. Where the portrait comes from.
         range: string
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
       PortraitImage:
-        description: Order 1. The original Fandom image.
+        description: Order 1. The picture itself.
         range: string
         annotations:
           erb:fieldType: lookup
@@ -671,22 +710,22 @@ classes:
           erb:nullable: false
           erb:formula: =IF({{Kind}} = "", "", IF({{Kind}} = "class", "class", IF({{CountAsPlace}} > 0, "place", "person")))
   Portraits:
-    description: The page's Fandom portraits, including those for characters a reader may add.
+    description: The pictures of the town's people and places, including those of people a reader may add.
     attributes:
       PortraitId:
         description: 'Key of the portrait: the short name the page files it under.'
         range: string
         identifier: true
       DisplayName:
-        description: The name on the portrait's Fandom page.
+        description: The name the portrait goes by.
         range: string
         required: true
       Page:
-        description: The Fandom page credited for the portrait.
+        description: 'Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it.'
         range: string
         required: true
       Image:
-        description: The original Fandom image.
+        description: 'The picture itself: the drawing the app made from the town''s description of it, or an image''s address.'
         range: string
         required: true
       SortOrder:
@@ -761,6 +800,12 @@ classes:
       PickGroup:
         description: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other).
         range: string
+      InverseWording:
+        description: 'How a fact of this property reads from its object''s side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side.'
+        range: string
+      Lineage:
+        description: 'For the town''s graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations.'
+        range: string
       DomainClass:
         description: The class the domain rule gives this property's subject.
         range: Things
@@ -775,7 +820,7 @@ classes:
         description: 'The small label under a value node for this property: ''role value'' or ''number value''.'
         range: string
       CurrentValueWording:
-        description: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'.
+        description: How the Add fact form names a replaced value, as in 'Donny now has grade level 5'.
         range: string
       InputName:
         description: How the integer check names this property's value, as in 'for grade level'.
@@ -815,6 +860,9 @@ classes:
       Second:
         description: The chain's second link.
         range: Properties
+      IsCarried:
+        description: 'TRUE for an axiom the town wrote itself (through the conversation, a page or its town file): it is written into the town''s file. Blank for the platform''s own axioms.'
+        range: boolean
       Name:
         description: Order 1. The axiom's key.
         range: string
@@ -822,6 +870,128 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{PropertyAxiomId}}
+  ClassDefinitions:
+    description: 'Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL''s owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and two things OWL cannot say: MinCountFrom names the setting that holds the number, and MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends). The platform writes each row as a formula of the town''s tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.'
+    attributes:
+      ClassDefinitionId:
+        description: 'Key: the defined class''s name, as the town''s tables and pages name it (BigSchool).'
+        range: string
+        identifier: true
+      Label:
+        description: The class in words.
+        range: string
+        required: true
+      Meaning:
+        description: What makes somebody or something one, in a sentence.
+        range: string
+      IntersectionOf:
+        description: The classes a member must be of, comma-separated; with the restriction below, if the row has one.
+        range: string
+      OnProperty:
+        description: The property the restriction is about.
+        range: Properties
+      OnInverse:
+        description: 'TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member''s own.'
+        range: boolean
+      HasValue:
+        description: 'The restriction is a value: the member has this individual, or this literal, as the property''s value.'
+        range: string
+      SomeValuesFrom:
+        description: 'The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class).'
+        range: string
+      MinCount:
+        description: 'The restriction is a least number: the member has the property to at least this many.'
+        range: integer
+      MinCountFrom:
+        description: 'The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town''s tables get a setting of the same name, so the number is a row and changing it changes no formula.'
+        range: string
+      OnClass:
+        description: 'With a least or a most number: only the property''s values that are of this class are counted.'
+        range: string
+      MaxCount:
+        description: 'A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL.'
+        range: integer
+      IsClosedWorld:
+        description: 'TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none.'
+        range: boolean
+      SwitchField:
+        description: 'The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown.'
+        range: string
+      Badge:
+        description: The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none.
+        range: string
+      PickGroup:
+        description: The group of the town's panel this class is listed under (PickGroups); blank is listed under Other.
+        range: string
+      IsCarried:
+        description: 'TRUE for a definition the town wrote or changed itself (through the conversation, a page or its town file): it is the town''s own, kept in its versions and written into its town file, and it wins over the platform''s definition of the same name. Blank for the platform''s own definitions, which every town is laid with as the build has them.'
+        range: boolean
+      SortOrder:
+        description: The order the definitions are listed in.
+        range: integer
+      Name:
+        description: Order 1. The definition's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ClassDefinitionId}}
+  PickGroups:
+    description: 'The groups of the town''s panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).'
+    attributes:
+      PickGroupId:
+        description: The key of a group of picks.
+        range: string
+        identifier: true
+      Label:
+        description: How the panel words the group.
+        range: string
+        required: true
+      Description:
+        description: 'What the group is about, in plain words: the hover over its heading.'
+        range: string
+        required: true
+      SortOrder:
+        description: Position of the group in the panel.
+        range: integer
+        required: true
+      Name:
+        description: Order 1. The group, as the panel words it.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+  PickLinks:
+    description: 'How the picks of the town''s panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.'
+    attributes:
+      PickLinkId:
+        description: 'The key: FromPick|Relation|ToPick.'
+        range: string
+        identifier: true
+      FromPick:
+        description: A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name.
+        range: string
+        required: true
+      Relation:
+        description: produces (a rule makes a class), reads (a class reads another class or a setting), counts (a class counts the facts of a relationship), needs (it cannot work without the other).
+        range: string
+        required: true
+      ToPick:
+        description: The other end, named the same way; a setting is setting:<the field of the Graphs row>.
+        range: string
+        required: true
+      IsRequired:
+        description: 'TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked.'
+        range: boolean
+        required: true
+      Name:
+        description: Order 1. The connection's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{PickLinkId}}
   Statements:
     description: Every fact the page can state or conclude about the cast. A listed fact appears in the page's fact list; the rest are candidates that only a rule can make hold.
     attributes:
@@ -856,7 +1026,7 @@ classes:
         range: boolean
         required: true
       IsDetail:
-        description: One of Stan's detail facts that Show Stan's details switches on.
+        description: One of Donny's detail facts that Show Donny's details switches on.
         range: boolean
         required: true
       IsStated:
@@ -1744,7 +1914,7 @@ classes:
         range: integer
         required: true
       ButtonGroup:
-        description: '''stan'' for the two imagined changes, ''facts'' for the buttons under the fact list.'
+        description: '''subject'' for the two imagined changes, ''facts'' for the buttons under the fact list.'
         range: string
         required: true
       IsPrimary:
@@ -1920,7 +2090,7 @@ classes:
         range: string
         identifier: true
       Layout:
-        description: 'The layout: ''default'' or ''stan-details''.'
+        description: 'The layout: ''default'' or ''subject-details''.'
         range: string
         required: true
       NodeKey:
@@ -1986,6 +2156,24 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{PageTextId}}
+  TownTexts:
+    description: 'The words of the pages that show the town (the street, the graph beside a stop, the town''s panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.'
+    attributes:
+      TownTextId:
+        description: Key of the string.
+        range: string
+        identifier: true
+      Text:
+        description: The string.
+        range: string
+        required: true
+      Name:
+        description: Order 1. The string's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{TownTextId}}
   Engines:
     description: The execution engines the page can be computed by. Each is a build output of this rulebook.
     attributes:
@@ -2099,6 +2287,68 @@ classes:
         range: string
       Name:
         description: Order 1. The stop's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+  StreetFeatureGroups:
+    description: The groups the street's settings list its drawings under.
+    attributes:
+      StreetFeatureGroupId:
+        description: The key of a group of street features (outAndAbout...).
+        range: string
+        identifier: true
+      Label:
+        description: The group's heading in the street's settings.
+        range: string
+        required: true
+      Description:
+        description: 'What the group''s features have in common: the hover of its heading.'
+        range: string
+        required: true
+      SortOrder:
+        description: Order of the groups in the street's settings.
+        range: integer
+        required: true
+      Name:
+        description: Order 1. The group's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+  StreetFeatures:
+    description: 'What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town''s, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.'
+    attributes:
+      StreetFeatureId:
+        description: The key of one thing the street can draw.
+        range: string
+        identifier: true
+      Label:
+        description: How the page words the drawing.
+        range: string
+        required: true
+      Description:
+        description: 'What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing''s switch.'
+        range: string
+        required: true
+      StreetFeatureGroup:
+        description: The group of the street's settings it is listed under.
+        range: StreetFeatureGroups
+      SwitchField:
+        description: The field of the Graphs row that switches the drawing on and off.
+        range: string
+        required: true
+      RequiresProperty:
+        description: 'The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the town''s ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered.'
+        range: string
+      SortOrder:
+        description: Position in the street's settings.
+        range: integer
+        required: true
+      Name:
+        description: Order 1. The drawing, as the page words it.
         range: string
         annotations:
           erb:fieldType: calculated

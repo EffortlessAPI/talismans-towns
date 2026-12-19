@@ -386,6 +386,42 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_addition FROM rules WHERE rule_id = p_rule_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_rules_glyph
+-- Helper function: Get Glyph from Rules by RuleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_rules_glyph(p_rule_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT glyph FROM rules WHERE rule_id = p_rule_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_rules_pick_group
+-- Helper function: Get PickGroup from Rules by RuleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_rules_pick_group(p_rule_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT pick_group FROM rules WHERE rule_id = p_rule_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_rules_axiom_column
+-- Helper function: Get AxiomColumn from Rules by RuleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_rules_axiom_column(p_rule_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT axiom_column FROM rules WHERE rule_id = p_rule_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_rules_is_required
+-- Helper function: Get IsRequired from Rules by RuleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_rules_is_required(p_rule_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_required FROM rules WHERE rule_id = p_rule_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_firing_kinds_name
 -- Field: FiringKinds.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -630,6 +666,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_carried FROM things WHERE thing_id = p_thing_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_things_badge
+-- Helper function: Get Badge from Things by ThingId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_things_badge(p_thing_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT badge FROM things WHERE thing_id = p_thing_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_properties_name
 -- Field: Properties.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -748,6 +793,24 @@ RETURNS TEXT AS $$
   SELECT (SELECT pick_group FROM properties WHERE property_id = p_property_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_properties_inverse_wording
+-- Helper function: Get InverseWording from Properties by PropertyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_properties_inverse_wording(p_property_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT inverse_wording FROM properties WHERE property_id = p_property_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_properties_lineage
+-- Helper function: Get Lineage from Properties by PropertyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_properties_lineage(p_property_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT lineage FROM properties WHERE property_id = p_property_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_properties_sort_order
 -- Helper function: Get SortOrder from Properties by PropertyId
 -- Used for join-free cross-table references in aggregations
@@ -810,6 +873,36 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_property_axioms_name(p_property_axiom_id TEXT)
 RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(property_axiom_id, '') FROM property_axioms WHERE property_axiom_id = p_property_axiom_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_class_definitions_name
+-- Field: ClassDefinitions.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_class_definitions_name(p_class_definition_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(class_definition_id, '') FROM class_definitions WHERE class_definition_id = p_class_definition_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_pick_groups_name
+-- Field: PickGroups.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_pick_groups_name(p_pick_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM pick_groups WHERE pick_group_id = p_pick_group_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_pick_links_name
+-- Field: PickLinks.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_pick_links_name(p_pick_link_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(pick_link_id, '') FROM pick_links WHERE pick_link_id = p_pick_link_id))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_subject_label
@@ -2488,6 +2581,16 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(page_text_id, '') FROM page_texts WHERE page_text_id = p_page_text_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_town_texts_name
+-- Field: TownTexts.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_town_texts_name(p_town_text_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(town_text_id, '') FROM town_texts WHERE town_text_id = p_town_text_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- calc_engines_name
 -- Field: Engines.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2516,6 +2619,53 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_stops_name(p_stop_id TEXT)
 RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM stops WHERE stop_id = p_stop_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_street_feature_groups_name
+-- Field: StreetFeatureGroups.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_street_feature_groups_name(p_street_feature_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- get_street_feature_groups_label
+-- Helper function: Get Label from StreetFeatureGroups by StreetFeatureGroupId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_street_feature_groups_label(p_street_feature_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_street_feature_groups_description
+-- Helper function: Get Description from StreetFeatureGroups by StreetFeatureGroupId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_street_feature_groups_description(p_street_feature_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_street_feature_groups_sort_order
+-- Helper function: Get SortOrder from StreetFeatureGroups by StreetFeatureGroupId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_street_feature_groups_sort_order(p_street_feature_group_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id);
+$$ LANGUAGE sql STABLE;
+
+-- calc_street_features_name
+-- Field: StreetFeatures.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_street_features_name(p_street_feature_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM street_features WHERE street_feature_id = p_street_feature_id))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_town_templates_name
@@ -3499,6 +3649,9 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON portrait_aliases;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON properties;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON properties FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON property_axioms;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON class_definitions;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON pick_groups;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON pick_links;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON statements;
 CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON statements FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON firings;
@@ -3516,9 +3669,12 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_departures;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON node_layouts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON layout_slots;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON town_texts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON engines;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_tools;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON stops;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON street_feature_groups;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON street_features;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON town_templates;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_versions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_edits;

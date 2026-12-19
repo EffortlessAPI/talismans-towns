@@ -14,9 +14,9 @@ import { openPage } from './browser.mjs';
 const PORT = 43252;
 const BASE = `http://127.0.0.1:${PORT}`;
 const env = () => {
-  const dir = tempDir('southpark-save-flow-'), file = path.join(dir, path.basename(townHub()));
+  const dir = tempDir('towns-save-flow-'), file = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), file);
-  return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' };
+  return { RULEBOOK_PATH: file };
 };
 const key = (page, k, mods = {}) => page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: ${JSON.stringify(k)}, bubbles: true, cancelable: true, ${Object.entries(mods).map(([m, v]) => `${m}: ${v}`).join(', ')} })) || true`);
 const inFrame = (id, expression) => `(() => { const d = document.getElementById('${id}').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
@@ -28,7 +28,7 @@ test('Save: the pill says which version it makes; its arrow carries the count an
     await page.size(1400, 800);
     await page.until(`document.getElementById('save')?.textContent && document.querySelector('#steps.line .step')`, 'the stop');
     assert.ok(await page.run(`document.getElementById('save').disabled`), 'nothing to save yet');
-    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Shelly' });
+    await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Tessa' });
     await page.until(`!document.getElementById('save').disabled && document.getElementById('save-label').textContent === 'Save v2' && !document.getElementById('save-badge').hidden && /^\\d+$/.test(document.getElementById('save-badge').textContent)`, 'the pill says Save v2 and counts the change in a badge');
     assert.ok(await page.run(`document.getElementById('save-pop').hidden`), 'the list is closed until the arrow is pressed');
     assert.ok(await page.run(`document.getElementById('save-caret').contains(document.getElementById('save-badge'))`), 'the badge is on the arrow');
@@ -42,32 +42,32 @@ test('Save: the pill says which version it makes; its arrow carries the count an
     // Blank spaces are no name.
     await page.run(`(() => { const n = document.getElementById('save-name'); n.value = '   '; n.dispatchEvent(new Event('input', { bubbles: true })); })()`);
     assert.ok(await page.run(`document.getElementById('save-now').disabled`));
-    await page.run(`(() => { const n = document.getElementById('save-name'); n.value = 'Kyle and Shelly'; n.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    await page.run(`(() => { const n = document.getElementById('save-name'); n.value = 'Dax and Tessa'; n.dispatchEvent(new Event('input', { bubbles: true })); })()`);
     assert.equal(await page.run(`document.getElementById('save-now').disabled`), false);
     await page.run(`document.getElementById('save-now').click()`);
     await page.until(`document.getElementById('save').disabled && document.getElementById('save-pop').hidden && document.getElementById('version')?.textContent.includes('v2')`, 'saved right there, on version 2');
     assert.equal(await page.run(`location.pathname + location.search`), '/v2/?stop=ontology', 'still on the stop');
     assert.equal(await page.run(`document.getElementById('save-label').textContent`), 'Saved');
     const versions = await app.api('GET', '/api/versions');
-    assert.equal(versions.versions.find((v) => v.number === 2)?.name, 'Kyle and Shelly', 'version 2 has the name it was given');
+    assert.equal(versions.versions.find((v) => v.number === 2)?.name, 'Dax and Tessa', 'version 2 has the name it was given');
     assert.equal(versions.pending, null);
 
     // Discard from the pill: back to version 2, with nothing left to save.
-    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Stan' });
+    await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Donny' });
     await page.until(`document.getElementById('save-label').textContent === 'Save v3'`, 'the next one is v3');
     await page.run(`document.getElementById('save-caret').click()`);
     await page.until(`!document.getElementById('save-pop').hidden`, 'the list');
     await page.run(`document.getElementById('discard').click()`);
     await page.until(`document.getElementById('save').disabled && document.getElementById('save-pop').hidden`, 'discarded');
     // More than ten changes are a "10+" badge.
-    for (const who of ['Stan', 'Shelly', 'Butters']) for (const other of ['Kyle']) await app.api('POST', '/api/facts', { subject: who, property: 'isFriendOf', object: other }).catch(() => {});
+    for (const who of ['Donny', 'Tessa', 'Liam']) for (const other of ['Dax']) await app.api('POST', '/api/facts', { subject: who, property: 'isFriendOf', object: other }).catch(() => {});
     const n = (await app.api('GET', '/api/town-admin/changes')).unsavedTotal;
     assert.ok(n > 10, `${n} changes made`);
     await page.until(`!document.getElementById('save-badge').hidden && document.getElementById('save-badge').textContent === '10+'`, 'the badge says 10+');
     assert.equal(await page.run(`document.getElementById('save-badge').textContent`), n > 10 ? '10+' : String(n));
     await app.api('POST', '/api/town-admin/discard', {}).catch(() => {});
     // The next change is v3; opened from the header's version (nothing unsaved) there is no row to name.
-    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Stan' });
+    await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Donny' });
     await page.until(`!document.getElementById('save').disabled`, 'a change');
     await page.run(`document.getElementById('save').click()`);
     await page.until(`location.pathname === '/versions.html' && !!document.getElementById('version-name')`, 'the main part of Save goes to the Versions page, where the version is named');
@@ -79,7 +79,7 @@ test('Save: the pill says which version it makes; its arrow carries the count an
     await page.until(`!document.querySelector('#list tr.pending')`, 'the row is gone once discarded');
     assert.ok(await page.run(`!document.getElementById('reset').disabled && document.getElementById('locked').hidden`), 'and the page works again');
     // Saved from the server with no name: refused, in words.
-    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Stan' });
+    await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Donny' });
     await assert.rejects(app.api('POST', '/api/town-admin/save', {}), /needs a name/);
   } finally { await page.close(); app.stop(); }
 });
@@ -89,8 +89,8 @@ test('Ctrl or Command S: a text typed on the stop is taken in first, then Save g
   const page = await openPage(`${BASE}/v2/?stop=linkml`);
   try {
     await page.size(1400, 800);
-    await page.until(inFrame('stop-editor', `!!d.getElementById('data-text') && d.getElementById('data-text').value.includes('Kyle') && !d.getElementById('refresh').disabled`), 'the LinkML data');
-    await page.run(inFrame('stop-editor', `(() => { const t = d.getElementById('data-text'); t.value = t.value.replace('"Label": "Kyle"', '"Label": "Kyle Broflovski"'); t.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`));
+    await page.until(inFrame('stop-editor', `!!d.getElementById('data-text') && d.getElementById('data-text').value.includes('Dax') && !d.getElementById('refresh').disabled`), 'the LinkML data');
+    await page.run(inFrame('stop-editor', `(() => { const t = d.getElementById('data-text'); t.value = t.value.replace('"Label": "Dax"', '"Label": "Dax Bennett"'); t.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`));
     assert.ok(await page.run(inFrame('stop-editor', `!d.getElementById('apply').disabled`)), 'the text is edited, not applied');
     // Pressed in the text itself: it is applied (the stop's own Save), and the page stays.
     const prevented = await page.run(inFrame('stop-editor', `(() => { const e = new KeyboardEvent('keydown', { key: 's', metaKey: true, bubbles: true, cancelable: true }); d.getElementById('data-text').dispatchEvent(e); return e.defaultPrevented; })()`));
@@ -115,19 +115,19 @@ test('Undo and Redo: the two buttons and Ctrl or Command Z take the last change 
     await page.size(1400, 800);
     await page.until(`document.getElementById('undo') && document.getElementById('undo').title === 'Nothing to undo' && document.getElementById('redo').disabled`, 'nothing to undo yet');
     assert.ok(await page.run(`document.getElementById('undo').disabled`));
-    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Shelly' });
+    await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Tessa' });
     await page.until(`!document.getElementById('undo').disabled`, 'the change can be undone');
-    assert.equal(await page.run(`document.getElementById('undo').title`), 'Undo: changed IsListed, IsStated, ActivationSeq, SortOrder of Kyle|isFriendOf|Shelly in Statements');
+    assert.equal(await page.run(`document.getElementById('undo').title`), 'Undo: changed IsListed, IsStated, ActivationSeq, SortOrder of Dax|isFriendOf|Tessa in Statements');
     await page.run(`document.getElementById('undo').click()`);
     await page.until(`document.getElementById('undo').disabled && !document.getElementById('redo').disabled && document.getElementById('save').disabled`, 'taken back: nothing to save, and it can be done again');
-    assert.match(await page.run(`document.getElementById('redo').title`), /^Redo: changed IsListed, IsStated, ActivationSeq, SortOrder of Kyle\|isFriendOf\|Shelly/);
+    assert.match(await page.run(`document.getElementById('redo').title`), /^Redo: changed IsListed, IsStated, ActivationSeq, SortOrder of Dax\|isFriendOf\|Tessa/);
     assert.equal(await app.api('GET', '/api/town-admin/changes').then((s) => s.unsavedTotal), 0);
     // The key does the same, and the town's graph beside the stop follows.
     await key(page, 'z', { metaKey: true, shiftKey: true });
     await page.until(`!document.getElementById('save').disabled`, 'Command Shift Z: done again');
-    await page.until(inFrame('stop-town', `!!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]')`), 'and in the graph');
+    await page.until(inFrame('stop-town', `!!d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"]')`), 'and in the graph');
     await key(page, 'z', { ctrlKey: true });
     await page.until(`document.getElementById('save').disabled`, 'Control Z: taken back');
-    await page.until(inFrame('stop-town', `!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]')`), 'and gone from the graph');
+    await page.until(inFrame('stop-town', `!d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"]')`), 'and gone from the graph');
   } finally { await page.close(); app.stop(); }
 });

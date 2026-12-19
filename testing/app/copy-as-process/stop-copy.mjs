@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 if (!process.env.COPY_ID) { console.error('stop-copy.mjs: COPY_ID is not set'); process.exit(1); }
-const dir = path.join(os.tmpdir(), `southpark-copyproc-${process.env.COPY_ID}`);
+const dir = path.join(os.tmpdir(), `towns-copyproc-${process.env.COPY_ID}`);
 if (fs.existsSync(path.join(dir, 'pid'))) { try { process.kill(Number(fs.readFileSync(path.join(dir, 'pid'), 'utf8'))); } catch (e) { if (e.code !== 'ESRCH') throw e; } }
 // and its database (start-copy.mjs wrote its name), once the copy is gone
 if (fs.existsSync(path.join(dir, 'db'))) {

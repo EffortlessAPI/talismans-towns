@@ -1,18 +1,18 @@
 # Editing the model
 
-> This page came out of the README on 2026-12-17. It was written while the project was a rebuild of one explainer
-> with a four-tab app. That app's addresses now open the line of stops ([the tour](tour.md)), and the examples here
-> name the people of the tests' town, not of the default town. It is reworded as
-> [TOWNS-PLAN.md](../TOWNS-PLAN.md) step 6 lands.
+[Back to the front page](../README.md)
+
+[The tour](tour.md) says what each stop changes. This page is the detail behind it: the files, the rulebook editors,
+the two forms of the rulebook and the candidate rows.
 
 | Angle | What you can change | How it reaches the page |
 |---|---|---|
-| The page | Facts (any name, any value), rule switches, her buttons | At once |
-| The admin (`/admin.html`) | Any stored value of any row of any table; add and delete rows | At once, on every engine |
-| The concept form (`/concepts.html`) | The individuals, each class's members, each property's facts, and the vocabulary itself: a new class, relationship, value property or column; what a link points at (domain and range); symmetric, inverse of, chain, disjoint | At once, on every engine: each edit is written as the matching change of the rulebook's things, properties and statements |
-| Excel | The stored rows, in a workbook where every rule is a live formula | As unsaved changes in the admin, to review and save. A changed formula, field or table is reported, not applied |
-| The rulebook editor (the admin's link) | Tables, fields, formulas, rows | Its Save writes the rulebook file, and the app takes the file in within a few seconds, as the new version 1. A changed formula, field or table also needs a rebuild |
-| The concept rulebook editor (the concept form's link) | The concept rulebook: a column added to a class, a new class or property table, rows | Its Save rewrites `concept-rulebook/talismans-southpark-ontology-concepts.json`, and the app lays that file over the ontology and saves it as the next version, in its database. No rebuild: a new column there is a new property row here |
+| The street, the graph beside every stop, and the Graph stop | Facts (any name, any value), rule switches, the Graph stop's buttons | At once |
+| The Ontology stop | Any stored value of any row of any table; add and delete rows | At once, on every engine |
+| The Concepts stop | The individuals, each class's members, each property's facts, and the vocabulary itself: a new class, relationship, value property or column; what a link points at (domain and range); symmetric, inverse of, chain, disjoint | At once, on every engine: each edit is written as the matching change of the rulebook's things, properties and statements |
+| Excel | The stored rows, in a workbook where every rule is a live formula | As unsaved changes, to review and save. A changed formula, field or table is reported, not applied |
+| The rulebook editor (its link is in More) | Tables, fields, formulas, rows | Its Save writes the rulebook file, and the app takes the file in within a few seconds, as the new version 1. A changed formula, field or table also needs a rebuild |
+| The concept rulebook editor (the concept form's link) | The concept rulebook: a column added to a class, a new class or property table, rows | Its Save rewrites `concept-rulebook/talismans-towns-concepts.json`, and the app lays that file over the ontology and saves it as the next version, in its database. No rebuild: a new column there is a new property row here |
 | The rulebook file | Anything | Rebuild |
 
 **Save** (in the header) keeps the stored rows as the next version, a row of the app's
@@ -26,7 +26,7 @@ the later versions go with the old database.
 
 Rows that are data, and so editable without touching a formula: the rule explanations and
 card wording, which properties are symmetric or typed (`Properties`), and which are inverse, chained or
-disjoint (`PropertyAxioms`), her buttons and what each does (`Scenarios`, `ScenarioFactChanges`,
+disjoint (`PropertyAxioms`), the Graph stop's buttons and what each does (`Scenarios`, `ScenarioFactChanges`,
 `ScenarioRuleSettings`), node positions (`NodeLayouts`), every string on the page
 (`PageTexts`), the portraits and the names they answer to, the engines and the tools.
 Adding a property row and ticking its `IsSymmetric` box is enough for the Symmetric rule to
@@ -53,7 +53,7 @@ seconds how things stand, and that is when a file saved from outside the app is 
 |---|---|
 | The rulebook file, with nothing unsaved here | It is version 1 now: the rows are loaded from it and the candidate facts are brought in line with its things and properties. No file is written; the versions in the database stay |
 | The concept rulebook file, saved from the version the rows are at, with nothing unsaved here | Lays it over the ontology and saves: the next version, in the database. No file is written |
-| The model's rulebook file (`talismans-southpark-sdlaf/...`), saved from the model's editor from the version the rows are at, with nothing unsaved here | Its stored rows are laid over the ontology, as an Excel import's are (stated back as her facts), and saved: the next version, in the database. No file is written. Saved from another version, or while there are unsaved changes: waits, and says so |
+| The town's tables, saved from their rulebook editor (the Rulebook stop), which was handed the town as it is here | What they say is taken in, as a workbook of them is: the next version, in the database, when nothing is unsaved here; joining the unsaved changes when the editor held those very rows. When the town changed here since the editor was handed it, nothing is taken and the page says so |
 | Either file, rewritten and saying the same | Nothing |
 | The rulebook file, while there are unsaved changes here | A conflict: every page with a Save asks which version to keep. **Keep this app's version** keeps the rows here as the next version in the database, and the file is version 1 (so `/versions.html` can switch to either). **Keep the file's version** drops the changes made here and takes the file in as in the first row. Neither writes a file |
 | The concept rulebook file, while there are unsaved changes here | Waits. The concept form loads or overwrites it |
@@ -68,7 +68,7 @@ with a stand-in launcher.
 
 Checked with the real editors on 2026-11-27, on copies of both files. The concept form's link
 started the concept rulebook's container and the browser went to it. A person, a friendship
-and a new column added in that editor, and saved there, were on the explainer page at the
+and a new column added in that editor, and saved there, were on the Graph stop at the
 app's next look, as the next three versions. A rename saved in the rulebook's own editor
 arrived the same way, and the rulebook file differed from before by that label and the
 version number alone. With Docker stopped, the same link showed what the launcher said (it
@@ -76,7 +76,7 @@ could not reach Docker) and **Try again**.
 
 What an editor cannot do for the app: the app reloads rows, not rules. A formula, field or
 table changed in the rulebook's own editor is in the file, and a new version, as soon as it is
-saved; the engines compute it after a rebuild (the admin's **Rebuild**).
+saved; the engines compute it after a rebuild.
 
 ### Two forms of one rulebook
 
@@ -96,15 +96,15 @@ The same ontology has a **concept form**, the shape an ordinary rulebook has:
 | The table a `Subject` or an `Object` links to | The property's domain or range (`Things` for any thing) |
 | Its row of `ERBTables` (a table) or `ERBFields` (a column) | What the structure cannot say: the label, the page's wording, symmetric, and the inverse, chain and disjoint axioms. The two tables are the platform's Schema module (one row per table, one per field), with these attributes as further columns |
 
-`/concepts.html` shows the live rows in that form and edits them there. It is a view, not a
+The Concepts stop shows the live rows in that form and edits them there. It is a view, not a
 copy: there is one set of rows, and an edit in the concept form is written at once as the
 matching change of `Things`, `Properties`, `PropertyAxioms` and `Statements`, so the page,
-the three engines, Save and the ontology-form admin all follow. The mapping is the
+the three engines, Save and the Ontology stop all follow. The mapping is the
 platform's `orchestration/ontology_form.py` (the tools `oss-ontology-rulebook-to-rulebook`
 and `oss-rulebook-to-ontology-rulebook`); `app/lib/concepts.mjs` only hands it the live rows
 and loads what it gives back.
 
-It stays open world. `attends` links to `School`, and stating that Kyle attends something
+It stays open world. `attends` links to `School`, and stating that Dax attends something
 does not check that it is a school: it puts that thing in `School` with `IsAsserted` false,
 because the range implies it. Point the `Object` at `Things` instead and attending says
 nothing about what the thing is.
@@ -115,7 +115,7 @@ form. A fact removed from a concept table is switched off and stays in the page'
 
 The concept rulebook is also a document, with the tools any rulebook has:
 
-- **A file**, `concept-rulebook/talismans-southpark-ontology-concepts.json`. The build writes
+- **A file**, `concept-rulebook/talismans-towns-concepts.json`. The build writes
   it (the `concept-rulebook` step, after `compile-rulebook`) and so does Save, from the saved
   rows. **Open the concept rulebook** gives the live one as JSON.
 - **Its own rulebook editor**, the link on the concept form (ports 43621 to 43623): the same
@@ -145,7 +145,7 @@ it is a row of `Firings`, and every pair the disjoint rule watches is a row of
 rows come from: the rulebook's own candidates are exactly what it produces for the seed
 cast (a test checks this), and the app calls it when a thing, a literal value, a property
 or an axiom is added or removed (after an edit to the file itself, `node tools/sync-candidates.mjs`
-does). An eleventh name adds 165 candidate facts and 721 ways to conclude them; the count grows with
+does). An eleventh name adds 166 candidate facts and 722 ways to conclude them; the count grows with
 the cube of the cast, once for the property chain and once for each transitive property.
 
 ## Known gaps
@@ -157,7 +157,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 - **A rulebook editor has its own database.** An edit made there reaches this app when the
   editor saves, not before (see "The rulebook editors"). A formula, field or table changed in
   the rulebook's editor is in the file at once and computed only after a rebuild.
-- **Schema changes are not live.** The admin edits rows. Fields, formulas and tables
+- **Schema changes are not live.** The stops edit rows. Fields, formulas and tables
   change in the rulebook editor or the file, followed by a rebuild. (A new class, property
   or column of the ONTOLOGY is not a schema change: it is rows, made in the concept form.)
 - **Dev's versions after 1 last as long as its database.** They are rows of the app's database,

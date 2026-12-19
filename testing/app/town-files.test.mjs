@@ -72,8 +72,7 @@ test('what the platform does not model is carried: a row marked so, its facts st
   }
   // The platform's own kinds are not marked, and are in unless the file says no.
   const own = rows.Properties.filter((p) => p.IsCarried !== true);
-  assert.equal(own.find((p) => p.PropertyId === 'hasAge').IsOutOfOntology, true, 'the file says it does not use ages');
-  assert.ok(own.filter((p) => p.PropertyId !== 'hasAge').every((p) => p.IsOutOfOntology === false), 'every other kind the platform has is in');
+  assert.ok(own.every((p) => p.IsOutOfOntology === false), 'every kind the platform has is in');
   // A carried kind the file says it uses arrives in.
   const using = townRows({ ...bremen, uses: { ...bremen.uses, teaches: true } }, HUB);
   assert.equal(using.Properties.find((p) => p.PropertyId === 'teaches').IsOutOfOntology, false);
@@ -148,4 +147,24 @@ test('a portrait is a description, drawn as a picture that still holds the descr
   assert.throws(() => portraitImage({ ascii: ['this line is far too long'] }), /at most 9 typewriter characters/);
   assert.throws(() => portraitImage({ svg: '<svg><script>alert(1)</script></svg>' }), /no script/);
   assert.throws(() => portraitImage({ emoji: '🙂', face: {} }), /one of emoji, ascii, face, building, svg, url/);
+});
+
+// ASCII Town is named for keyboard symbols and drawn in colour (owner, 2026-12-18: "make ascii town all ascii characters ... use the characters (like caret) that will
+// make good names - but all keyboard symbols": not the symbol, "the NAME of the symbol ... Like Caret - not like ^"; and "the avatars can also use many colors ...
+// make them colorfully identifiable"): every person and place is named for a symbol on a keyboard, in plain ASCII, and every portrait has an ink of its own.
+const SYMBOLS = ['Ampersand', 'Asterisk', 'Backtick', 'Bang', 'Bracket', 'Caret', 'Colon', 'Comma', 'Dash', 'Dollar', 'Dot', 'Equals', 'Hash', 'Hyphen', 'Percent', 'Pipe', 'Plus', 'Quote', 'Semicolon', 'Slash', 'Tilde', 'Underscore'];
+test('ASCII Town is named for keyboard symbols and draws each in a colour of their own', () => {
+  const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', 'ascii-town.town.json'), 'utf8'));
+  const everybody = [...file.individuals, ...file.portraits];
+  for (const who of everybody) {
+    const first = String(who.name).split(' ')[0];
+    assert.ok(SYMBOLS.includes(first), `${who.id} is named for a keyboard symbol (${who.name})`);
+    assert.match(JSON.stringify(who), /^[\x20-\x7e]+$/, `${who.id} is plain ASCII`);
+    assert.ok(/^#[0-9a-f]{6}$/i.test(who.portrait.color), `${who.id} has an ink of its own`);
+    assert.ok(decodeURIComponent(portraitImage(who.portrait)).includes(`fill="${who.portrait.color}"`), `${who.id} is drawn in it`);
+  }
+  assert.equal(new Set(everybody.map((w) => w.portrait.color.toLowerCase())).size, everybody.length, 'no two share an ink');
+  assert.equal(new Set(everybody.map((w) => w.name)).size, everybody.length, 'and no two share a name');
+  assert.throws(() => portraitImage({ ascii: ['o.o'], color: 'red;fill:blue' }), /is a colour/);
+  assert.ok(decodeURIComponent(portraitImage({ ascii: ['o.o'] })).includes('fill="#8ff0a4"'), 'the default ink is still the terminal green');
 });

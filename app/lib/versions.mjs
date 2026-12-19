@@ -38,6 +38,10 @@ export function contentHash(hub, rows = storedRows(hub)) {
 export function createVersions({ databaseUrl }) {
   const { pool, mapping } = openTable({ databaseUrl, table: TABLE, fields: FIELDS });
 
+  // The number a town's next house will have is the town's, not the engine's: a house opened in the engine is the engine's version 1 (laid with its own number),
+  // and what is saved there takes the numbers after the town's highest (setFloor), so the Save offered says the number it will be kept as.
+  let floor = 0;
+
   // The versions that are versions (not set aside by Make v1), by number.
   async function list() {
     const { view, col } = await mapping();
@@ -57,7 +61,8 @@ export function createVersions({ databaseUrl }) {
       return JSON.parse(r.rows[0].rows);
     },
     // The number a new version takes: one more than any version there is, or than the one the rows are at.
-    async next(current) { return Math.max(1, current, ...(await list()).map((v) => v.number)) + 1; },
+    async next(current) { return Math.max(1, floor, current, ...(await list()).map((v) => v.number)) + 1; },
+    setFloor(n) { floor = Number.isInteger(n) && n > 0 ? n : 0; },
     // A Save: the rows as a version of their own. A number already kept is refused.
     // engine: the engine the town was computed by when it was saved (what it runs on when it is opened again).
     async record({ number, name, hash, baseNumber, engine = null, rows }) {
@@ -71,6 +76,7 @@ export function createVersions({ databaseUrl }) {
     async forgetAll() {
       const { base, col } = await mapping();
       await pool.query(`DELETE FROM ${base} WHERE ${col.SetAsideAt} IS NULL AND ${col.Town} IS NULL`);
+      floor = 0;
     },
     // Make v1: the versions kept until now are set aside, not deleted.
     async setAside() {

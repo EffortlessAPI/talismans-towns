@@ -5,7 +5,7 @@
     "wording": "property chain rule",
     "sort_order": 3,
     "name": "property chain rule",
-    "rule_enabled": false
+    "rule_enabled": true
   },
   {
     "firing_kind_id": "disjoint",
@@ -13,7 +13,7 @@
     "wording": "disjoint rule",
     "sort_order": 6,
     "name": "disjoint rule",
-    "rule_enabled": false
+    "rule_enabled": true
   },
   {
     "firing_kind_id": "domain",
@@ -21,7 +21,7 @@
     "wording": "domain rule",
     "sort_order": 4,
     "name": "domain rule",
-    "rule_enabled": false
+    "rule_enabled": true
   },
   {
     "firing_kind_id": "inverse",
@@ -29,7 +29,7 @@
     "wording": "inverse rule",
     "sort_order": 1,
     "name": "inverse rule",
-    "rule_enabled": false
+    "rule_enabled": true
   },
   {
     "firing_kind_id": "range",
@@ -37,7 +37,7 @@
     "wording": "range rule",
     "sort_order": 5,
     "name": "range rule",
-    "rule_enabled": false
+    "rule_enabled": true
   },
   {
     "firing_kind_id": "subclass",
@@ -45,7 +45,7 @@
     "wording": "subclass rule",
     "sort_order": 9,
     "name": "subclass rule",
-    "rule_enabled": false
+    "rule_enabled": true
   },
   {
     "firing_kind_id": "subproperty",
@@ -53,7 +53,7 @@
     "wording": "subproperty rule",
     "sort_order": 7,
     "name": "subproperty rule",
-    "rule_enabled": false
+    "rule_enabled": true
   },
   {
     "firing_kind_id": "symmetric",
@@ -61,7 +61,7 @@
     "wording": "symmetric rule",
     "sort_order": 2,
     "name": "symmetric rule",
-    "rule_enabled": false
+    "rule_enabled": true
   },
   {
     "firing_kind_id": "transitive",
@@ -69,6 +69,6 @@
     "wording": "transitive rule",
     "sort_order": 8,
     "name": "transitive rule",
-    "rule_enabled": false
+    "rule_enabled": true
   }
 ]

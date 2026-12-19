@@ -1,26 +1,30 @@
-// "Empty building" (owner, 2026-12-10): a school nobody attends is an empty building, a class the town defines from what is stated
-// (Individuals.IsEmptyBuilding, never stated), shown beside School on its card. It follows the students, on every engine.
+// "Empty building" (owner, 2026-12-10): a school nobody attends is an empty building, a class the town works out from what is stated
+// (a row of ClassDefinitions: a School, at most 0 that attend it, counted over the facts in hand; never stated), shown beside School
+// on its card. It follows the students, on every engine.
 //
-// Run: node --test testing/app/empty-building.test.mjs   (needs the town model built)
+// Run: node --test testing/app/empty-building.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
+import { townOf, change, are, CARD, showCard } from './town.mjs';
 
-const NORTH = 'NorthParkElementary', SPE = 'SouthParkElementary';
-const emptyOf = async (app, id) => (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === id)?.IsEmptyBuilding;
+const NORTH = 'NorthsideElementary', SPE = 'BremenElementary';
+const empty = async (app) => are(await townOf(app), 'EmptyBuilding');
+const aSchoolJoins = (app) => change(app, { op: 'join', label: 'Northside Elementary' }, { op: 'state', subject: NORTH, property: 'isA', object: 'School' });
 
 for (const engine of ['typescript', 'postgres', 'owl']) {
   test(`${engine}: a school nobody attends is an empty building, and is not once somebody does`, async () => {
     const app = await startApp({ engine, port: 43271 });
     try {
       await app.api('POST', '/api/scenarios/all/run', {});
-      await app.api('POST', '/api/rules/domain/switch', { on: true });
-      await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'south-park', SortOrder: 9, IsAssertedSchool: true } }] });
-      assert.equal(await emptyOf(app, NORTH), true, 'a school with no students is an empty building');
-      assert.ok(!(await emptyOf(app, SPE)), 'a school Stan attends is not');
-      assert.ok(!(await emptyOf(app, 'Kyle')), 'and a person never is');
-      await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `Kyle|attends|${NORTH}`, Reasoning: 'south-park', Student: 'Kyle', School: NORTH } }] });
-      assert.ok(!(await emptyOf(app, NORTH)), 'with a student it is a school like any other');
+      await change(app, { op: 'rule', rule: 'domain', on: true });
+      await aSchoolJoins(app);
+      const before = await empty(app);
+      assert.ok(before.includes(NORTH), 'a school with no students is an empty building');
+      assert.ok(!before.includes(SPE), 'a school Donny attends is not');
+      assert.ok(!before.includes('Dax'), 'and a person never is');
+      await change(app, { op: 'state', subject: 'Dax', property: 'attends', object: NORTH });
+      assert.ok(!(await empty(app)).includes(NORTH), 'with a student it is a school like any other');
     } finally { app.stop(); }
   });
 }
@@ -28,15 +32,15 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
 test('the card says it beside School, and the chip goes when somebody attends', async () => {
   const { openPage } = await import('./browser.mjs');
   const app = await startApp({ engine: 'typescript', port: 43272 });
-  const page = await openPage('http://127.0.0.1:43272/sdlaf.html?backend=typescript');
-  const card = `(document.querySelector('.person[data-id="${NORTH}"]')?.textContent || '')`;
+  const page = await openPage(`http://127.0.0.1:43272${CARD}`);
+  const card = `(document.querySelector('#person-pop .person[data-id="${NORTH}"]')?.textContent || '')`;
   try {
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'south-park', SortOrder: 9, IsAssertedSchool: true } }] });
-    await page.run('location.reload()');
+    await aSchoolJoins(app);
+    await showCard(page, NORTH);
     await page.until(`${card}.includes('Empty building')`, 'the chip');
     assert.match(await page.run(card), /School.*Empty building|Empty building.*School/s);
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `Kyle|attends|${NORTH}`, Reasoning: 'south-park', Student: 'Kyle', School: NORTH } }] });
-    await page.run('location.reload()');
-    await page.until(`document.querySelector('.person[data-id="${NORTH}"]') && !${card}.includes('Empty building')`, 'the chip gone');
+    await change(app, { op: 'state', subject: 'Dax', property: 'attends', object: NORTH });
+    await page.run(`window.postMessage({ type: 'erb-look', force: true }, location.origin); true`);
+    await page.until(`document.querySelector('#person-pop .person[data-id="${NORTH}"]') && !${card}.includes('Empty building')`, 'the chip gone');
   } finally { await page.close(); app.stop(); }
 });

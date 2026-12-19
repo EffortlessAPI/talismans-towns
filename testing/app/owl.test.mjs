@@ -31,40 +31,40 @@ const importTurtle = async (text) => {
 // This one test is about the committed files: the app's download, from the rows of version 1, is the file the build writes from the committed
 // rulebook. So its app runs on the committed files (lib.mjs committedTown), not on the tests' own town as every other test here does: the build
 // has no ontology/ file of that town to hold a download against, and the tool refuses a rulebook file with no computed values.
-test('the download is the platform tool\'s own writing of the rows, in her IRIs and ours', async () => {
+test('the download is the platform tool\'s own writing of the rows, every term in this ontology\'s namespace', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: committedTown() } });
   try {
     const { text, type, disposition } = await turtleOf(app);
     assert.match(type, /^text\/turtle/);
-    assert.match(disposition, /^attachment; filename="southpark\.ttl"$/);
+    assert.match(disposition, /^attachment; filename="towns\.ttl"$/);
     // The same file the build writes from the committed rulebook (ontology/): one writer, the platform's.
-    const dir = tempDir('southpark-owl-');
+    const dir = tempDir('towns-owl-');
     const out = path.join(dir, 'file.ttl');
     execFileSync('python3', [path.join(REPO, 'orchestration/ontology_owl.py'), 'export', committedHub(), out]);
     assert.equal(text, fs.readFileSync(out, 'utf8'));
-    // A term her own Turtle model defines keeps her IRI; a term this rebuild coined is in this ontology's namespace.
-    assert.match(text, /@prefix explainer: <https:\/\/southpark-ontology-explainer\.jessica-tali-7056\.chatgpt\.site\/model#> \./);
-    assert.match(text, /@prefix southpark: <https:\/\/effortlessapi\.github\.io\/effortless-rulebooks\/ns\/southpark#> \./);
-    // (the committed town is the default built-in one: its teacher is a Person, her class, and a Teacher, a class the town carried, in this ontology's namespace)
-    assert.match(text, /southpark:MsCarter a owl:NamedIndividual, explainer:Person, southpark:Teacher ;/);
-    assert.match(text, /southpark:Teacher a owl:Class ;/);
-    assert.match(text, /southpark:isGrandparentOf a owl:ObjectProperty ;\n    rdfs:label "is grandparent of" ;\n    owl:propertyChainAxiom \( southpark:isParentOf southpark:isParentOf \) \./);
-    assert.match(text, /southpark:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;/);
-    assert.match(text, /rdfs:subPropertyOf southpark:isAncestorOf, schema:children ;/);
+    // Every term is in this ontology's own namespace.
+    assert.doesNotMatch(text, /chatgpt\.site|@prefix explainer:/);
+    assert.match(text, /@prefix towns: <https:\/\/effortlessapi\.github\.io\/effortless-rulebooks\/ns\/towns#> \./);
+    // (the committed town is the default built-in one: its teacher is a Person and a Teacher, a class the town carried)
+    assert.match(text, /towns:MsCarter a owl:NamedIndividual, towns:Person, towns:Teacher ;/);
+    assert.match(text, /towns:Teacher a owl:Class ;/);
+    assert.match(text, /towns:isGrandparentOf a owl:ObjectProperty ;\n    rdfs:label "is grandparent of" ;\n    owl:propertyChainAxiom \( towns:isParentOf towns:isParentOf \) \./);
+    assert.match(text, /towns:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;/);
+    assert.match(text, /rdfs:subPropertyOf towns:isAncestorOf, schema:children ;/);
   } finally { app.stop(); }
 });
 
 test('what is written follows the live rows: a fact stated on the page, and only the axioms of the rules that are on', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
-    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'attends', object: 'South Park Elementary' });
+    await app.api('POST', '/api/facts', { subject: 'Dax', property: 'attends', object: 'Bremen Elementary' });
     const { text } = await turtleOf(app);
-    const kyle = text.split('\n\n').find((block) => block.startsWith('southpark:Kyle a owl:NamedIndividual'));
-    assert.match(kyle, /\n    explainer:attends explainer:SouthParkElementary \.$/, 'the new fact is in the file, on Kyle');
+    const dax = text.split('\n\n').find((block) => block.startsWith('towns:Dax a owl:NamedIndividual'));
+    assert.match(dax, /\n    towns:attends towns:BremenElementary \.$/, 'the new fact is in the file, on Dax');
     // As a reasoner is asked: with every rule off (version 1 has some on, so Start blank first), no axiom that a rule answers for.
     await app.api('POST', '/api/scenarios/blank/run', {});
     const off = (await turtleOf(app, '?switched=1')).text;
-    for (const axiom of ['owl:inverseOf', 'owl:SymmetricProperty', 'owl:TransitiveProperty', 'owl:propertyChainAxiom', 'owl:propertyDisjointWith', 'rdfs:domain', 'rdfs:subPropertyOf southpark:']) {
+    for (const axiom of ['owl:inverseOf', 'owl:SymmetricProperty', 'owl:TransitiveProperty', 'owl:propertyChainAxiom', 'owl:propertyDisjointWith', 'rdfs:domain', 'rdfs:subPropertyOf towns:']) {
       assert.ok(!off.includes(axiom), `${axiom} is written with its rule off`);
     }
     assert.match(off, /rdfs:range xsd:integer/, 'what a value is stays: it is no rule\'s to switch');
@@ -85,30 +85,68 @@ test('a downloaded file imported again changes nothing; an edited one is the mat
 
     // Edited the way an ontologist would in a text editor: a new person, a fact about him, a property made transitive.
     const edited = text
-      .replace('southpark:Kyle a owl:NamedIndividual ;', 'southpark:Kenny a owl:NamedIndividual ;\n    rdfs:label "Kenny" ;\n    southpark:isFriendOf southpark:Kyle .\n\nsouthpark:Kyle a owl:NamedIndividual ;')
-      .replace('southpark:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty ;', 'southpark:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;');
+      .replace('towns:Dax a owl:NamedIndividual ;', 'towns:Milo a owl:NamedIndividual ;\n    rdfs:label "Milo" ;\n    towns:isFriendOf towns:Dax .\n\ntowns:Dax a owl:NamedIndividual ;')
+      .replace('towns:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty ;', 'towns:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;');
     assert.notEqual(edited, text);
     const taken = await importTurtle(edited);
     assert.ok(taken.ok, taken.error);
     assert.ok(taken.rows > 0 && taken.changes.total > 0);
     assert.match(taken.message, /Review/);
-    assert.deepEqual(taken.imported.Things.added, ['Kenny']);
+    assert.deepEqual(taken.imported.Things.added, ['Milo']);
     const page = await app.api('GET', '/api/page');
-    assert.ok(page.things.some((t) => t.label === 'Kenny'), 'Kenny is in the town');
-    assert.ok(page.facts.some((f) => f.subject_label === 'Kenny' && f.property_label === 'is friend of' && f.object_text === 'Kyle' && f.is_in_effect), 'and his fact is stated');
+    assert.ok(page.things.some((t) => t.label === 'Milo'), 'Milo is in the town');
+    assert.ok(page.facts.some((f) => f.subject_label === 'Milo' && f.property_label === 'is friend of' && f.object_text === 'Dax' && f.is_in_effect), 'and his fact is stated');
     const friend = (await app.api('GET', '/api/town-admin/tables/Properties')).rows.find((r) => r.PropertyId === 'isFriendOf');
     assert.equal(friend.IsTransitive, true);
     assert.ok((await app.api('GET', '/api/town-admin/changes')).unsavedTotal > 0, 'unsaved, like an Excel import');
-    // The rules read the new axiom at once: Kenny, Kyle and Stan are friends all round (symmetric, then transitive).
+    // The rules read the new axiom at once: Milo, Dax and Donny are friends all round (symmetric, then transitive).
     await app.api('POST', '/api/rules/symmetric/switch', { on: true });
     const after = (await app.api('POST', '/api/rules/transitive/switch', { on: true })).page;
-    assert.ok(after.edges.some((e) => e.subject_label === 'Kenny' && e.property === 'isFriendOf' && e.object_text === 'Stan' && e.is_conclusion));
+    assert.ok(after.edges.some((e) => e.subject_label === 'Milo' && e.property === 'isFriendOf' && e.object_text === 'Donny' && e.is_conclusion));
     assert.equal(after.graph.is_complete, true);
     // And the file written now, imported, is again no change.
     assert.equal((await importTurtle((await turtleOf(app)).text)).rows, 0, 'a reader\'s unsaved changes are not the file\'s');
     await app.api('POST', '/api/town-admin/discard');
-    assert.ok(!(await app.api('GET', '/api/page')).things.some((t) => t.label === 'Kenny'), 'Discard puts the town back');
+    assert.ok(!(await app.api('GET', '/api/page')).things.some((t) => t.label === 'Milo'), 'Discard puts the town back');
   } finally { app.stop(); }
+});
+
+// The classes the rulebook defines (its ClassDefinitions rows: a big school, somebody at one) are in the file an ontologist opens, as the
+// equivalences they are, since 2026-12-18 (until then only the model written by hand said them, in a file nobody was shown). The number a
+// definition takes from the town's setting is pinned at its value; the individuals are declared distinct, because a least number counts
+// them; a definition that counts over the facts in hand (an empty building) is no OWL and is left out. Read back, the file is the same
+// rows; a number edited in it is the town's setting; and the file a reasoner is asked to hold the RULES against says no definition.
+test('the file says the classes the rulebook defines, and a number edited in it is the town\'s setting', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    const world = async () => (await app.api('GET', '/api/town')).world;
+    const definitions = async () => (await app.api('GET', '/api/town-admin/tables/ClassDefinitions')).rows;
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 2 } }] });
+    await app.api('POST', '/api/town-admin/save', { name: 'Two make a big school' });
+    const before = await definitions();
+    const { text } = await turtleOf(app);
+    assert.match(text, /towns:BigSchool owl:equivalentClass \[ a owl:Class ; owl:intersectionOf \( towns:School \[ a owl:Restriction ; owl:onProperty \[ owl:inverseOf towns:attends \] ; owl:minQualifiedCardinality "2"\^\^xsd:nonNegativeInteger ; owl:onClass towns:Student \] \) \] \./, 'Big school, as OWL says it');
+    assert.match(text, /towns:BigSchoolStudent owl:equivalentClass \[ a owl:Restriction ; owl:onProperty towns:attends ; owl:someValuesFrom towns:BigSchool \] \./);
+    assert.match(text, /a owl:AllDifferent/, 'the individuals are declared distinct: the definition counts them');
+    assert.doesNotMatch(text, /EmptyBuilding/, 'a count over the facts in hand is no OWL');
+    assert.doesNotMatch((await turtleOf(app, '?switched=1')).text, /BigSchool|AllDifferent/, 'the file a reasoner holds the rules against says no definition');
+
+    const same = await importTurtle(text);
+    assert.ok(same.ok, same.error);
+    assert.equal(same.rows, 0, 'read back, the file says what the rows say');
+    assert.deepEqual(await definitions(), before);
+
+    const edited = text.replace('owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger', 'owl:minQualifiedCardinality "4"^^xsd:nonNegativeInteger');
+    assert.notEqual(edited, text);
+    const taken = await importTurtle(edited);
+    assert.ok(taken.ok, taken.error);
+    assert.equal((await world()).BigSchoolMinSize, 4, 'the number edited in the file is the town\'s setting');
+    assert.deepEqual(await definitions(), before, 'and the definition still takes its number from the setting');
+    assert.ok(taken.changes.total > 0, 'an unsaved change, to review');
+    assert.match((await turtleOf(app)).text, /owl:minQualifiedCardinality "4"\^\^xsd:nonNegativeInteger/, 'and the file written now says 4');
+  } finally {
+    app.stop();
+  }
 });
 
 test('a file that says what this ontology cannot hold is refused whole, in words, and nothing changes', async () => {
@@ -116,7 +154,7 @@ test('a file that says what this ontology cannot hold is refused whole, in words
   try {
     const { text } = await turtleOf(app);
     const before = (await app.api('GET', '/api/rows'));
-    const refused = await importTurtle(text + '\nexplainer:Person rdfs:subClassOf [ a owl:Restriction ; owl:onProperty southpark:hasAge ; owl:someValuesFrom xsd:integer ] .\nsouthpark:Marvin owl:sameAs southpark:Randy .\n');
+    const refused = await importTurtle(text + '\ntowns:Person rdfs:subClassOf [ a owl:Restriction ; owl:onProperty towns:hasGradeLevel ; owl:someValuesFrom xsd:integer ] .\ntowns:Otto owl:sameAs towns:Martin .\n');
     assert.equal(refused.ok, false);
     assert.match(refused.error, /cannot hold/);
     assert.match(refused.error, /sameAs/);
@@ -129,7 +167,7 @@ test('a file that says what this ontology cannot hold is refused whole, in words
 });
 
 test('the build\'s ontology/ file and the published namespace are the export of the committed rulebook', () => {
-  const dir = tempDir('southpark-owl-');
+  const dir = tempDir('towns-owl-');
   const out = path.join(dir, 'file.ttl');
   execFileSync('python3', [path.join(REPO, 'orchestration/ontology_owl.py'), 'export', committedHub(), out]);
   const expected = fs.readFileSync(out, 'utf8');
@@ -142,7 +180,7 @@ test('the build\'s ontology/ file and the published namespace are the export of 
     const folder = step.RelativePath.split('/').filter(Boolean).pop();
     assert.ok(!substrates.has(folder) || graded.has(folder), `the step ${step.Name} writes into ${step.RelativePath}: a folder named after the conformance substrate ${folder}`);
   }
-  assert.equal(fs.readFileSync(path.join(REPO, 'docs/ns/southpark/southpark.ttl'), 'utf8'), expected, 'run python3 tools/publish-namespace.py');
+  assert.equal(fs.readFileSync(path.join(REPO, 'docs/ns/towns/towns.ttl'), 'utf8'), expected, 'run python3 tools/publish-namespace.py');
 });
 
 // A published site's Python starts with no rdflib. The export reads its own Turtle to give the file its version
@@ -152,11 +190,11 @@ test('the build\'s ontology/ file and the published namespace are the export of 
 test('the OWL download works on a Python that has no rdflib of its own, before anything else has asked for it', async () => {
   const real = execFileSync('python3', ['-c', 'import sys; print(sys.executable)'], { encoding: 'utf8' }).trim();
   const tag = execFileSync(real, ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim();
-  const pydeps = path.join(os.tmpdir(), `southpark-pydeps-${tag}`);   // the folder engines.mjs installs into for this python3
+  const pydeps = path.join(os.tmpdir(), `towns-pydeps-${tag}`);   // the folder engines.mjs installs into for this python3
   const has = () => { try { execFileSync(real, ['-S', '-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'], { env: { ...process.env, PYTHONPATH: pydeps }, stdio: 'ignore' }); return true; } catch { return false; } };
   // What the app installs for itself on a site (engines.mjs); made here once, since the bare Python below has no pip.
   if (!has()) execFileSync(real, ['-m', 'pip', 'install', '--quiet', '--target', pydeps, 'rdflib', 'pyoxigraph', 'pyshacl'], { stdio: 'inherit' });
-  const bin = tempDir('southpark-bare-python-');
+  const bin = tempDir('towns-bare-python-');
   fs.writeFileSync(path.join(bin, 'python3'), `#!/bin/sh\nexec "${real}" -S "$@"\n`, { mode: 0o755 });   // -S: no site-packages
   assert.throws(() => execFileSync(path.join(bin, 'python3'), ['-c', 'import rdflib'], { stdio: 'ignore', env: { ...process.env, PYTHONPATH: '' } }),
     'this Python still finds rdflib without site-packages: the test proves nothing here');
@@ -164,7 +202,7 @@ test('the OWL download works on a Python that has no rdflib of its own, before a
   try {
     const { text, disposition } = await turtleOf(app);
     assert.match(text, /a owl:Ontology/);
-    assert.match(disposition, /filename="southpark\.ttl"/);
+    assert.match(disposition, /filename="towns\.ttl"/);
   } finally { await app.stop(); }
 });
 
@@ -176,9 +214,9 @@ test('the OWL download works on a Python that has no rdflib of its own, before a
 test('a Python that has the packages of its own uses them, whatever another Python left in the installed folder', async (t) => {
   try { execFileSync('python3', ['-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'], { stdio: 'ignore' }); }
   catch { return t.skip('this python3 has not the packages of its own: the case does not arise here'); }
-  const tmp = tempDir('southpark-pydeps-left-');
+  const tmp = tempDir('towns-pydeps-left-');
   const tag = execFileSync('python3', ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim();
-  for (const dir of ['southpark-pydeps', `southpark-pydeps-${tag}`]) {
+  for (const dir of ['towns-pydeps', `towns-pydeps-${tag}`]) {
     for (const pkg of ['rdflib', 'pyshacl']) {
       fs.mkdirSync(path.join(tmp, dir, pkg), { recursive: true });
       fs.writeFileSync(path.join(tmp, dir, pkg, '__init__.py'), 'raise ImportError("a package another python3 left here")\n');
@@ -191,20 +229,3 @@ test('a Python that has the packages of its own uses them, whatever another Pyth
   } finally { await app.stop(); }
 });
 
-// Two downloads were both labelled "OWL" (SLICE-PLAN.md, step 5): the ontology's own, from the header's More on tabs 1
-// to 3, which Import OWL beside it takes back; and the town's model, on the OWL and SHACL page, which nothing imports
-// yet. A reader could not tell which file was which. Each now says what it is.
-test('the two OWL downloads say which is which: the ontology (it comes back) and the town\'s model (read only)', () => {
-  const words = (file, id) => {
-    const rb = JSON.parse(fs.readFileSync(path.join(PROJECT, file), 'utf8'));
-    const row = rb.PageTexts.data.find((r) => r.PageTextId === id);
-    assert.ok(row, `${file} has no PageTexts row ${id}`);
-    return row.Text;
-  };
-  const ontology = words('effortless-rulebook/effortless-rulebook.json', 'owl-download');
-  const town = words('talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json', 'ontology-download-owl');
-  assert.notEqual(ontology, town);
-  assert.match(ontology, /ontology/i, `the header's download names the ontology: "${ontology}"`);
-  assert.match(town, /town/i, `the OWL and SHACL page's download names the town: "${town}"`);
-  assert.match(town, /read only/i, `the town's file says it does not come back: "${town}"`);
-});

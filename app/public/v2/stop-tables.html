@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Effortless Towns: the town's tables</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/sdlaf.css">
+<link rel="stylesheet" href="/v2/framed.css">
+</head>
+<!-- The left side of the stop Postgres database: the town as the tables the platform writes from the stored rulebook
+     (the build step towntables, here for the rows as they are now), one table at a time, with every value the chosen
+     engine computed. A fact is a row and a rule is a column: a stated fact is a box of its row, ticked here like
+     anywhere else. No table is named in this page: which there are, which field says a fact was stated and which
+     column is which property are rows of the tables themselves. -->
+<body class="town">
+<div id="app-header"></div>
+<section id="tab-model" class="tab">
+  <nav id="model-index" class="model-index"></nav>
+  <div id="model"></div>
+</section>
+<script src="/admin-shared.js"></script>
+<script src="/v2/stop-tables.js"></script>
+</body>
+</html>

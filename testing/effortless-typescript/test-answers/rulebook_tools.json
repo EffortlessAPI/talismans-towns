@@ -45,7 +45,7 @@
     "adds": "The generated editor for tables, fields and formulas, opened on the concept rulebook, with its own database and API. Its Save writes the concept rulebook file, and this app takes it into the ontology as the next version.",
     "href": "editor",
     "link_text": "Open the concept rulebook editor",
-    "sort_order": 9,
+    "sort_order": 10,
     "form": "concept",
     "name": "Rulebook editor"
   },
@@ -68,6 +68,16 @@
     "sort_order": 3,
     "form": "concept",
     "name": "Explainer"
+  },
+  {
+    "rulebook_tool_id": "concept-linkml",
+    "label": "LinkML, both ways",
+    "adds": "The concept tables as a LinkML schema (a class per class and per property of the ontology) and their rows as LinkML data. Import the data again: the edits come back as the matching changes of the ontology.",
+    "href": null,
+    "link_text": null,
+    "sort_order": 9,
+    "form": "concept",
+    "name": "LinkML, both ways"
   },
   {
     "rulebook_tool_id": "concept-ontology",
@@ -95,7 +105,7 @@
     "adds": "One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save.",
     "href": "/file.html?form=concept",
     "link_text": "Open the file",
-    "sort_order": 10,
+    "sort_order": 11,
     "form": "concept",
     "name": "The rulebook"
   },
@@ -145,7 +155,7 @@
     "adds": "The generated editor for tables, fields and formulas, with its own database and API. Its Save writes the rulebook file, and this app takes it in as the next version.",
     "href": "editor",
     "link_text": "Open the rulebook editor",
-    "sort_order": 9,
+    "sort_order": 10,
     "form": "ontology",
     "name": "Rulebook editor"
   },
@@ -170,6 +180,16 @@
     "name": "Explainer"
   },
   {
+    "rulebook_tool_id": "linkml",
+    "label": "LinkML, both ways",
+    "adds": "The rulebook as a LinkML schema (a class per table, an attribute per field, each formula carried as it is written) and its rows as LinkML data, which LinkML's own validator accepts. Download either, edit the data, and import it again.",
+    "href": null,
+    "link_text": null,
+    "sort_order": 9,
+    "form": "ontology",
+    "name": "LinkML, both ways"
+  },
+  {
     "rulebook_tool_id": "owl",
     "label": "OWL, both ways",
     "adds": "The ontology as the OWL an ontologist opens: classes, properties with their axioms, the individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. Download it as Turtle, import a Turtle file, or ask HermiT whether it concludes what this page concludes.",
@@ -185,58 +205,68 @@
     "adds": "One JSON file holds the whole model, one field or one row per line. Everything on this page is built from it.",
     "href": "/file.html?form=ontology",
     "link_text": "Open the file",
-    "sort_order": 10,
+    "sort_order": 11,
     "form": "ontology",
     "name": "The rulebook"
   },
   {
-    "rulebook_tool_id": "sdlaf-docs",
+    "rulebook_tool_id": "tables-docs",
     "label": "Documentation in 16 languages",
-    "adds": "Every table, field and rule of the model's rulebook in plain language, generated from it.",
-    "href": "/sdlaf-model/rulespeak/rulespeak.html",
+    "adds": "Every table, field and rule of the town's tables in plain language, generated from them.",
+    "href": "/town-docs/documentation.html",
     "link_text": "Read the documentation",
     "sort_order": 4,
-    "form": "sdlaf",
+    "form": "tables",
     "name": "Documentation in 16 languages"
   },
   {
-    "rulebook_tool_id": "sdlaf-editor",
+    "rulebook_tool_id": "tables-editor",
     "label": "Rulebook editor",
-    "adds": "The generated editor for tables, fields and formulas, opened on the model's rulebook, with its own database and API.",
+    "adds": "The generated editor for tables, fields and formulas, opened on the town's tables as they are now, with its own database and API. What it saves comes back as the town's facts, rule switches and settings.",
     "href": "editor",
-    "link_text": "Open the model's rulebook editor",
-    "sort_order": 8,
-    "form": "sdlaf",
+    "link_text": "Open the tables' rulebook editor",
+    "sort_order": 9,
+    "form": "tables",
     "name": "Rulebook editor"
   },
   {
-    "rulebook_tool_id": "sdlaf-explainer",
+    "rulebook_tool_id": "tables-explainer",
     "label": "Explainer",
-    "adds": "The model's own explainer: its tables and fields as a graph, with each one's rule in plain words and the values it comes from.",
-    "href": "/sdlaf-model/explainer/rulebook-explainer-dag/pages/index.html",
+    "adds": "The tables' own explainer: every table and field as a graph, with each one's rule in plain words and the values it comes from. It is what opens behind a concluded fact on the graph and the cards.",
+    "href": "/town-tables/explainer/rulebook-explainer-dag/pages/index.html",
     "link_text": "Open the explainer",
     "sort_order": 3,
-    "form": "sdlaf",
+    "form": "tables",
     "name": "Explainer"
   },
   {
-    "rulebook_tool_id": "sdlaf-rulebook",
+    "rulebook_tool_id": "tables-linkml",
+    "label": "LinkML, both ways",
+    "adds": "The town's tables as a LinkML schema, each formula carried as it is written, and their rows as LinkML data. Import the data again: what you changed comes back as the town's facts, rule switches and settings.",
+    "href": null,
+    "link_text": null,
+    "sort_order": 8,
+    "form": "tables",
+    "name": "LinkML, both ways"
+  },
+  {
+    "rulebook_tool_id": "tables-rulebook",
     "label": "The rulebook",
-    "adds": "One JSON file holds the model's rulebook, one field or one row per line. Save writes it with the ontology's.",
-    "href": "/file.html?form=sdlaf",
+    "adds": "The town's tables as one rulebook, written from the rows as they are now: Individuals, a table for each property, and the formulas that conclude what the ontology's axioms state. Nothing in it is written by hand.",
+    "href": "/file.html?form=tables",
     "link_text": "Open the file",
-    "sort_order": 9,
-    "form": "sdlaf",
+    "sort_order": 10,
+    "form": "tables",
     "name": "The rulebook"
   },
   {
-    "rulebook_tool_id": "sdlaf-xlsx",
+    "rulebook_tool_id": "tables-xlsx",
     "label": "Excel, both ways",
-    "adds": "Export the model's tables as a workbook, edit it, and import it again: the edits come back as her facts.",
+    "adds": "Export the town's tables as a workbook, edit it, and import it again. The platform writes the tables from the stored rulebook, and every cell that concludes something is a formula it made from an axiom; what you change comes back as the town's facts, rule switches and settings.",
     "href": null,
     "link_text": null,
     "sort_order": 7,
-    "form": "sdlaf",
+    "form": "tables",
     "name": "Excel, both ways"
   },
   {

@@ -11,18 +11,15 @@ the explainer opens behind a conclusion is its rule application, not a ladder of
 what a further round would conclude, so too few rounds is said on the page, never passed over; this tool is how
 more are added.
 
-    python3 tools/set-rounds.py           say how many rounds the rulebook and the town have
+    python3 tools/set-rounds.py           say how many rounds the rulebook has
     python3 tools/set-rounds.py 8         write the fields for eight rounds (and remove a ninth if there is one)
 
-The town (talismans-southpark-sdlaf/) applies its Transitive rule in rounds too (Ancestries.CountOfPathsInRound<n>
-and HoldsAfterRound<n>, AncestryPaths.Upper/LowerHoldsAfterRound<n-1> and FiresInRound<n>Unit), and the two always
-have the same number: this tool writes both. With the same number the town reaches at least as far as the ontology
-(its parent links need no round of their own), so whenever the ontology's Graphs.IsComplete is true the two say
-the same. Its Reasoning.CountOfPendingAncestries says when the town's rounds were not enough.
+The town's tables (town-tables/, written by the platform from this rulebook) need no rounds: their transitive rule is
+a closure, at any depth.
 
-It writes the two rulebook files' schema and the Postgres steps' memo_fields in the two effortless.json files, and
-nothing else: run `effortless build` in the town and then here afterwards. A two-premise rule doubles its reach
-each round, so a transitive property reaches 2^(n-1) links by round n (the town's 2^n). Firings.OrderKey holds the
+It writes the rulebook file's schema and the Postgres step's memo_fields in effortless.json, and nothing else: build
+afterwards (tools/build.sh). A two-premise rule doubles its reach each round, so a transitive property reaches
+2^(n-1) links by round n. Firings.OrderKey holds the
 round times 10^15 and must stay under 2^53: at most 8.
 """
 import json
@@ -38,16 +35,12 @@ import os  # noqa: E402
 # The project's own two files; RULEBOOK_PATH and EFFORTLESS_JSON name copies (the test of this tool works on copies).
 RULEBOOK = Path(os.environ.get("RULEBOOK_PATH") or PROJECT / "effortless-rulebook" / "effortless-rulebook.json")
 BUILD = Path(os.environ.get("EFFORTLESS_JSON") or PROJECT / "effortless.json")
-# The town's two files; SDLAF_RULEBOOK_PATH and SDLAF_EFFORTLESS_JSON name copies.
-TOWN = Path(os.environ.get("SDLAF_RULEBOOK_PATH") or PROJECT / "talismans-southpark-sdlaf" / "effortless-rulebook" / "talismans-southpark-sdlaf-rulebook.json")
-TOWN_BUILD = Path(os.environ.get("SDLAF_EFFORTLESS_JSON") or PROJECT / "talismans-southpark-sdlaf" / "effortless.json")
 MOST = 8
 ORDINAL = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth"}
 NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 OPEN = (" Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement "
         "does not say that its opposite is true).")
 ROUND_FIELD = re.compile(r"^(CountOfFiringsInRound|HoldsAfterRound|FirstHoldsAfterRound|SecondHoldsAfterRound|FiredInRound)(\d+)(Unit)?$")
-TOWN_ROUND_FIELD = re.compile(r"^(CountOfPathsInRound|HoldsAfterRound|UpperHoldsAfterRound|LowerHoldsAfterRound|FiresInRound)(\d+)(Unit)?$")
 
 
 def field(name, kind, datatype, formula, description, nullable=True):
@@ -202,10 +195,6 @@ def set_memo_fields(build, count, n):
     build.write_text(text.replace(found.group(0), "memo_fields=" + ",".join(fields)), encoding="utf-8")
 
 
-def town_rounds_of(town):
-    return max(int(m.group(2)) for f in town["Ancestries"]["schema"] if (m := TOWN_ROUND_FIELD.match(f["name"])) and m.group(1) == "CountOfPathsInRound")
-
-
 def set_description(rulebook, table, pattern, text):
     """One sentence of a table's description, which names the number of rounds, written for the new number."""
     description, found = re.subn(pattern, text, rulebook[table]["Description"])
@@ -214,56 +203,11 @@ def set_description(rulebook, table, pattern, text):
     rulebook[table]["Description"] = description
 
 
-def write_town_rounds(town, n):
-    """The town's Transitive rule in n rounds. Its first round joins the ancestries that hold before any round (stated,
-    or a parent with the Subproperty rule on), so round r reaches every line of up to 2^r links."""
-    ancestries, lookups, fires = [], [], []
-    for r in range(1, n + 1):
-        before = "{{HoldsDirectly}}" if r == 1 else f"{{{{HoldsAfterRound{r - 1}}}}}"
-        ancestries.append(field(f"CountOfPathsInRound{r}", "aggregation", "integer",
-                                f"=SUMIFS(AncestryPaths!{{{{FiresInRound{r}Unit}}}}, AncestryPaths!{{{{Whole}}}}, Ancestries!{{{{AncestryId}}}})",
-                                f"Paths that conclude this ancestry in the {ORDINAL[r]} round.", nullable=False))
-        ancestries.append(field(f"HoldsAfterRound{r}", "calculated", "boolean",
-                                f"=IF(OR({before}, {{{{CountOfPathsInRound{r}}}}} > 0), TRUE())",
-                                f"TRUE when the ancestry holds by the end of the {ORDINAL[r]} round: every line of up to {2 ** r} links. "
-                                "TRUE or not known, never FALSE."))
-        if r < n:
-            for which in ("Upper", "Lower"):
-                lookups.append(field(f"{which}HoldsAfterRound{r}", "lookup", "boolean",
-                                     f"=INDEX(Ancestries!{{{{HoldsAfterRound{r}}}}}, MATCH({{{{{which}}}}}, Ancestries!{{{{AncestryId}}}}, 0))",
-                                     f"Whether the {which.lower()} ancestry holds after the {ORDINAL[r]} round."))
-        upper, lower = ("{{UpperHoldsDirectly}}", "{{LowerHoldsDirectly}}") if r == 1 else \
-            (f"{{{{UpperHoldsAfterRound{r - 1}}}}}", f"{{{{LowerHoldsAfterRound{r - 1}}}}}")
-        fires.append(field(f"FiresInRound{r}Unit", "calculated", "integer",
-                           f"=IF(AND({{{{TransitiveIsOn}}}}, {upper}, {lower}), 1, 0)",
-                           f"1 when the Transitive rule is on and both halves hold going into the {ORDINAL[r]} round.", nullable=False))
-    replace_block(town, "Ancestries", ancestries, "HoldsDirectly", TOWN_ROUND_FIELD)
-    replace_two_blocks(town, "AncestryPaths", TOWN_ROUND_FIELD, "FiresInRound", lookups, fires)
-    set_formula(town, "Ancestries", "Holds", f"=IF({{{{HoldsAfterRound{n}}}}}, TRUE())")
-    set_formula(town, "Ancestries", "IsPending", "={{CountOfPendingPaths}} > 0",
-                f"True when the Transitive rule concludes this ancestry and {NUMBER[n]} rounds did not reach it.")
-    set_formula(town, "AncestryPaths", "PendingUnit", "=IF(AND({{TransitiveIsOn}}, {{UpperHolds}}, {{LowerHolds}}, NOT({{WholeHolds}})), 1, 0)",
-                f"1 when the Transitive rule is on and both halves hold, and the whole does not: {NUMBER[n]} rounds were not enough to reach it.")
-    set_formula(town, "Reasoning", "CountOfPendingAncestries",
-                "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsPending}}, TRUE())",
-                f"Ancestors the Transitive rule concludes and {NUMBER[n]} rounds did not reach (a line of more than {2 ** n} links).")
-    following = ORDINAL[n + 1]
-    set_description(town, "Ancestries", r"The Transitive rule is applied in \w+ rounds?, each doubling the reach, and Reasoning\.IsComplete says whether an? \w+ would add anything\.",
-                    f"The Transitive rule is applied in {NUMBER[n]} rounds, each doubling the reach, and Reasoning.IsComplete says whether "
-                    f"{'an' if following[0] in 'aeiou' else 'a'} {following} would add anything.")
-    set_description(town, "AncestryPaths", r"so the reach doubles[^.]*\.",
-                    f"so the reach doubles: two links after the first, four after the second, up to {2 ** n} after the {ORDINAL[n]}.")
-
-
 def main(argv):
     rulebook = rulebook_layout.parse(RULEBOOK.read_text(encoding="utf-8"))
-    town = rulebook_layout.parse(TOWN.read_text(encoding="utf-8"))
-    have, town_has = rounds_of(rulebook), town_rounds_of(town)
+    have = rounds_of(rulebook)
     if not argv:
-        print(f"{RULEBOOK.name} applies every rule {have} times; {TOWN.name} applies its Transitive rule {town_has} times.")
-        if have != town_has:
-            print("They differ: run this tool with the number both should have.")
-            return 1
+        print(f"{RULEBOOK.name} applies every rule {have} times.")
         return 0
     if len(argv) != 1 or not argv[0].isdigit() or not 1 <= int(argv[0]) <= MOST:
         raise SystemExit(f"Give the number of rounds, 1 to {MOST} (Firings.OrderKey holds the round times 10^15 and must stay under 2^53).")
@@ -275,13 +219,9 @@ def main(argv):
                            "Description": "How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)."})
     write_rounds(rulebook, n)
     number_orders(rulebook)
-    write_town_rounds(town, n)
     rulebook_layout.write_rulebook(rulebook, RULEBOOK)
-    rulebook_layout.write_rulebook(town, TOWN)
     set_memo_fields(BUILD, "Statements.CountOfFiringsInRound", n)
-    set_memo_fields(TOWN_BUILD, "Ancestries.CountOfPathsInRound", n)
-    print(f"{RULEBOOK.name}: {have} rounds before, {n} now. {TOWN.name}: {town_has} before, {n} now. "
-          "Run effortless build in talismans-southpark-sdlaf/, then here.")
+    print(f"{RULEBOOK.name}: {have} rounds before, {n} now. Build (tools/build.sh).")
     return 0
 
 

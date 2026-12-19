@@ -12,9 +12,9 @@ import { openPage } from './browser.mjs';
 
 const PORT = 43253;
 const env = () => {
-  const dir = tempDir('southpark-take-'), file = path.join(dir, path.basename(townHub()));
+  const dir = tempDir('towns-take-'), file = path.join(dir, path.basename(townHub()));
   fs.copyFileSync(townHub(), file);
-  return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' };
+  return { RULEBOOK_PATH: file };
 };
 const facts = async (app) => (await app.api('GET', '/api/rows')).Statements.filter((r) => r.IsStated).map((r) => r.StatementId).sort();
 const rules = async (app) => Object.fromEntries((await app.api('GET', '/api/rows')).Rules.map((r) => [r.RuleId, !!r.IsEnabled]));
@@ -30,10 +30,10 @@ test('switching versions moves no row of the versions page: every row holds the 
   const geometry = `[...document.querySelectorAll('#list tr')].map((tr) => { const r = tr.getBoundingClientRect(); return [tr.querySelector('td').textContent, Math.round(r.top), Math.round(r.height)]; })`;
   try {
     await page.size(1300, 900);
-    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Shelly' });
-    await app.api('POST', '/api/town-admin/save', { name: 'Shelly is a friend of Kyle' });
-    await app.api('POST', '/api/facts', { subject: 'Shelly', property: 'isFriendOf', object: 'Marvin' });
-    await app.api('POST', '/api/town-admin/save', { name: 'Shelly is a friend of Marvin as well' });
+    await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Tessa' });
+    await app.api('POST', '/api/town-admin/save', { name: 'Tessa is a friend of Dax' });
+    await app.api('POST', '/api/facts', { subject: 'Tessa', property: 'isFriendOf', object: 'Otto' });
+    await app.api('POST', '/api/town-admin/save', { name: 'Tessa is a friend of Otto as well' });
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 3 && document.querySelector('#list tr.here td').textContent === 'v3'`, 'three versions, at v3');
     await new Promise((r) => setTimeout(r, 1500));   // (the header finishes drawing its line under the page: measured before that, the rows were 36 px higher than after the switch)
@@ -55,12 +55,12 @@ test('switching to a version in the line of stops goes back to the street, on th
   const page = await openPage(`http://127.0.0.1:${PORT + 7}/versions.html`);
   try {
     await page.size(1300, 900);
-    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Shelly' });
-    await app.api('POST', '/api/town-admin/save', { name: 'Shelly is a friend of Kyle' });
+    await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Tessa' });
+    await app.api('POST', '/api/town-admin/save', { name: 'Tessa is a friend of Dax' });
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 2 && document.querySelector('#list tr.here td').textContent === 'v2'`, 'two versions, at v2');
     await page.run(`document.querySelector('[data-switch="1"]').click()`);
-    await page.until(`location.pathname === '/v2/' && new URLSearchParams(location.search).get('stop') === 'southpark'`, 'the street');
+    await page.until(`location.pathname === '/v2/' && new URLSearchParams(location.search).get('stop') === 'street'`, 'the street');
     assert.equal(Number((await app.api('GET', '/api/versions')).current), 1, 'and the rows are at version 1');
   } finally { await page.close(); app.stop(); }
 });

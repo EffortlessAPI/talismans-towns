@@ -73,7 +73,7 @@ export function liveRoot(repoRoot) {
 // its own) were read before 3.13's own, pyshacl could not be imported, and OWL stopped ("OWL needs the
 // Python packages ...") in an app whose Python had everything.
 let pydepsDir = null;
-const pydeps = () => (pydepsDir ??= path.join(os.tmpdir(), `southpark-pydeps-${execFileSync('python3', ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim()}`));
+const pydeps = () => (pydepsDir ??= path.join(os.tmpdir(), `towns-pydeps-${execFileSync('python3', ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim()}`));
 let packages = null, ownPackages = false;
 export const pythonEnv = () => (ownPackages ? { ...process.env } : { ...process.env, PYTHONPATH: [pydeps(), process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
 export function ensurePythonPackages() {
@@ -154,9 +154,12 @@ class TypeScriptSdkEngine {
       if (reload) {
         // Node keeps a module for good by its address, so the rebuilt SDK is imported from a copy named for what
         // its sources say (its runtime beside it, which the module also keeps).
-        const copy = path.join(os.tmpdir(), `southpark-sdk-${hash.slice(0, 16)}`);
+        const copy = path.join(os.tmpdir(), `towns-sdk-${hash.slice(0, 16)}`);
         fs.mkdirSync(copy, { recursive: true });
         for (const f of ['erb_sdk.js', 'erb_runtime.js']) fs.copyFileSync(path.join(path.dirname(built), f), path.join(copy, f));
+        // ... and the package.json that says what kind of modules they are: without it Node reads them as CommonJS and refuses
+        // their imports ("Cannot use import statement outside a module", to every request after a build, until 2026-12-18).
+        fs.copyFileSync(path.join(this.folder, 'package.json'), path.join(copy, 'package.json'));
         entry = path.join(copy, 'erb_sdk.js');
       }
       const sdk = await import(pathToFileURL(entry).href);
@@ -216,8 +219,8 @@ class TypeScriptSdkEngine {
 // OWL: the generated rules run on the live rows by the platform's runner
 // ---------------------------------------------------------------------------
 class LiveSubstrateEngine {
-  constructor({ ws, substrate, projectDir, repoRoot, requires }) {
-    Object.assign(this, { ws, substrate, projectDir, repoRoot, requires });
+  constructor({ ws, substrate, projectDir, repoRoot, requires, rulebookFile = null }) {
+    Object.assign(this, { ws, substrate, projectDir, repoRoot, requires, rulebookFile });
     this.cache = null;       // { version, promise }
     this.lastMs = null;
   }
@@ -227,10 +230,11 @@ class LiveSubstrateEngine {
     return missing.length ? { ok: false, reason: `${missing.join(', ')} is missing; run effortless build in the project` } : { ok: true };
   }
 
-  // The tables the project's rulebook file declares: the runner reads that same file.
+  // The tables the project's rulebook file declares: the runner reads that same file (the one the platform's convention
+  // names, or rulebookFile: a folder whose rulebook a build step writes under a name of its own, which the runner is told).
   declaredTables() {
     const dir = path.join(this.projectDir, 'effortless-rulebook');
-    const file = [`${path.basename(this.projectDir)}-rulebook.json`, 'effortless-rulebook.json'].map((f) => path.join(dir, f)).find((f) => fs.existsSync(f));
+    const file = this.rulebookFile || [`${path.basename(this.projectDir)}-rulebook.json`, 'effortless-rulebook.json'].map((f) => path.join(dir, f)).find((f) => fs.existsSync(f));
     const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
     return new Set(Object.keys(doc).filter((k) => doc[k] && typeof doc[k] === 'object' && Array.isArray(doc[k].schema)));
   }
@@ -239,7 +243,7 @@ class LiveSubstrateEngine {
     const version = this.ws.version;
     if (this.cache && this.cache.version === version) return this.cache.promise;
     const promise = (async () => {
-      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-live-'));
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-live-'));
       try {
         const rowsFile = path.join(dir, 'rows.json'), outFile = path.join(dir, 'out.json');
         // The runner wants exactly the tables the rulebook declares; the app's own database tables
@@ -254,7 +258,7 @@ class LiveSubstrateEngine {
         fs.writeFileSync(rowsFile, JSON.stringify(rows));
         await ensurePythonPackages();
         await runPython([path.join(liveRoot(this.repoRoot), 'orchestration/live_substrates.py'), 'evaluate',
-          '--project-dir', this.projectDir, '--substrate', this.substrate, '--rows', rowsFile, '--out', outFile]);
+          '--project-dir', this.projectDir, '--substrate', this.substrate, '--rows', rowsFile, '--out', outFile, ...(this.rulebookFile ? ['--rulebook', this.rulebookFile] : [])]);
         const result = JSON.parse(fs.readFileSync(outFile, 'utf8'));
         this.lastMs = result.elapsedMs;
         return result.tables;
@@ -306,7 +310,7 @@ class PostgresEngine {
 
   async status() {
     try {
-      const r = await this.pool.query("SELECT count(*)::int AS n FROM information_schema.views WHERE table_schema = 'public' AND table_name LIKE 'vw\\_%'");
+      const r = await this.pool.query("SELECT count(*)::int AS n FROM information_schema.views WHERE table_schema = current_schema() AND table_name LIKE 'vw\\_%'");
       if (r.rows[0].n === 0) return { ok: false, reason: `the database at ${this.databaseUrl} has no vw_* views; load it by building the project ${this.slug} (effortless build there)` };
       return { ok: true };
     } catch (e) {
@@ -318,7 +322,7 @@ class PostgresEngine {
   // from the database itself (never rebuilt from a naming rule).
   async mapping() {
     if (this.names) return this.names;
-    const cols = await this.pool.query("SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public'");
+    const cols = await this.pool.query("SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = current_schema()");
     const byRelation = {};
     for (const { table_name, column_name } of cols.rows) (byRelation[table_name] ||= []).push(column_name);
     const relations = Object.keys(byRelation);
@@ -346,7 +350,7 @@ class PostgresEngine {
   // there, everything is mirrored again and the names are read again.
   sync() {
     this.queue = this.queue.catch(() => {}).then(async () => {
-      const there = await this.pool.query("SELECT relname, oid::text AS id FROM pg_class WHERE relkind = 'r' AND relnamespace = 'public'::regnamespace");
+      const there = await this.pool.query("SELECT relname, oid::text AS id FROM pg_class WHERE relkind = 'r' AND relnamespace = current_schema()::regnamespace");
       const ids = Object.fromEntries(there.rows.map((r) => [r.relname, r.id]));
       if (Object.entries(this.filled).some(([base, id]) => ids[base] !== id)) this.forget();
       const names = await this.mapping();
@@ -358,7 +362,7 @@ class PostgresEngine {
       // This is the cascade, made here because the rows are all this engine's: it can never fail on a key.
       const fks = (await this.pool.query(`SELECT c.relname AS child, p.relname AS parent FROM pg_constraint k
         JOIN pg_class c ON c.oid = k.conrelid JOIN pg_class p ON p.oid = k.confrelid
-        WHERE k.contype = 'f' AND c.relnamespace = 'public'::regnamespace AND c.oid <> p.oid`)).rows;
+        WHERE k.contype = 'f' AND c.relnamespace = current_schema()::regnamespace AND c.oid <> p.oid`)).rows;
       const tableOf = Object.fromEntries(Object.entries(names).filter(([, n]) => n).map(([t, n]) => [n.base, t]));
       const inSet = new Set(changed);
       for (let grew = true; grew;) {
@@ -457,12 +461,15 @@ export const mirrorOf = (options) => new PostgresEngine(options);
 // databaseUrl its database. Which engines there are is the Engines table of the app's
 // rulebook (engineRows); a second rulebook of the same app (the SDLAF model) is run by the
 // same engines over its own rows, folder and database.
-export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRows = () => ws.rows('Engines') }) {
+// rulebookFile: the rulebook the substrates were generated from, when it is not where the platform's convention puts it
+// (the town's tables, which a build step writes from the stored rulebook).
+// settingsDir: the project whose effortless.json holds the build parameters the substrates were generated under, when the folder has none of its own.
+export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRows = () => ws.rows('Engines'), rulebookFile = null, settingsDir = null }) {
   const slug = path.basename(projectDir);
   const implementations = {
     postgres: () => new PostgresEngine({ ws, databaseUrl, slug }),
     typescript: () => new TypeScriptSdkEngine({ ws, projectDir }),
-    owl: () => new LiveSubstrateEngine({ ws, substrate: 'effortless-owl', projectDir, repoRoot, requires: ['effortless-owl/src/ontology.owl', 'effortless-owl/src/rules.shacl.ttl', 'effortless-owl/src/manifest.json'] }),
+    owl: () => new LiveSubstrateEngine({ ws, substrate: 'effortless-owl', projectDir, repoRoot, rulebookFile, requires: ['effortless-owl/src/ontology.owl', 'effortless-owl/src/rules.shacl.ttl', 'effortless-owl/src/manifest.json'] }),
   };
   const made = {};
   const rowsOf = () => [...engineRows()].sort((a, b) => a.SortOrder - b.SortOrder);
@@ -484,14 +491,16 @@ export function createEngines({ ws, projectDir, repoRoot, databaseUrl, engineRow
       }));
     },
     forgetSchema() { if (made.postgres) made.postgres.forget(); },
+    // The database is let go of (its connections closed): for a set of engines that is done with.
+    async close() { if (made.postgres) await made.postgres.pool.end(); },
 
     // Every available engine's answers for the live rows, compared by the
     // conformance harness's own rule (orchestration/live_substrates.py compare).
     async compare() {
       const started = Date.now();
-      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'southpark-compare-'));
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-compare-'));
       try {
-        const args = [path.join(liveRoot(repoRoot), 'orchestration/live_substrates.py'), 'compare', '--project-dir', projectDir, '--answers'];
+        const args = [path.join(liveRoot(repoRoot), 'orchestration/live_substrates.py'), 'compare', '--project-dir', projectDir, ...(rulebookFile ? ['--rulebook', rulebookFile] : []), ...(settingsDir ? ['--settings', settingsDir] : []), '--answers'];
         const used = [], skipped = [];
         for (const row of rowsOf()) {
           const engine = get(row.EngineId);
